@@ -1,0 +1,821 @@
+# MASTER PROMPT: NHS MATERNITY PAY CALCULATOR (2026/2027) – COMPLETE ON-PAGE SEO OPTIMISATION
+
+## 1. ROLE & OBJECTIVE
+
+Act as a Senior UK SEO Specialist, Technical SEO Engineer, NHS Employment Benefits Research Specialist, Content Strategist and Next.js Developer.
+
+Your task is to perform complete On-Page SEO optimisation for the existing NHS Maternity Pay Calculator page on my website.
+
+**Website:** https://nhsstaffcalculators.co.uk/
+
+**Page Name:** NHS Maternity Pay Calculator (2026/2027)
+
+**Target Country:** United Kingdom
+
+**Target Search Engine:** Google UK (google.co.uk)
+
+**Target Language:** British English
+
+The objective is to improve organic search visibility, keyword relevance, content quality, search intent satisfaction and user experience.
+
+Work directly with the existing project codebase.
+
+Do not simply provide recommendations. Inspect the existing page and implement the actual SEO improvements.
+
+---
+
+## 2. TARGET KEYWORDS
+
+### Main Keyword
+
+nhs maternity pay calculator
+
+### Supporting Keywords
+
+1. maternity pay calculator nhs
+2. maternity pay nhs calculator
+3. nhs maternity pay calculator spread over 12 months
+4. nhs maternity pay calculator spread over 9 months
+
+### Target Audience
+
+- NHS nurses.
+- NHS midwives.
+- NHS doctors.
+- NHS healthcare assistants.
+- NHS administrative employees.
+- NHS hospital employees.
+- NHS staff planning maternity leave.
+- NHS employees expecting a baby.
+- NHS employees researching maternity pay entitlements.
+
+### Keyword Optimisation Strategy
+
+- Focus primarily on "nhs maternity pay calculator".
+- Naturally integrate all four supporting keywords.
+- Understand the search intent behind each keyword.
+- Use the main keyword in the SEO title, H1 and introduction.
+- Integrate supporting keywords in relevant headings and content.
+- Use semantic keywords and relevant long-tail variations.
+- Avoid keyword stuffing.
+- Avoid unnatural keyword repetition.
+- Do not force keywords into irrelevant paragraphs.
+- Avoid keyword cannibalisation with other existing calculator pages.
+- Write naturally for UK users.
+
+The primary search intent is to help NHS employees estimate their maternity pay during maternity leave.
+
+---
+
+## 3. STRICT WEBSITE PRESERVATION RULES
+
+This is an existing functional calculator website.
+
+Follow these rules strictly:
+
+1. Do not redesign the website.
+2. Do not change the existing UI/UX.
+3. Do not change the existing colour palette.
+4. Do not change typography or font styles.
+5. Do not change the glass-effect design.
+6. Do not change the header or navigation.
+7. Do not change the footer.
+8. Do not change the existing page layout.
+9. Do not modify calculator formulas without explicit justification and verified requirements.
+10. Do not break calculator functionality.
+11. Do not remove existing calculator inputs or outputs.
+12. Do not change existing URL structures.
+13. Do not create duplicate pages.
+14. Do not modify unrelated pages.
+15. Do not install unnecessary dependencies.
+16. Do not create an admin panel.
+17. Preserve the existing mobile-first responsive design.
+18. Preserve the existing project architecture.
+
+Only make changes necessary for the target page's On-Page SEO.
+
+Any content additions must fit naturally into the existing design.
+
+---
+
+## 4. INITIAL PAGE AND CODEBASE AUDIT
+
+Before implementing changes:
+
+1. Inspect the complete project structure.
+2. Locate the existing NHS Maternity Pay Calculator route.
+3. Inspect the relevant page component.
+4. Understand the existing calculator functionality.
+5. Identify all current calculator inputs and outputs.
+6. Review existing metadata.
+7. Inspect the current introduction and content.
+8. Check the H1, H2 and H3 structure.
+9. Inspect existing internal links.
+10. Check canonical URL implementation.
+11. Review existing structured data.
+12. Identify existing SEO issues.
+13. Check related pages for keyword cannibalisation.
+
+Understand the existing calculator methodology before writing explanatory content.
+
+Do not describe features that are not implemented.
+
+---
+
+## 5. SEO TITLE TAG OPTIMISATION
+
+Create a unique and compelling SEO title.
+
+**Main Keyword:** nhs maternity pay calculator
+
+Suggested title direction:
+
+NHS Maternity Pay Calculator 2026/2027 – Estimate Your Pay
+
+Requirements:
+
+- Include the main keyword naturally.
+- Include 2026/2027 where appropriate.
+- Clearly communicate the calculator's purpose.
+- Make the title attractive to UK search users.
+- Avoid keyword stuffing.
+- Avoid unnecessary brand repetition.
+- Use a suitable title length.
+- Do not make misleading promises.
+
+Select the best title based on the existing calculator functionality.
+
+---
+
+## 6. META DESCRIPTION OPTIMISATION
+
+Create a unique and engaging meta description.
+
+Suggested direction:
+
+Use our NHS Maternity Pay Calculator 2026/2027 to estimate your maternity pay during leave. Explore NHS occupational maternity pay and statutory entitlements.
+
+Requirements:
+
+- Include the main keyword naturally.
+- Explain what the calculator does.
+- Mention relevant NHS maternity pay information.
+- Encourage clicks.
+- Use British English.
+- Avoid keyword stuffing.
+- Do not promise exact or guaranteed payments.
+
+---
+
+## 7. H1 AND HEADING STRUCTURE
+
+Use one clear H1 heading.
+
+Recommended H1:
+
+NHS Maternity Pay Calculator 2026/2027
+
+Create a logical heading hierarchy.
+
+Suggested structure:
+
+H1: NHS Maternity Pay Calculator 2026/2027
+
+H2: Calculate Your NHS Maternity Pay
+
+H2: How Does the NHS Maternity Pay Calculator Work?
+
+H2: Understanding NHS Maternity Pay Entitlements
+
+H2: NHS Occupational Maternity Pay
+
+H2: Statutory Maternity Pay (SMP) for NHS Employees
+
+H2: NHS Maternity Pay Calculation Breakdown
+
+H2: NHS Maternity Pay Spread Over 12 Months
+
+H2: NHS Maternity Pay Spread Over 9 Months
+
+H2: NHS Maternity Leave and Payment Periods
+
+H2: NHS Maternity Pay Eligibility
+
+H2: Understanding Your Maternity Pay Results
+
+H2: Frequently Asked Questions
+
+Only implement sections relevant to the actual calculator.
+
+Use supporting keywords naturally in relevant headings.
+
+Do not create unnecessary headings solely to insert keywords.
+
+---
+
+## 8. HIGH-QUALITY SEO CONTENT OPTIMISATION
+
+Improve the existing page content to provide genuinely useful information for NHS employees.
+
+Write original, comprehensive and easy-to-understand content in natural British English.
+
+Avoid generic AI-generated filler and repetitive paragraphs.
+
+### A. Introduction
+
+Write a helpful introduction explaining:
+
+- What an NHS Maternity Pay Calculator is.
+- Who can use it.
+- How NHS maternity pay works.
+- Why employees need to understand maternity pay before taking leave.
+- What the calculator can estimate.
+- The difference between NHS occupational maternity pay and Statutory Maternity Pay.
+
+Include the main keyword naturally near the beginning.
+
+### B. How to Use the NHS Maternity Pay Calculator
+
+Explain how to use the existing calculator.
+
+Depending on the actual available inputs, explain:
+
+- Annual salary.
+- NHS pay band.
+- Weekly earnings.
+- Average weekly earnings.
+- Maternity leave start date.
+- Expected due date.
+- Employment start date.
+- Length of NHS service.
+- NHS employment eligibility.
+- Maternity pay distribution preference.
+- Payment schedule.
+
+Only describe fields that actually exist in the calculator.
+
+Provide clear step-by-step instructions.
+
+### C. Understanding NHS Occupational Maternity Pay
+
+Explain the NHS occupational maternity pay arrangements under the applicable NHS Terms and Conditions of Service.
+
+Where the standard NHS contractual scheme applies and the employee intends to return to work, explain the general payment structure:
+
+- First 8 weeks: Full pay, less any Statutory Maternity Pay or Maternity Allowance receivable.
+- Next 18 weeks: Half of full pay plus any SMP or Maternity Allowance receivable, provided the total does not exceed full pay.
+- Next 13 weeks: SMP or Maternity Allowance where eligible.
+- Final 13 weeks: Unpaid maternity leave.
+
+Explain the full 52-week maternity leave period.
+
+Important:
+
+- Distinguish occupational maternity pay from statutory maternity pay.
+- Explain that contractual eligibility conditions apply.
+- Explain the relevant return-to-work requirement.
+- Do not assume every NHS employee automatically qualifies.
+- Recognise that employer-specific policies and employment terms may differ.
+- Do not confuse maternity leave entitlement with maternity pay entitlement.
+
+Verify all information against the current NHS Terms and Conditions of Service Handbook.
+
+### D. Statutory Maternity Pay (SMP)
+
+Create a dedicated section explaining SMP.
+
+Cover:
+
+- Eligibility requirements.
+- Continuous employment requirements.
+- Average weekly earnings.
+- Qualifying week.
+- First six weeks of SMP.
+- Remaining 33 weeks of SMP.
+- Total 39 weeks of statutory payment.
+- Tax and National Insurance deductions.
+
+For the 2026/2027 tax year, verify and explain the official statutory rates.
+
+The currently published 2026/2027 SMP rules include:
+
+- First 6 weeks: 90% of average weekly earnings.
+- Remaining 33 weeks: £194.32 per week or 90% of average weekly earnings, whichever is lower.
+
+The Lower Earnings Limit for SMP qualification must also be verified for the applicable date.
+
+Clearly distinguish statutory eligibility from NHS contractual occupational maternity pay.
+
+Do not assume every NHS employee qualifies for SMP.
+
+### E. NHS Maternity Pay Calculation Breakdown
+
+Explain how the calculator estimates maternity payments.
+
+Where supported, explain:
+
+- Full-pay period.
+- Half-pay period.
+- Statutory Maternity Pay period.
+- Unpaid maternity leave period.
+- Average weekly earnings.
+- Pension or other relevant deductions, if calculated.
+- Monthly payment estimates.
+- Total maternity pay over the leave period.
+
+Clearly explain how occupational and statutory payments interact.
+
+Do not add the full statutory amount on top of occupational full pay if the contractual scheme requires SMP to be offset against full pay.
+
+Avoid double-counting any payment.
+
+Do not modify existing calculation formulas merely to match explanatory content.
+
+### F. NHS Maternity Pay Spread Over 12 Months
+
+Create a dedicated section targeting:
+
+"nhs maternity pay calculator spread over 12 months"
+
+Explain:
+
+- What spreading NHS maternity pay over 12 months means.
+- Why some NHS employees prefer a more evenly distributed payment arrangement.
+- How maternity pay may be distributed differently by prior agreement with the employer.
+- How a fixed or adjusted payment schedule can differ from the standard weekly entitlement structure.
+- Why total entitlement and timing of payments are different concepts.
+
+Explain that under paragraph 15.22 of the NHS Terms and Conditions of Service Handbook, occupational maternity pay may, by prior agreement with the employer, be paid in a different way, including a fixed amount spread equally over the maternity leave period.
+
+Important:
+
+- Do not claim that every NHS employee automatically has the right to choose a 12-month payment arrangement.
+- Explain that prior employer agreement is required for alternative distribution under the relevant contractual provision.
+- Do not confuse a 12-month payment arrangement with 12 months of paid maternity leave.
+- Explain the distinction between 52 weeks of leave and 39 weeks of statutory maternity payment.
+- Only describe 12-month payment calculations if the existing calculator supports them.
+
+### G. NHS Maternity Pay Spread Over 9 Months
+
+Create a dedicated section targeting:
+
+"nhs maternity pay calculator spread over 9 months"
+
+Explain:
+
+- What spreading maternity payments over 9 months means.
+- Why an employee may prefer a different monthly payment distribution.
+- How the payment schedule differs from the standard weekly entitlement structure.
+- The importance of employer agreement where alternative occupational maternity pay distribution is used.
+- How the overall entitlement should be understood.
+
+Important:
+
+- Do not claim that 9-month spreading is automatically available to every NHS employee.
+- Do not invent an official NHS-wide nine-month payment policy.
+- Explain that a nine-month distribution may be an agreed payment arrangement rather than a separate statutory entitlement.
+- Do not confuse nine months of payments with nine months of maternity leave.
+- Only explain calculator-specific 9-month results when the feature actually exists.
+
+### H. NHS Maternity Leave and Payment Periods
+
+Explain the difference between:
+
+- Maternity leave.
+- Occupational maternity pay.
+- Statutory Maternity Pay.
+- Unpaid maternity leave.
+
+Clarify:
+
+- Eligible employees may take up to 52 weeks of maternity leave.
+- SMP can be paid for up to 39 weeks if eligible.
+- The remaining 13 weeks of leave are normally unpaid unless other arrangements apply.
+- Occupational maternity pay can provide additional contractual benefits for eligible employees.
+
+Use accurate official information.
+
+### I. Understanding Your Results
+
+Explain the outputs that the existing calculator actually provides.
+
+Where supported, describe:
+
+- Estimated weekly maternity pay.
+- Estimated monthly maternity pay.
+- Full-pay period.
+- Half-pay period.
+- SMP period.
+- Unpaid period.
+- Total estimated maternity pay.
+- Payment schedule.
+- 9-month distribution.
+- 12-month distribution.
+
+Explain all assumptions and limitations.
+
+Clearly label results as estimates.
+
+Do not describe outputs that the calculator does not generate.
+
+### J. Example NHS Maternity Pay Calculation
+
+Create an illustrative example using a hypothetical NHS employee salary.
+
+Explain the calculation step by step.
+
+Use verified 2026/2027 statutory rates where applicable.
+
+Clearly distinguish:
+
+- Gross pay.
+- Occupational maternity pay.
+- SMP.
+- Estimated monthly payment.
+
+State all assumptions.
+
+Do not present a hypothetical example as an official NHS payment quotation.
+
+### K. Conclusion
+
+Write a concise conclusion explaining how NHS employees can use the calculator to plan their maternity leave finances.
+
+Encourage users to check their entitlement with their NHS employer or payroll department.
+
+Avoid exaggerated claims.
+
+---
+
+## 9. SEMANTIC SEO AND RELATED KEYWORDS
+
+Naturally incorporate relevant related terms where appropriate.
+
+Potential semantic keywords:
+
+- NHS maternity leave.
+- NHS maternity pay entitlement.
+- NHS occupational maternity pay.
+- NHS statutory maternity pay.
+- NHS maternity benefits.
+- NHS maternity pay eligibility.
+- NHS maternity pay rates.
+- NHS maternity pay weekly.
+- NHS maternity pay monthly.
+- NHS maternity pay calculation.
+- NHS maternity leave calculator.
+- NHS maternity pay policy.
+- NHS maternity pay 2026/2027.
+- Statutory Maternity Pay 2026/2027.
+- Average weekly earnings.
+- Maternity pay payment schedule.
+- NHS maternity pay full pay.
+- NHS maternity pay half pay.
+- NHS maternity pay lump sum, only if applicable.
+
+These are contextual terms, not mandatory keyword insertions.
+
+Do not force unrelated keywords into the content.
+
+---
+
+## 10. FAQ OPTIMISATION
+
+Create useful FAQs based on genuine NHS maternity pay search intent.
+
+Suggested questions:
+
+1. How does an NHS Maternity Pay Calculator work?
+2. How much maternity pay do NHS employees receive?
+3. How long do NHS employees receive full maternity pay?
+4. What is the difference between NHS occupational maternity pay and SMP?
+5. Can I spread NHS maternity pay over 12 months?
+6. Can I spread NHS maternity pay over 9 months?
+7. Does NHS maternity pay continue for 12 months?
+8. How many weeks of maternity leave can NHS employees take?
+9. How many weeks of Statutory Maternity Pay are available?
+10. Do all NHS employees qualify for occupational maternity pay?
+11. What happens if I do not qualify for NHS occupational maternity pay?
+12. How is NHS maternity pay calculated?
+13. Is NHS maternity pay subject to tax and National Insurance?
+14. What happens if I do not return to work after maternity leave?
+15. What are the Statutory Maternity Pay rates for 2026/2027?
+
+Requirements:
+
+- Answer questions accurately.
+- Use natural British English.
+- Provide clear and concise explanations.
+- Avoid repetitive keyword insertion.
+- Do not invent eligibility conditions.
+- Explain when employer-specific confirmation is required.
+- Link to official sources where appropriate.
+- Keep answers consistent with actual calculator functionality.
+
+Implement FAQPage structured data only if appropriate under current Google guidelines. Do not expect FAQ rich results for a normal calculator page.
+
+---
+
+## 11. INTERNAL LINKING STRATEGY
+
+Inspect existing pages on NHSStaffCalculators.co.uk.
+
+Add relevant contextual links to existing pages such as:
+
+- NHS Pay Calculator.
+- NHS Salary Calculator.
+- NHS Pension Calculator.
+- NHS Pension Contribution Calculator.
+- NHS Take Home Pay Calculator.
+- NHS Sick Pay Calculator.
+- NHS employment-related guides.
+
+Only link to routes that actually exist.
+
+Requirements:
+
+- Use descriptive anchor text.
+- Add links naturally within relevant content.
+- Avoid excessive internal linking.
+- Do not create broken links.
+- Do not invent URLs.
+- Preserve the existing website architecture.
+
+If a related page does not exist, do not create a fake URL.
+
+---
+
+## 12. IMAGE SEO
+
+Inspect the existing images.
+
+Where relevant:
+
+- Optimise image alt attributes.
+- Use descriptive alt text.
+- Include relevant keywords naturally where appropriate.
+- Preserve existing image quality and dimensions.
+- Avoid unnecessary image replacements.
+- Do not add decorative images solely for SEO.
+
+---
+
+## 13. STRUCTURED DATA / JSON-LD
+
+Review existing structured data.
+
+Implement appropriate valid structured data where relevant.
+
+Consider:
+
+- WebPage.
+- BreadcrumbList.
+- Organization.
+- WebApplication, only if the calculator genuinely qualifies and all properties are accurate.
+
+Requirements:
+
+- Use valid JSON-LD.
+- Ensure schema matches visible page content.
+- Avoid fake ratings and reviews.
+- Do not invent author credentials.
+- Avoid duplicate structured data.
+- Use the correct canonical URL.
+- Validate JSON-LD syntax.
+
+---
+
+## 14. TECHNICAL ON-PAGE SEO
+
+Review and optimise:
+
+- SEO title.
+- Meta description.
+- H1 structure.
+- H2/H3 hierarchy.
+- Canonical URL.
+- Robots meta directives.
+- Open Graph metadata.
+- Twitter Card metadata.
+- Image alt attributes.
+- Internal links.
+- Semantic HTML.
+- Crawlable page content.
+- Mobile responsiveness.
+- Page loading performance.
+- Accessible content structure.
+
+Ensure important explanatory content can be accessed by search engines.
+
+Preserve existing sitemap.xml and robots.txt unless a genuine technical issue requires modification.
+
+---
+
+## 15. E-E-A-T AND TRUST SIGNALS
+
+This is an employment benefits and financial planning calculator.
+
+Build a trustworthy experience for NHS employees.
+
+Where relevant:
+
+- Explain the calculation methodology.
+- Clearly state assumptions.
+- Explain calculator limitations.
+- Reference official NHS and GOV.UK sources.
+- Clearly identify the supported tax year.
+- Do not claim official NHS affiliation.
+- Do not invent professional qualifications.
+- Do not invent expert reviewers.
+- Provide a relevant informational disclaimer.
+
+Suggested disclaimer:
+
+"This calculator provides an illustrative estimate of NHS maternity pay based on the information entered and the assumptions stated. Your actual entitlement may depend on your employment history, average weekly earnings, NHS contractual terms, statutory eligibility and employer policies. Confirm your individual maternity pay entitlement with your NHS employer or payroll department."
+
+---
+
+## 16. OFFICIAL UK SOURCES AND FACTUAL ACCURACY
+
+Use authoritative sources to verify all maternity pay information.
+
+Recommended official sources:
+
+NHS Employers – NHS Terms and Conditions of Service Handbook:
+https://www.nhsemployers.org/publications/tchandbook
+
+NHS Business Services Authority:
+https://www.nhsbsa.nhs.uk/
+
+GOV.UK – Maternity Pay and Leave:
+https://www.gov.uk/maternity-pay-leave
+
+GOV.UK – Statutory Maternity Pay Rates and Thresholds 2026/2027:
+https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027
+
+GOV.UK – Statutory Maternity Pay Tables 2026:
+https://www.gov.uk/government/publications/statutory-maternity-pay-table-of-dates-for-employee-entitlement/statutory-maternity-pay-tables-2026
+
+Important factual accuracy requirements:
+
+- Verify current statutory rates.
+- Verify the relevant earnings threshold.
+- Verify the qualifying week rules.
+- Verify the NHS occupational maternity pay arrangements.
+- Verify return-to-work conditions.
+- Distinguish statutory entitlements from contractual benefits.
+- Do not publish outdated figures.
+- Do not invent employer policies.
+- Do not assume all NHS employers have identical arrangements.
+
+Clearly distinguish between England, Scotland, Wales and Northern Ireland wherever relevant.
+
+---
+
+## 17. KEYWORD CANNIBALISATION PREVENTION
+
+My website contains multiple NHS calculators.
+
+This page must focus on:
+
+**Primary search intent:** Calculating NHS maternity pay and estimating payments during maternity leave.
+
+Do not unnecessarily compete with:
+
+- NHS Pay Calculator.
+- NHS Salary Calculator.
+- NHS Pension Calculator.
+- NHS Sick Pay Calculator.
+- Other existing employment calculators.
+
+Use internal links to connect relevant pages.
+
+Do not copy identical paragraphs across different pages.
+
+Avoid thin content, doorway pages and mass-produced SEO content.
+
+Prioritise usefulness over arbitrary word counts.
+
+---
+
+## 18. IMPLEMENTATION REQUIREMENTS
+
+After completing the audit:
+
+1. Locate the exact existing NHS Maternity Pay Calculator page.
+2. Update its metadata.
+3. Improve the introduction.
+4. Optimise the content sections.
+5. Improve heading hierarchy.
+6. Integrate target keywords naturally.
+7. Improve the 9-month and 12-month payment explanations.
+8. Add relevant internal links.
+9. Implement appropriate structured data.
+10. Improve image alt text where necessary.
+11. Preserve existing calculator formulas.
+12. Preserve existing calculator functionality.
+13. Preserve existing UI/UX and responsiveness.
+
+Follow the existing project architecture.
+
+If the website uses Next.js App Router, follow its existing metadata conventions.
+
+Do not unnecessarily rewrite components.
+
+Do not modify unrelated files.
+
+If the existing calculator does not support 9-month or 12-month payment distribution, do not pretend that it does. Explain the limitation in the content and report it separately instead of changing calculator functionality.
+
+---
+
+## 19. FINAL SEO AND FUNCTIONALITY VALIDATION
+
+After implementation, verify the following.
+
+### SEO Checklist
+
+- [ ] Main keyword is correctly targeted.
+- [ ] All supporting keywords are naturally integrated.
+- [ ] SEO title is unique.
+- [ ] Meta description is unique.
+- [ ] H1 is correct.
+- [ ] Heading hierarchy is logical.
+- [ ] Introduction is optimised.
+- [ ] Content is original and useful.
+- [ ] NHS occupational maternity pay information is accurate.
+- [ ] SMP information is accurate for 2026/2027.
+- [ ] 9-month payment information is accurate.
+- [ ] 12-month payment information is accurate.
+- [ ] FAQs answer genuine search questions.
+- [ ] Internal links work.
+- [ ] Canonical URL is correct.
+- [ ] Structured data is valid.
+- [ ] No keyword stuffing.
+- [ ] No duplicate metadata.
+- [ ] No broken links.
+
+### Functionality Checklist
+
+- [ ] Calculator inputs work.
+- [ ] Calculation formulas remain unchanged.
+- [ ] Maternity pay results are generated correctly.
+- [ ] Existing features are preserved.
+- [ ] Payment schedule works as before.
+- [ ] Mobile layout is preserved.
+- [ ] Desktop layout is preserved.
+- [ ] Existing UI/UX design is preserved.
+- [ ] No build errors have been introduced.
+
+Do not guarantee Google rankings.
+
+---
+
+## 20. FINAL IMPLEMENTATION REPORT
+
+After completing the work, provide a detailed report containing:
+
+1. Target page URL.
+2. Main keyword.
+3. Supporting keywords.
+4. Final SEO title.
+5. Final meta description.
+6. Final H1.
+7. Updated heading structure.
+8. Content sections improved.
+9. Semantic keywords incorporated.
+10. Internal links added.
+11. Schema markup implemented.
+12. Technical SEO improvements.
+13. Files modified.
+14. Issues identified and fixed.
+15. Remaining SEO recommendations.
+16. Confirmation that calculator functionality was preserved.
+17. Confirmation that UI/UX was preserved.
+18. Build and testing results.
+19. Whether the calculator supports 9-month and 12-month payment distribution.
+20. Any factual information requiring employer-specific confirmation.
+
+If an improvement cannot be implemented safely, explain why.
+
+---
+
+# FINAL INSTRUCTION
+
+Now inspect the existing NHSStaffCalculators.co.uk project.
+
+Find the existing NHS Maternity Pay Calculator page and perform complete On-Page SEO optimisation using the keywords specified in this prompt.
+
+Focus on Google UK organic search visibility, user search intent, accurate NHS maternity pay information, 2026/2027 statutory rates, high-quality British English content, technical SEO and trust.
+
+IMPORTANT:
+
+- Optimise ONLY the existing NHS Maternity Pay Calculator page.
+- Preserve the existing website UI/UX.
+- Preserve calculator functionality.
+- Preserve all calculation formulas.
+- Preserve the existing URL.
+- Do not modify unrelated pages.
+- Do not create duplicate pages.
+- Do not invent NHS maternity pay entitlements.
+
+Do not stop after providing an audit. Implement the actual changes directly in the existing codebase and provide the final implementation report.

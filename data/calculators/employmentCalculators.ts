@@ -177,94 +177,270 @@ export const EMPLOYMENT_CALCULATORS: CalculatorDefinition[] = [
   },
   {
     slug: 'nhs-maternity-pay-calculator',
-    title: 'NHS Maternity Pay Calculator (2026/2027)',
+    title: 'NHS Maternity Pay Calculator 2026/2027',
     shortTitle: 'NHS Maternity Pay Calculator',
     category: 'nhs-employment-calculators',
     iconName: 'Baby',
-    metaTitle: 'NHS Maternity Pay Calculator | NHS Staff Calculator',
+    metaTitle: 'NHS Maternity Pay Calculator 2026/2027 – Estimate Your Pay',
     metaDescription:
-      'Calculate 2026/27 NHS Occupational Maternity Pay (OMP) and Statutory Maternity Pay (£194.32/wk SMP) week-by-week across your full 52-week maternity leave.',
+      'Use our NHS Maternity Pay Calculator 2026/2027 to estimate maternity pay during leave. Explore NHS occupational maternity pay and statutory entitlements.',
     shortDescription:
-      'Week-by-week 52-week maternity schedule modelling 8 weeks Full Pay, 18 weeks Half Pay + £194.32 SMP, and 13 weeks SMP.',
+      'Week-by-week 52-week maternity schedule modelling 8 weeks Full Pay, 18 weeks Half Pay + £194.32 SMP, 13 weeks SMP, and 9- or 12-month gross averages.',
     intro:
-      'Plan your 2026/2027 NHS maternity leave income across all 52 weeks—modelling NHS Occupational Maternity Pay (OMP) alongside the £194.32/week Statutory Maternity Pay (SMP) rate.',
+      'Use our free NHS Maternity Pay Calculator to estimate your 2026/2027 maternity pay across 52 weeks—covering NHS Occupational Maternity Pay (OMP) and £194.32/week Statutory Maternity Pay (SMP).',
+    calculatorSectionHeading: 'Calculate Your NHS Maternity Pay',
+    calculatorSectionDescription:
+      'Enter your average annual gross NHS earnings and confirm your service length below using this maternity pay calculator NHS staff use to estimate weekly and monthly maternity leave pay.',
+    howToUseHeading: 'How to Use the NHS Maternity Pay Calculator',
     howToUse: [
-      'Enter your annual average NHS gross salary (normally assessed during the 8-week qualifying period prior to the 15th week before your expected week of childbirth).',
-      'Toggle whether you have at least 12 months continuous NHS service (for Occupational Maternity Pay) and 26 weeks with your current Trust (for SMP).',
-      'Review your week-by-week gross income across Weeks 1–8, Weeks 9–26, Weeks 27–39, and Weeks 40–52 unpaid leave.',
+      'Enter your Average Annual Gross NHS Earnings (usually based on your normal pay during the 8-week qualifying reference period prior to the 15th week before your expected week of childbirth, including regular enhancements where eligible).',
+      'Tick whether you have 12+ months continuous NHS service to model NHS Occupational Maternity Pay (OMP) eligibility under Section 15 of the NHS Terms and Conditions of Service Handbook.',
+      'Tick whether you have 26+ weeks with your current Trust to model Statutory Maternity Pay (SMP) eligibility, then review your 52-week timeline along with average monthly gross figures over 9 months and 12 months.',
     ],
-    howItWorks: [
-      'For staff qualifying for both OMP and SMP, Weeks 1–8 pay 100% Full Pay (inclusive of SMP), Weeks 9–26 pay 50% Half Pay plus £194.32/week SMP (capped so combined pay never exceeds 100% normal weekly pay), Weeks 27–39 pay £194.32/week SMP, and Weeks 40–52 are unpaid.',
-      'If you have under 12 months continuous NHS service but meet the 26-week Trust and £129/week Lower Earnings Limit tests, the calculator models statutory SMP-only (6 weeks at 90% of average weekly earnings followed by 33 weeks at £194.32/week).',
+    referenceTableHeading: 'NHS Maternity Pay Schedule 2026/2027 (OMP vs SMP)',
+    referenceTableIntro: [
+      'Planning maternity leave starts with separating NHS Occupational Maternity Pay (OMP)—a contractual benefit under Section 15 of the NHS Terms and Conditions of Service Handbook—from Statutory Maternity Pay (SMP), a UK statutory entitlement administered under HMRC and GOV.UK rules.',
+      'Whether you work as an NHS nurse, midwife, doctor, healthcare assistant, or administrative employee in England, Scotland, Wales, or Northern Ireland, the table below compares the standard 2026/2027 weekly payment schedule for staff eligible for both OMP and SMP against statutory SMP alone:',
     ],
-    payrollContext:
-      'For the 2026/2027 tax year, the GOV.UK standard Statutory Maternity Pay (SMP) weekly rate is £194.32 (or 90% of average weekly earnings if lower), with a Lower Earnings Limit of £129.00/week.',
-    example: {
-      scenarioTitle: 'Band 6 Nurse (£42,170) Eligible for Both NHS OMP and SMP (2026/27)',
-      inputsSummary: ['Annual Salary: £42,170 (£808.74/wk)', '12+ Months NHS Service: Yes', '26+ Weeks Employer: Yes'],
-      outputsSummary: [
-        { label: 'Weeks 1–8 (Full Pay)', value: '£808.74 / wk' },
-        { label: 'Weeks 9–26 (Half Pay + SMP)', value: '£598.69 / wk' },
-        { label: 'Weeks 27–39 (SMP Only)', value: '£194.32 / wk' },
-        { label: 'Total 39-Week Gross Pay', value: '£19,772.50' },
-      ],
-      explanation: 'Half pay (£404.37) plus £194.32 SMP equals £598.69/week—below full pay, so both are paid in full during Weeks 9–26.',
-    },
     referenceTable: {
-      caption: '2026/27 NHS Occupational Maternity Pay (OMP) vs Statutory SMP Schedule',
+      caption: '2026/2027 NHS Occupational Maternity Pay (OMP) vs Statutory SMP Schedule',
       headers: ['Maternity Period', 'NHS OMP + SMP (12m+ Service)', 'Statutory SMP Only (<12m Service)'],
       rows: [
         ['Weeks 1 – 6', '100% Full Pay (incl. SMP)', '90% of Average Weekly Earnings'],
         ['Weeks 7 – 8', '100% Full Pay (incl. SMP)', '£194.32/wk (or 90% if lower)'],
-        ['Weeks 9 – 26', '50% Half Pay + £194.32/wk SMP', '£194.32/wk (or 90% if lower)'],
-        ['Weeks 27 – 39', '£194.32/wk SMP Only', '£194.32/wk (or 90% if lower)'],
-        ['Weeks 40 – 52', 'Unpaid Additional Leave', 'Unpaid Additional Leave'],
+        ['Weeks 9 – 26', '50% Half Pay + £194.32/wk SMP (capped at Full Pay)', '£194.32/wk (or 90% if lower)'],
+        ['Weeks 27 – 39', '£194.32/wk SMP Only (or 90% if lower)', '£194.32/wk (or 90% if lower)'],
+        ['Weeks 40 – 52', 'Unpaid Additional Maternity Leave', 'Unpaid Additional Maternity Leave'],
       ],
     },
+    referenceTableLink: {
+      label: 'Estimate your normal take-home pay and tax deductions in our NHS Pay Calculator',
+      href: '/nhs-pay-calculator/',
+    },
+    takeHomeSectionHeading: 'Understanding NHS Maternity Pay Entitlements',
+    takeHomeParagraphs: [
+      'An NHS Maternity Pay Calculator is designed to help expectant NHS employees—including nurses, midwives, doctors, allied health professionals, healthcare assistants, and hospital administrative staff—estimate their gross maternity income before leave begins. Because NHS maternity pay steps down in stages across a 52-week leave period, projecting each phase early helps you plan household budgets, childcare transitions, and return-to-work dates.',
+      'This maternity pay NHS calculator distinguishes between NHS contractual Occupational Maternity Pay (for eligible staff with 12+ months of continuous NHS service who intend to return to NHS employment) and Statutory Maternity Pay (for eligible employees meeting the 26-week Trust service and 2026/2027 £129.00/week Lower Earnings Limit rules). While Agenda for Change Section 15 principles apply across England, Scotland, Wales, and Northern Ireland, Trust payroll processes and medical/dental contract schedules can differ locally.',
+    ],
+    example: {
+      scenarioTitle: 'Band 6 Nurse (£42,170) Eligible for Both NHS OMP and SMP (2026/2027)',
+      inputsSummary: [
+        'Average Annual Gross Earnings: £42,170 (£808.74/wk)',
+        '12+ Months Continuous NHS Service: Yes (OMP Eligible)',
+        '26+ Weeks with Current Trust: Yes (SMP Eligible)',
+      ],
+      outputsSummary: [
+        { label: 'Weeks 1–8 (Full Pay incl. SMP)', value: '£808.74 / wk' },
+        { label: 'Weeks 9–26 (Half Pay + £194.32 SMP)', value: '£598.69 / wk' },
+        { label: 'Weeks 27–39 (SMP Only)', value: '£194.32 / wk' },
+        { label: 'Weeks 40–52 (Unpaid Leave)', value: '£0.00 / wk' },
+        { label: 'Total 39-Week Paid Gross Pay', value: '£19,772.50' },
+        { label: 'Indicative Monthly Gross (Over 9 Months)', value: '£2,196.94 / mo' },
+        { label: 'Indicative Monthly Gross (Over 12 Months / 52 Wks)', value: '£1,647.71 / mo' },
+      ],
+      explanation:
+        'Illustrative gross estimate only (not an official NHS payroll quotation). Half pay (£404.37/wk) plus £194.32 SMP equals £598.69/wk—below full pay (£808.74/wk), so both are paid in full during Weeks 9–26 before PAYE Income Tax, National Insurance, and NHS Pension deductions.',
+    },
+    editorialSections: [
+      {
+        heading: 'NHS Occupational Maternity Pay',
+        paragraphs: [
+          'Under Section 15 of the NHS Terms and Conditions of Service Handbook (covering Agenda for Change staff across England, Scotland, Wales, and Northern Ireland, with parallel provisions in NHS medical and dental contracts), employees who meet qualifying criteria and intend to return to NHS work receive enhanced NHS Occupational Maternity Pay (OMP) alongside statutory payments.',
+          'Where full contractual eligibility applies, the standard 52-week maternity pay and leave structure works in four stages: Weeks 1 to 8 are paid at full pay (less any Statutory Maternity Pay or Maternity Allowance receivable); Weeks 9 to 26 are paid at half of full pay plus any SMP or Maternity Allowance receivable, provided the combined weekly total never exceeds full pay; Weeks 27 to 39 are paid at SMP or Maternity Allowance where eligible; and Weeks 40 to 52 are unpaid additional maternity leave.',
+          'Not every NHS employee automatically qualifies for OMP. You generally need at least 12 months of continuous service with one or more NHS employers at the beginning of the 11th week before your expected week of childbirth, must follow contractual notice procedures, and must intend to return to work with the same or another NHS employer for at least 3 months after maternity leave (otherwise the Trust may reclaim the occupational element paid above statutory SMP). Always distinguish contractual pay eligibility from statutory maternity leave, and confirm employer-specific rules with your Trust HR team.',
+        ],
+        links: [
+          { label: 'Check leave accrual during maternity in the NHS Annual Leave Calculator', href: '/nhs-annual-leave-calculator/' },
+          { label: 'Compare absence entitlements in the NHS Sick Pay Calculator', href: '/nhs-sick-pay-calculator/' },
+        ],
+      },
+      {
+        heading: 'Statutory Maternity Pay (SMP) for NHS Employees',
+        paragraphs: [
+          'Statutory Maternity Pay (SMP) is a UK-wide legal entitlement (with mirrored administration in Northern Ireland) separate from NHS contractual OMP. To qualify for SMP in 2026/2027, you must have been continuously employed by the same NHS Trust or employer for at least 26 weeks continuing into the qualifying week (the 15th week before your expected week of childbirth), earn on average at least the Lower Earnings Limit of £129.00 per week, and supply the required notice and MAT B1 certificate.',
+          'SMP is payable for up to 39 weeks. Under official 2026/2027 GOV.UK rates, the first 6 weeks are paid at 90% of your average weekly earnings before tax, and the remaining 33 weeks are paid at £194.32 per week or 90% of your average weekly earnings, whichever is lower. SMP counts as taxable earnings, meaning PAYE Income Tax and Employee Class 1 National Insurance are deducted in the normal way (alongside NHS Pension contributions where applicable).',
+          'Because SMP depends on 26 weeks with your current Trust whereas NHS OMP looks at 12 months continuous service across NHS employers, an employee who recently changed Trusts might qualify for OMP without qualifying for SMP (and may claim Maternity Allowance instead), or vice versa.',
+        ],
+      },
+      {
+        heading: 'NHS Maternity Pay Spread Over 12 Months',
+        paragraphs: [
+          'Many expectant staff search for an NHS maternity pay calculator spread over 12 months because standard weekly entitlements drop sharply after Week 26 and fall to £0 during Weeks 40 to 52. Spreading maternity pay over 12 months means smoothing your paid maternity entitlement into more even monthly instalments across a full 52-week year rather than receiving higher income in the first six months and unpaid months at the end.',
+          'Under paragraph 15.22 of the NHS Terms and Conditions of Service Handbook, occupational maternity pay may, by prior agreement with the employer, be paid in a different way—for example, a combination of full pay and half pay or a fixed amount spread equally over the maternity leave period. Crucially, prior employer agreement is required and not every NHS Trust offers identical payroll averaging options; where agreed, it alters when payments are distributed rather than creating extra total entitlement or turning 39 paid weeks into 12 months of paid maternity leave.',
+          'In the results panel above, this calculator automatically provides an indicative 12-month monthly gross average ("Over 52 weeks") by dividing your Total 39-Week Paid Maternity Gross by 12. It does not model Trust-specific payroll averaging formulas (such as averaging OMP alone while paying SMP separately) or month-by-month tax smoothing.',
+        ],
+      },
+      {
+        heading: 'NHS Maternity Pay Spread Over 9 Months',
+        paragraphs: [
+          'Similarly, staff planning to return after 39 weeks often look for an NHS maternity pay calculator spread over 9 months to see how an even monthly income looks across the paid maternity window. In our results above, the "Average Monthly Gross (Over 9 Months)" figure divides your total 39-week gross maternity pay by 9 to show a smoothed monthly benchmark.',
+          'As with a 12-month schedule, there is no automatic NHS-wide entitlement to receive maternity pay in nine equal monthly instalments. Any fixed or averaged 9-month distribution relies on prior agreement with your NHS employer and payroll department under paragraph 15.22, and does not change the underlying distinction between up to 52 weeks of statutory maternity leave and up to 39 weeks of paid statutory/occupational maternity pay.',
+        ],
+      },
+      {
+        heading: 'NHS Maternity Leave and Payment Periods',
+        paragraphs: [
+          'It is important not to confuse maternity leave length with maternity pay duration. Eligible NHS employees may take up to 52 weeks of statutory maternity leave (26 weeks Ordinary Maternity Leave plus 26 weeks Additional Maternity Leave), regardless of whether they qualify for OMP or SMP.',
+          'Statutory Maternity Pay runs for up to 39 weeks where eligible, and NHS Occupational Maternity Pay enhances Weeks 1 to 26 of that 39-week period for staff meeting the 12-month NHS service and return-to-work rules. The final 13 weeks (Weeks 40 to 52) are normally unpaid additional leave unless you use accrued annual leave, Keep in Touch (KIT) days, or an agreed payroll spreading arrangement.',
+        ],
+        subsections: [
+          {
+            heading: 'NHS Maternity Pay Eligibility',
+            paragraphs: [
+              'Eligibility can vary depending on whether you work in England, Scotland, Wales, or Northern Ireland, whether you are employed on Agenda for Change or Medical and Dental terms, and whether you moved between NHS employers during pregnancy. Because statutory SMP tests continuous service with one employer while Agenda for Change OMP recognises continuous service across NHS employers, always verify your reckonable start date and qualifying week with your Trust HR and payroll teams.',
+            ],
+          },
+        ],
+        links: [
+          { label: 'Check partner leave in our NHS Paternity Pay Calculator', href: '/nhs-paternity-pay-calculator/' },
+          { label: 'Convert annual, monthly & hourly pay in the NHS Salary Calculator', href: '/nhs-salary-calculator/' },
+        ],
+      },
+      {
+        heading: 'Understanding Your Maternity Pay Results',
+        paragraphs: [
+          'Your calculator results present your Total 39-Week Paid Maternity Gross, your derived Average Weekly Earnings (annual gross ÷ 52.1429), your indicative Average Monthly Gross (Over 9 Months) and Over 52 weeks (12-month average), plus a stage-by-stage weekly breakdown for Weeks 1–8, Weeks 9–26, Weeks 27–39, and Weeks 40–52 unpaid leave. When 12+ months continuous NHS service is unticked, the breakdown adjusts automatically to model statutory SMP-only (or flags when neither OMP nor SMP applies).',
+          'This calculator provides an illustrative estimate of NHS maternity pay based on the information entered and the assumptions stated. Your actual entitlement may depend on your employment history, average weekly earnings, NHS contractual terms, statutory eligibility and employer policies. Confirm your individual maternity pay entitlement with your NHS employer or payroll department.',
+        ],
+        links: [
+          { label: 'Estimate tax bands in our NHS Tax Calculator', href: '/nhs-tax-calculator/' },
+          { label: 'Review 2015 CARE pension accrual in the NHS Pension Calculator', href: '/nhs-pension-calculator/' },
+          { label: 'Read our 2026/2027 NHS Pay Bands Explained Guide', href: '/blog/nhs-pay-bands-explained/' },
+        ],
+      },
+    ],
+    howItWorksHeading: 'How Does the NHS Maternity Pay Calculator Work?',
+    howItWorks: [
+      'First, the NHS maternity pay calculation divides your entered annual gross earnings by 52.1429 weeks to establish indicative Average Weekly Earnings (AWE). When both 12+ months continuous NHS service (OMP) and 26+ weeks with your current Trust (SMP) apply and AWE meets the 2026/2027 £129.00/week Lower Earnings Limit, Weeks 1–8 pay 100% AWE (inclusive of SMP—never double-counted on top of full pay), Weeks 9–26 pay 50% AWE plus £194.32/week SMP (capped at 100% AWE), Weeks 27–39 pay £194.32/week SMP (or 90% AWE if lower), and Weeks 40–52 pay £0.00.',
+      'If you have under 12 months continuous NHS service but satisfy the 26-week Trust and £129.00/week Lower Earnings Limit tests, the calculator models statutory SMP-only: 6 weeks at 90% AWE followed by 33 weeks at £194.32/week (or 90% AWE if lower). It then sums all 39 paid weeks to output Total 39-Week Paid Maternity Gross and divides that figure by 9 and 12 to show indicative monthly gross averages over 9 months and 52 weeks.',
+    ],
+    payrollContext:
+      'For the 2026/2027 tax year, the GOV.UK Statutory Maternity Pay (SMP) standard weekly rate is £194.32 (or 90% of average weekly earnings if lower), and the Lower Earnings Limit for SMP qualification is £129.00 per week.',
     assumptions: [
-      'Assumes you intend to return to NHS employment for at least 3 months post-maternity leave to retain the occupational portion of OMP.',
-      'Uses the official 2026/27 SMP weekly rate of £194.32 and Lower Earnings Limit of £129.00/week.',
+      'Assumes you intend to return to NHS employment (with the same or another NHS employer) for at least 3 months after maternity leave to retain the occupational OMP element.',
+      'Calculates gross maternity pay before PAYE Income Tax, Employee Class 1 National Insurance, NHS Pension contributions, and any Student Loan deductions.',
+      'Uses the official 2026/2027 SMP weekly rate of £194.32, Lower Earnings Limit of £129.00/week, and 52.1429 weeks per year conversion.',
     ],
     limitations: [
-      'Annual leave and public holidays continue accruing during maternity leave (often worth 4–6 weeks extra pay/leave on return) and are not added to this cash schedule.',
-      'Keep in Touch (KIT) day payments and Trust equal-monthly pay averaging requests are not modelled automatically.',
+      'Does not automatically model bespoke Trust equal-monthly payroll averaging rules (where payroll may spread OMP only rather than combined OMP + SMP) or monthly PAYE tax refunds.',
+      'Does not calculate Maternity Allowance (DWP), Keep in Touch (KIT) day pay, or annual leave and bank holidays accrued during maternity leave.',
+      'Does not model net take-home pay deductions or pension arrears for unpaid Weeks 40–52.',
     ],
+    conclusionSection: {
+      heading: 'Planning Your NHS Maternity Leave Finances',
+      paragraphs: [
+        'Using this NHS Maternity Pay Calculator gives you a clear baseline of how weekly and monthly gross pay changes across a 52-week leave period—whether you stay on standard staged payments or explore spreading payments over 9 or 12 months. Before finalising your leave dates, request a personalised maternity pay schedule from your NHS Trust HR or payroll department and review how PAYE tax, National Insurance, and NHS Pension contributions affect your net monthly budget.',
+      ],
+      links: [
+        { label: 'Model net take-home pay in our NHS Pay Calculator', href: '/nhs-pay-calculator/' },
+        { label: 'Explore NHS Pension tiers in our NHS Pension Contribution Calculator', href: '/nhs-pension-contribution-calculator/' },
+      ],
+    },
+    faqHeading: 'Frequently Asked Questions',
     faqs: [
       {
-        question: 'Can I choose to spread my NHS maternity pay evenly across all months?',
+        question: 'How does an NHS Maternity Pay Calculator work?',
         answer:
-          'Many NHS Trusts allow you to average your Occupational Maternity Pay evenly across your paid maternity months on request to payroll, smoothing out the income drop in Weeks 27–39.',
+          'Enter your average annual gross NHS earnings and indicate whether you have 12+ months continuous NHS service (for OMP) and 26+ weeks with your current Trust (for SMP). The calculator derives your weekly earnings, maps Weeks 1–8, Weeks 9–26, Weeks 27–39, and unpaid Weeks 40–52 using 2026/2027 rates, and displays your 39-week gross total alongside 9-month and 12-month monthly averages.',
       },
       {
-        question: 'Do I lose my NHS maternity pay if I change Trusts or do not return?',
+        question: 'How much maternity pay do NHS employees receive?',
         answer:
-          'Under Section 15, you must return to work for the NHS (with the same or another NHS employer) for at least 3 months after maternity leave to keep Occupational Maternity Pay; otherwise the Trust can reclaim the occupational element above SMP.',
+          'Under Section 15 of the NHS Terms and Conditions of Service Handbook, eligible staff who have 12+ months continuous NHS service and intend to return to NHS work receive 8 weeks at full pay (inclusive of SMP), 18 weeks at half pay plus £194.32/week SMP (capped at full pay), 13 weeks at £194.32/week SMP (for 2026/2027), and 13 weeks unpaid leave.',
       },
       {
-        question: 'Does unpaid maternity leave (Weeks 40–52) count towards my NHS Pension?',
+        question: 'How long do NHS employees receive full maternity pay?',
         answer:
-          'During paid maternity leave (Weeks 1–39), you pay pension contributions only on what you earn while your employer funds pension accrual on full normal pay. During unpaid leave (Weeks 40–52), you can elect to pay arrears on return if you wish those weeks to count.',
+          'Eligible NHS staff receive full pay for the first 8 weeks of maternity leave under NHS Occupational Maternity Pay—inclusive of any Statutory Maternity Pay or Maternity Allowance receivable—followed by 18 weeks of half pay plus SMP.',
+      },
+      {
+        question: 'What is the difference between NHS occupational maternity pay and SMP?',
+        answer:
+          'Statutory Maternity Pay (SMP) is a legal UK entitlement paid for up to 39 weeks (6 weeks at 90% of average weekly earnings plus 33 weeks at £194.32/week in 2026/2027) if you have 26 weeks with one employer and earn at least £129.00/week. NHS Occupational Maternity Pay (OMP) is an enhanced contractual scheme requiring 12 months continuous NHS service and a 3-month return-to-work commitment.',
+      },
+      {
+        question: 'Can I spread NHS maternity pay over 12 months?',
+        answer:
+          'Under paragraph 15.22 of the NHS Terms and Conditions of Service Handbook, occupational maternity pay may be paid in an alternative way—such as a fixed amount spread equally across 12 months—only by prior agreement with your NHS employer. Spreading payments smooths monthly cash flow across 52 weeks rather than increasing total entitlement.',
+      },
+      {
+        question: 'Can I spread NHS maternity pay over 9 months?',
+        answer:
+          'Some NHS Trusts allow staff to average occupational maternity pay over the 39 paid weeks (roughly 9 months) on prior request to payroll under paragraph 15.22. It is not an automatic national entitlement, so check your local Trust maternity policy before submitting a request.',
+      },
+      {
+        question: 'Does NHS maternity pay continue for 12 months?',
+        answer:
+          'Standard maternity leave can last up to 52 weeks (12 months), but statutory and occupational maternity payments only cover up to 39 weeks; Weeks 40 to 52 are normally unpaid unless you take accrued annual leave or have an agreed 12-month payment-spreading arrangement with payroll.',
+      },
+      {
+        question: 'How many weeks of maternity leave and SMP can NHS employees take?',
+        answer:
+          'Eligible NHS employees can take up to 52 weeks of maternity leave (26 weeks Ordinary Maternity Leave and 26 weeks Additional Maternity Leave), while Statutory Maternity Pay is paid for up to 39 weeks where qualifying criteria are met.',
+      },
+      {
+        question: 'Do all NHS employees qualify for occupational maternity pay?',
+        answer:
+          'No. To qualify for Agenda for Change OMP, you normally need 12 months of continuous service with one or more NHS employers at the start of the 11th week before your expected week of childbirth, must give the required notice, and must intend to return to NHS work for at least 3 months.',
+      },
+      {
+        question: 'What happens if I do not qualify for NHS occupational maternity pay?',
+        answer:
+          'If you have under 12 months continuous NHS service, you do not receive OMP, but you may still qualify for 39 weeks of Statutory Maternity Pay (SMP) if you have 26 weeks service with your current Trust by the qualifying week and earn at least £129.00/week—or Maternity Allowance via Jobcentre Plus if you do not meet SMP rules.',
+      },
+      {
+        question: 'Is NHS maternity pay subject to tax, National Insurance, and pension deductions?',
+        answer:
+          'Yes. Both NHS Occupational Maternity Pay and Statutory Maternity Pay are taxable earnings subject to PAYE Income Tax and Class 1 National Insurance. If you are in the NHS Pension Scheme, during paid leave (Weeks 1–39) you pay contributions only on actual pay received while your employer funds accrual based on your normal unreduced pay.',
+      },
+      {
+        question: 'What happens if I do not return to work after maternity leave?',
+        answer:
+          'Under Section 15, if you do not return to work for the same or another NHS employer for at least 3 months after maternity leave, your Trust can normally require you to repay the occupational maternity pay received above Statutory Maternity Pay (unless exceptional/local provisions apply). You always keep SMP.',
+      },
+      {
+        question: 'What are the Statutory Maternity Pay rates for 2026/2027?',
+        answer:
+          'For 2026/2027, GOV.UK Statutory Maternity Pay is 90% of average weekly earnings for the first 6 weeks, followed by £194.32 per week (or 90% of average weekly earnings, whichever is lower) for the remaining 33 weeks, with a Lower Earnings Limit of £129.00 per week.',
       },
     ],
     relatedCalculators: [
-      'nhs-paternity-pay-calculator',
-      'nhs-annual-leave-calculator',
-      'nhs-sick-pay-calculator',
       'nhs-pay-calculator',
+      'nhs-salary-calculator',
+      'nhs-pension-calculator',
+      'nhs-sick-pay-calculator',
     ],
-    relatedGuides: ['nhs-pay-bands-explained'],
+    relatedGuides: ['nhs-pay-bands-explained', 'nhs-pension-contributions-explained'],
     officialSources: [
       {
-        title: 'Section 15: Leave and Pay for New Parents',
+        title: 'NHS Employers – NHS Terms and Conditions of Service Handbook',
         publisher: 'NHS Employers',
         url: 'https://www.nhsemployers.org/publications/tchandbook',
-        description: 'Official Agenda for Change OMP qualifying rules and schedule.',
+        description: 'Official Section 15 Occupational Maternity Pay qualifying rules, payment stages, and paragraph 15.22 spreading provisions.',
       },
       {
-        title: 'Statutory Maternity Pay Rates 2026/27',
+        title: 'NHS Business Services Authority (NHSBSA)',
+        publisher: 'NHSBSA',
+        url: 'https://www.nhsbsa.nhs.uk/',
+        description: 'Official NHS Pensions and workforce guidance during paid and unpaid maternity leave.',
+      },
+      {
+        title: 'Statutory Maternity Pay and Leave',
         publisher: 'GOV.UK',
-        url: 'https://www.gov.uk/maternity-pay-leave/pay',
-        description: '2026/27 SMP £194.32/week rate and LEL threshold.',
+        url: 'https://www.gov.uk/maternity-pay-leave',
+        description: 'Official eligibility rules for 52 weeks maternity leave and 39 weeks SMP.',
+      },
+      {
+        title: 'Rates and Thresholds for Employers 2026 to 2027',
+        publisher: 'GOV.UK / HMRC',
+        url: 'https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027',
+        description: 'Official 2026/2027 £194.32/week SMP rate and £129.00/week Lower Earnings Limit.',
+      },
+      {
+        title: 'Statutory Maternity Pay Tables 2026',
+        publisher: 'GOV.UK / HMRC',
+        url: 'https://www.gov.uk/government/publications/statutory-maternity-pay-table-of-dates-for-employee-entitlement/statutory-maternity-pay-tables-2026',
+        description: 'Official qualifying week and due-date calculation tables for 2026.',
       },
     ],
     lastUpdated: '2026-04-10',

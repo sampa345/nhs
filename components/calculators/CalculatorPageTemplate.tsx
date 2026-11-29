@@ -282,6 +282,49 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
             </section>
           )}
 
+          {calc.editorialSections?.map((section) => (
+            <section key={section.heading} className="space-y-4">
+              <h2 className="font-display text-xl font-bold tracking-tight text-[#2F3432] sm:text-2xl">
+                {section.heading}
+              </h2>
+              {section.paragraphs.map((p) => (
+                <p key={p} className="text-sm leading-relaxed text-slate-700 sm:text-base">
+                  {p}
+                </p>
+              ))}
+              {section.subsections && section.subsections.length > 0 && (
+                <div className="space-y-5 pt-1">
+                  {section.subsections.map((sub) => (
+                    <div key={sub.heading} className="space-y-2.5">
+                      <h3 className="font-display text-lg font-bold text-[#2F3432]">
+                        {sub.heading}
+                      </h3>
+                      {sub.paragraphs.map((sp) => (
+                        <p key={sp} className="text-sm leading-relaxed text-slate-700 sm:text-base">
+                          {sp}
+                        </p>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
+              {section.links && section.links.length > 0 && (
+                <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1">
+                  {section.links.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0074BA] hover:underline"
+                    >
+                      <span>{link.label}</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </section>
+          ))}
+
           <AdSlot placement="between-sections" />
 
           <section className="space-y-4">
@@ -359,6 +402,33 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
               </ul>
             </div>
           </section>
+
+          {calc.conclusionSection && (
+            <section className="space-y-4">
+              <h2 className="font-display text-xl font-bold tracking-tight text-[#2F3432] sm:text-2xl">
+                {calc.conclusionSection.heading}
+              </h2>
+              {calc.conclusionSection.paragraphs.map((p) => (
+                <p key={p} className="text-sm leading-relaxed text-slate-700 sm:text-base">
+                  {p}
+                </p>
+              ))}
+              {calc.conclusionSection.links && calc.conclusionSection.links.length > 0 && (
+                <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1">
+                  {calc.conclusionSection.links.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0074BA] hover:underline"
+                    >
+                      <span>{link.label}</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
 
           <FaqAccordion faqs={calc.faqs} heading={calc.faqHeading} />
         </div>

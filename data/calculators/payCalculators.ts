@@ -3,32 +3,32 @@ import type { CalculatorDefinition } from '@/types/calculator';
 export const PAY_CALCULATORS: CalculatorDefinition[] = [
   {
     slug: 'nhs-pay-calculator',
-    title: 'NHS Pay Calculator 2026/27',
+    title: 'NHS Pay Calculator 2026/2027',
     shortTitle: 'NHS Pay Calculator',
     category: 'nhs-pay-calculators',
     iconName: 'Calculator',
-    metaTitle: 'NHS Pay Calculator 2026/27 | NHS Take Home Pay Calculator',
+    metaTitle: 'NHS Pay Calculator 2026/27 – Estimate NHS Take Home Pay',
     metaDescription:
-      'Free 2026/27 NHS pay calculator & take home pay calculator NHS staff use to estimate net salary, tax, NI, pension deductions, and NHS back pay.',
+      'Use our NHS Pay Calculator 2026/2027 to estimate your NHS take-home pay. Explore NHS salaries, pension deductions, Income Tax and National Insurance.',
     shortDescription:
-      'All-in-one 2026/2027 NHS salary, back pay, and net take-home pay calculator supporting AfC bands, London HCAS, pension tiers, and UK nations.',
+      'All-in-one 2026/2027 NHS salary and net take-home pay calculator supporting AfC bands, London HCAS, pension tiers, tax codes, and UK nations.',
     intro:
-      'Use our free NHS pay calculator to estimate your gross salary, monthly take-home pay, and backdated pay arrears across England, Wales, Scotland, and Northern Ireland. Built as an accurate pay calculator NHS staff can rely on, this updated NHS pay calculator 2026/27 tool reflects the 3.3% Agenda for Change uplift effective 1 April 2026 alongside London weighting, NHS Pension tiers, Income Tax, National Insurance, and Student Loans.',
+      'Use our free NHS Pay Calculator to estimate gross salary and monthly take-home pay across the UK—built as an accurate pay calculator NHS staff can rely on for 2026/2027 tax, NI, and pension.',
     isPopular: true,
     isFeatured: true,
-    calculatorSectionHeading: 'NHS Take Home Pay & Back Pay Calculator',
+    calculatorSectionHeading: 'Calculate Your NHS Take Home Pay',
     calculatorSectionDescription:
-      'Configure your UK nation, Agenda for Change band, contracted hours, and optional back pay arrears below using our 2026/27 NHS take home pay calculator.',
-    howToUseHeading: 'How to Use the NHS Pay Calculator 2026',
+      'Select your UK nation, Agenda for Change pay band or custom salary, contracted hours, and deductions below using our 2026/27 NHS take home pay calculator.',
+    howToUseHeading: 'How to Use the NHS Pay Calculator',
     howToUse: [
-      'Choose your UK nation (England, Wales, Scotland, or Northern Ireland) so the NHS pay calculator 2026 engine applies the right Agenda for Change pay scales, standard weekly hours (37.5h vs 36h), pension tiers, and HMRC or Scottish tax bands.',
-      'Select your Agenda for Change pay band and increment point—or switch to Custom Salary if you are a resident doctor, consultant, dentist, or VSM employee.',
-      'Add your contracted weekly hours, London HCAS zone, monthly unsocial hours pay, salary sacrifice deduction, NHS Pension status, HMRC tax code, Student Loan plan, or toggle the built-in NHS back pay calculator for arrears.',
+      'Choose your UK nation (England, Wales, Scotland, or Northern Ireland) so this NHS pay calculator 2026 tool loads the right Agenda for Change pay scales, full-time weekly hours (37.5h or 36h), pension tiers, and UK or Scottish tax bands.',
+      'Select your Agenda for Change pay band and increment point—or tick custom annual salary if you are a doctor, dentist, or Very Senior Manager—then choose any applicable London HCAS zone.',
+      'Enter your contracted weekly hours, monthly unsocial hours pay, monthly salary sacrifice, HMRC tax code, pay frequency, NHS Pension enrolment, Student Loan plan, or optional back pay arrears.',
     ],
-    referenceTableHeading: 'NHS Pay Bands and Salary Rates for 2026/27',
+    referenceTableHeading: 'NHS Pay Bands and Salary Information',
     referenceTableIntro: [
-      'Agenda for Change (AfC) covers most non-medical NHS staff across Bands 2 to 9, with each band divided into Entry, Intermediate, and Top pay points based on years of experience and pay progression milestones. In England for 2026/27, full-time salaries span from £25,272 at Band 2 up to £129,783 at the top of Band 9 (plus High Cost Area Supplements for Inner London, Outer London, and Fringe sites).',
-      'The table below summarises the NHS pay calculator 2026 England basic salary ranges across all Agenda for Change bands before overtime, unsocial hours, or London weighting:',
+      'Most non-medical NHS staff—including nurses, midwives, healthcare assistants, paramedics, allied health professionals, and administrative teams—are paid under the Agenda for Change (AfC) framework across Bands 2 to 9 (Band 1 is closed to new starters). Salaries depend on your pay band, increment step (Entry, Intermediate, or Top), contracted hours, and High Cost Area Supplement (HCAS) zone.',
+      'Because NHS pay is devolved, rates differ across England, Wales, Scotland (which operates a 36-hour standard working week and STAC pay scales), and Northern Ireland. The table below shows 2026/27 England Agenda for Change basic annual salaries before overtime, unsocial hours, or London weighting:',
     ],
     referenceTable: {
       caption: 'NHS Pay Scales 2026/27 — England Agenda for Change Bands 2–9 (37.5h/wk, Outside London)',
@@ -48,13 +48,13 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
       ],
     },
     referenceTableLink: {
-      label: 'Compare Bands 2–9 side by side and calculate promotions with our NHS Band Calculator',
+      label: 'Compare Bands 2–9 side by side and model promotions with our NHS Band Calculator',
       href: '/nhs-band-calculator/',
     },
-    takeHomeSectionHeading: 'How Much Will I Take Home After Tax and Pension?',
+    takeHomeSectionHeading: 'NHS Take Home Pay Calculator: Understanding Your NHS Salary',
     takeHomeParagraphs: [
-      'Your gross NHS salary—made up of pro-rata basic pay, any London High Cost Area Supplement, and regular unsocial hours enhancements—is only the starting point. Monthly take-home pay depends on four statutory and scheme deductions: NHS Pension contributions (5.2% to 12.5% in England and Wales, or 5.7% to 12.7% in Scotland), Income Tax after your Personal Allowance (£12,570 on a 1257L tax code), Class 1 National Insurance (8% main rate and 2% above £50,270), and any Student Loan plan.',
-      'Because NHS Pension deductions are taken under a Net Pay Arrangement, they lower your taxable pay before Income Tax is calculated—reducing your real pension cost by 20% for basic-rate taxpayers or 40% to 48% for higher earners.',
+      'Your headline annual NHS salary is only your starting gross pay. When using an NHS take home pay calculator, net pay is the money remaining after statutory and scheme deductions—principally NHS Pension contributions, UK or Scottish Income Tax, Employee Class 1 National Insurance, any Student Loan or Postgraduate Loan repayments, and optional salary sacrifice arrangements.',
+      'As a take home pay calculator NHS employees rely on for budgeting across full-time and part-time rosters, this page also accounts for pro-rata hours, London HCAS allowances, and regular Section 2 unsocial hours supplements so your monthly net estimate closely reflects an ESR payslip.',
     ],
     example: {
       scenarioTitle: 'Band 5 Nurse (England Entry Point, Outside London)',
@@ -62,33 +62,69 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
         'Jurisdiction: England (37.5h/week)',
         'Pay Point: Band 5 Entry (£32,073)',
         'NHS Pension: Opted In (8.3% tier)',
-        'Student Loan: Plan 2',
+        'Tax Code: 1257L · Student Loan: Plan 2',
       ],
       outputsSummary: [
-        { label: 'Gross Annual Pay', value: '£32,073.00' },
-        { label: 'NHS Pension (8.3%)', value: '£2,662.06 / yr' },
-        { label: 'Income Tax & NI', value: '£4,913.83 / yr' },
-        { label: 'Student Loan (Plan 2)', value: '£241.92 / yr' },
-        { label: 'Estimated Monthly Net Pay', value: '£2,021.27 / mo' },
+        { label: 'Total Gross Annual Pay', value: '£32,073.00' },
+        { label: 'NHS Pension (8.3%)', value: '-£2,662.06 / yr' },
+        { label: 'Income Tax (20% above £12,570)', value: '-£3,368.19 / yr' },
+        { label: 'Employee National Insurance (8%)', value: '-£1,560.24 / yr' },
+        { label: 'Student Loan (Plan 2, 9% above £29,385)', value: '-£241.92 / yr' },
+        { label: 'Estimated Annual Net Pay', value: '£24,240.59 / yr' },
+        { label: 'Estimated Monthly Net Pay', value: '£2,020.05 / mo' },
       ],
       explanation:
-        'Pension contributions lower taxable income from £32,073 to £29,410.94 before 20% Income Tax is applied, while NI (8%) and Plan 2 Student Loan (9%) are assessed on gross pay above their respective thresholds.',
+        'Under Net Pay Arrangement rules, the £2,662.06 pension contribution reduces taxable income from £32,073.00 to £29,410.94 before 20% Income Tax is calculated, while Class 1 NI (8%) and Plan 2 Student Loan (9%) are assessed on gross pay above £12,570 and £29,385 respectively.',
     },
     payRiseSection: {
-      heading: 'NHS Back Pay Calculator – How Backdated Pay Awards Are Taxed',
+      heading: 'NHS Pay Calculator (2026/2027)',
       paragraphs: [
-        'When an annual Agenda for Change pay award is confirmed after 1 April, Trusts issue a lump-sum arrears payment covering the months elapsed since the effective date. Our built-in NHS back pay calculator lets you select how many months of arrears are owed (for example, 3 or 4 months) and the uplift percentage to estimate both gross back pay and net arrears after deductions.',
-        'Because NHS back pay is processed through normal PAYE payroll, Income Tax, Class 1 National Insurance, NHS Pension contributions, and any Student Loan deductions are all taken from the arrears lump sum. While a large back-pay month can temporarily push single-month NI or Student Loan thresholds higher, cumulative Income Tax automatically balances across the 2026/27 tax year.',
+        'This NHS pay calculator 2026/2027 edition separates the NHS pay year (1 April 2026 to 31 March 2027) from the UK tax year (6 April 2026 to 5 April 2027). England and Wales Agenda for Change scales incorporate the 3.3% consolidated uplift effective 1 April 2026, while Scotland uses 2026/27 STAC figures with a 36-hour full-time week and Northern Ireland models parity scales.',
+        'Statutory deductions use verified 2026/27 HMRC Income Tax thresholds, Employee National Insurance rates, NHSBSA and SPPA pension brackets, and Student Loan thresholds. Where local Trust pay awards or backdated arrears apply, you can enter a custom salary or toggle the built-in back pay arrears estimator.',
       ],
     },
-    howItWorksHeading: 'How Is NHS Pay Calculated?',
+    editorialSections: [
+      {
+        heading: 'NHS Pension Contributions and Salary Deductions',
+        paragraphs: [
+          'If you are enrolled in the NHS Pension Scheme, your employee contribution rate depends on your actual annualised pensionable pay—including pro-rata basic salary, London HCAS, and regular Section 2 unsocial hours up to full-time hours, while paid Section 3 overtime above full-time hours is excluded.',
+          'For 2026/27, NHSBSA member tiers in England and Wales run from 5.2% to 12.5% (and SPPA tiers in Scotland run from 5.7% to 12.7%). Because NHS pension contributions use a Net Pay Arrangement, they are deducted before Income Tax—saving you 20% tax as a basic-rate taxpayer or 40% to 48% as a higher earner—though they do not reduce National Insurance or Student Loan repayments. Salary sacrifice schemes such as NHS Fleet cars or Cycle to Work reduce gross pay before tax, NI, Student Loan, and pension calculations.',
+        ],
+        links: [
+          { label: 'Project 2015 CARE benefits in the NHS Pension Calculator', href: '/nhs-pension-calculator/' },
+          { label: 'Check tier boundaries in the NHS Pension Contribution Calculator', href: '/nhs-pension-contribution-calculator/' },
+        ],
+      },
+      {
+        heading: 'Income Tax and National Insurance',
+        paragraphs: [
+          'On a standard 1257L HMRC tax code in 2026/27, you receive a £12,570 tax-free Personal Allowance (tapered by £1 for every £2 earned above £100,000). Across England, Wales, and Northern Ireland, taxable pay above the Personal Allowance is charged at 20% Basic rate up to £50,270 total taxable income, 40% Higher rate from £50,271 to £125,140, and 45% Additional rate above £125,140. Scottish taxpayers pay Scottish Income Tax across six bands (19% Starter, 20% Basic, 21% Intermediate, 42% Higher, 45% Advanced, and 48% Top rate).',
+          'Employee Class 1 National Insurance (Category A) applies at 8% on gross NIable pay between £12,570 and £50,270 per year, and 2% above £50,270. If your payslip shows a non-standard tax code such as BR, D0, or a K-code, enter it in the HMRC Tax Code field above to see how it alters your net pay.',
+        ],
+        links: [
+          { label: 'Explore tax bands in detail with the NHS Tax Calculator', href: '/nhs-tax-calculator/' },
+          { label: 'Inspect NI thresholds in the NHS National Insurance Calculator', href: '/nhs-national-insurance-calculator/' },
+        ],
+      },
+      {
+        heading: 'Understanding Your NHS Pay Calculator Results',
+        paragraphs: [
+          'Your results panel displays your Estimated Net Take-Home pay in your chosen pay frequency (monthly, four-weekly, weekly, or annual), your Total Gross Annual Pay, your effective net hourly rate, a line-by-line Annual & Monthly Payslip Breakdown (covering pro-rata basic salary, London HCAS, unsocial hours, salary sacrifice, NHS Pension, Income Tax, National Insurance, and Student Loans), and an Income Tax Band-by-Band Breakdown.',
+          'This calculator provides an estimated indication of NHS take-home pay based on the information entered. Actual pay may vary depending on your NHS pay band, location, employment arrangements, tax code, pension contributions and other deductions. Always check your official payslip and relevant NHS or HMRC guidance.',
+        ],
+        links: [
+          { label: 'Compare gross pay periods & pay rises in the NHS Salary Calculator', href: '/nhs-salary-calculator/' },
+          { label: 'Estimate extra shift earnings in the NHS Overtime Calculator', href: '/nhs-overtime-calculator/' },
+        ],
+      },
+    ],
+    howItWorksHeading: 'How Does the NHS Pay Calculator Work?',
     howItWorks: [
-      'In this NHS pay calculator 2026 engine, pro-rata basic pay is calculated by scaling your full-time Agenda for Change salary by your contracted weekly hours relative to 37.5 hours in England, Wales, and Northern Ireland (or 36.0 hours in NHS Scotland). If you work part-time, both your basic pay and any High Cost Area Supplement are scaled proportionally.',
-      'London High Cost Area Supplements (Inner London 20%, Outer London 15%, and Fringe 5%) are bounded by official 2026/27 minimum and maximum caps before being added to pensionable earnings. Any regular monthly unsocial hours pay is also included in pensionable pay.',
-      'From gross pensionable pay, your NHS Pension tier contribution is deducted under a Net Pay Arrangement before Income Tax is assessed. Class 1 National Insurance (8% main rate, 2% upper rate) and Student Loan repayments are calculated on gross NIable pay after any salary sacrifice.',
+      'First, the calculator scales your selected full-time Agenda for Change salary (or custom salary) by your contracted weekly hours relative to 37.5 hours in England, Wales, and Northern Ireland—or 36.0 hours in NHS Scotland—to determine pro-rata basic pay. Any London High Cost Area Supplement (Inner 20%, Outer 15%, or Fringe 5% within official 2026/27 min/max caps) and regular monthly unsocial hours pay are added to reach gross annual pay.',
+      'Next, if salary sacrifice is entered, it is deducted from gross pay before assessing your 2026/27 NHS Pension tier on actual pensionable earnings. Under Net Pay Arrangement rules, your pension contribution is subtracted from taxable pay before applying HMRC or Scottish Income Tax bands, while Class 1 National Insurance and Student Loan repayments (Plan 1, 2, 4, 5, and Postgraduate Loan) are calculated on gross NIable pay.',
     ],
     payrollContext:
-      'For 2026/2027, England and Wales Agenda for Change salaries incorporate the 3.3% uplift effective 1 April 2026, while NHS Scotland operates a 36-hour standard working week with distinct STAC pay points and SPPA pension tiers. Custom tax codes such as 1257L, BR, D0, or K-codes can be tested directly in the inputs panel.',
+      'Because part-time NHS pension tiers are assessed on actual annualised pensionable pay rather than full-time equivalent salary, reducing contracted hours can lower both your pension percentage and effective tax rate simultaneously.',
     assumptions: [
       'Defaults to standard 1257L HMRC tax code and Category A Employee National Insurance unless another code is entered.',
       'Paid Section 3 overtime above full-time hours is excluded from pensionable pay, whereas regular Section 2 unsocial hours enhancements are pensionable.',
@@ -99,39 +135,73 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
       'Resident doctors, SAS doctors, and consultants should switch to Custom Salary to enter their exact nodal point and clinical excellence awards.',
       'One-off back-pay or bonus months can cause temporary PAYE NI or Student Loan spikes that do not always refund automatically like cumulative Income Tax.',
     ],
-    faqHeading: 'Frequently Asked Questions About NHS Pay',
+    conclusionSection: {
+      heading: 'Using Your Estimate to Plan Your NHS Finances',
+      paragraphs: [
+        'Whether you are starting a new Band 5 clinical post, comparing a Band 6 promotion, adjusting contracted hours, or checking how a 2026/27 pay award affects your monthly budget, this NHS pay calculator helps you see where every pound of gross pay goes. Re-run scenarios whenever your tax code, shift pattern, or pension tier changes, and confirm final figures against your Trust ESR payslip.',
+      ],
+      links: [
+        { label: 'Read our 2026/2027 NHS Pay Bands Explained Guide', href: '/blog/nhs-pay-bands-explained/' },
+      ],
+    },
+    faqHeading: 'Frequently Asked Questions',
     faqs: [
       {
-        question: 'Does this NHS Pay Calculator 2026 include the 2026/27 pay rise?',
+        question: 'How does an NHS Pay Calculator work?',
         answer:
-          'Yes. England and Wales scales reflect the 3.3% consolidated 2026/27 Agenda for Change award effective 1 April 2026, and Scotland reflects the 2026/27 STAC pay circular with its 36-hour standard full-time week—giving you an up-to-date NHS pay calculator 2026 estimate.',
+          'Choose your UK nation, Agenda for Change pay band or custom salary, contracted hours, London HCAS zone, and deductions. The calculator works out your pro-rata gross pay, matches your 2026/27 NHS Pension tier, applies Net Pay Income Tax relief, and deducts Class 1 National Insurance and Student Loans to estimate monthly and annual take-home pay.',
       },
       {
-        question: 'How accurate is a take home pay calculator NHS staff use for part-time shifts?',
+        question: 'How much is NHS take-home pay?',
         answer:
-          'This take home pay calculator NHS tool scales both your pro-rata basic salary and London HCAS to your contracted hours (such as 22.5 or 30 hours) and matches your NHS Pension tier on actual pensionable pay rather than full-time equivalent salary, closely matching ESR payslips.',
+          'NHS take-home pay depends on your pay band, contracted hours, nation, pension tier, tax code, and Student Loan plan. For example, in England for 2026/27 (Outside London, active NHS Pension, 1257L code, no Student Loan), full-time Band 5 net pay ranges from roughly £2,040/month at Entry (£32,073 gross) to £2,381/month at Top (£39,043 gross).',
       },
       {
-        question: 'How do I use the NHS back pay calculator for delayed pay awards?',
+        question: 'How do I calculate my NHS salary after tax?',
         answer:
-          'Tick "Estimate NHS back pay arrears" inside the calculator panel, set the number of months since 1 April, and enter the pay award percentage (default 3.3%). The calculator compares your pre-uplift and uplifted pay to estimate both your gross arrears and net back pay after tax, NI, pension, and Student Loans.',
+          'Start with your gross annual pay (basic salary plus any HCAS and unsocial hours), subtract salary sacrifice and your NHS Pension contribution first, apply Income Tax above your Personal Allowance (£12,570 on 1257L), and then deduct 8%/2% Class 1 National Insurance and any Student Loan repayments on gross NIable pay.',
       },
       {
-        question: 'How do monthly unsocial hours and salary sacrifice affect take-home pay?',
+        question: 'How much does an NHS Band 5 nurse take home?',
         answer:
-          'Monthly unsocial hours enhancements increase your gross pensionable pay—raising Income Tax, NI, Student Loans, and potentially your NHS Pension tier—while salary sacrifice reduces gross pay before tax, NI, Student Loan, and pension calculations.',
+          'In England for 2026/27, a full-time Band 5 Entry nurse (£32,073 gross, Outside London, opted into the 8.3% NHS Pension tier) takes home an estimated £2,040.21 per month without a Student Loan, or £2,020.05 per month with a Plan 2 Student Loan.',
       },
       {
-        question: 'Why are my Northern Ireland results labelled as parity?',
+        question: 'How much does an NHS Band 6 employee take home?',
         answer:
-          'Northern Ireland HSC pay normally mirrors UK PRB parity recommendations (3.3%), though formal payout timing depends on Department of Health NI executive sign-off. You can switch to Custom Salary to test a transitional figure at any time.',
+          'For 2026/27 in England (Outside London, active 9.8% NHS Pension tier, 1257L tax code, no Student Loan), full-time Band 6 net pay is estimated at around £2,429.78 per month at Entry (£39,959 gross) up to £2,865.96 per month at Top (£48,117 gross), before any unsocial hours enhancements.',
+      },
+      {
+        question: 'What deductions are taken from NHS salaries?',
+        answer:
+          'Standard statutory and scheme deductions on an NHS payslip include NHS Pension contributions, PAYE Income Tax, Employee Class 1 National Insurance, and Student or Postgraduate Loan repayments where applicable, alongside optional items such as salary sacrifice.',
+      },
+      {
+        question: 'How much pension do NHS employees pay?',
+        answer:
+          'In 2026/27, England and Wales NHSBSA member contribution tiers range from 5.2% to 12.5% based on actual pensionable pay, while NHS Scotland SPPA tiers range from 5.7% to 12.7%. Because contributions are taken before Income Tax, the net cost is reduced by your marginal tax rate.',
+      },
+      {
+        question: 'Does NHS take-home pay include pension deductions?',
+        answer:
+          'Yes, by default the calculator includes NHS Pension Scheme deductions because most eligible staff are enrolled automatically. If you have opted out, untick the NHS Pension checkbox to view take-home pay without pension deductions.',
+      },
+      {
+        question: 'Can I calculate NHS part-time pay?',
+        answer:
+          'Yes. Enter your contracted weekly hours (such as 22.5 or 30 hours) in the Contracted Weekly Hours field. The calculator scales both your basic salary and London HCAS proportionally and matches your NHS Pension tier on your actual pro-rata pensionable earnings.',
+      },
+      {
+        question: 'Is this NHS Pay Calculator suitable for 2026/2027?',
+        answer:
+          'Yes. It combines the 2026/27 UK tax year rules (6 April 2026 to 5 April 2027) for Income Tax, National Insurance, and Student Loans with 2026/27 NHS Agenda for Change pay scales and NHSBSA/SPPA pension tiers across all four UK nations.',
       },
     ],
     relatedCalculators: [
       'nhs-salary-calculator',
       'nhs-band-calculator',
       'nhs-pension-calculator',
-      'nhs-unsocial-hours-calculator',
+      'nhs-tax-calculator',
     ],
     relatedGuides: ['nhs-pay-bands-explained', 'nhs-pension-contributions-explained'],
     officialSources: [
@@ -142,10 +212,28 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
         description: 'Official 2026/27 Agenda for Change pay scales reflecting the 3.3% uplift from 1 April 2026.',
       },
       {
-        title: 'Income Tax & National Insurance Rates 2026/27',
+        title: 'NHS Pensions – Official Member Information',
+        publisher: 'NHSBSA',
+        url: 'https://www.nhsbsa.nhs.uk/nhs-pensions',
+        description: 'Official NHSBSA guidance on member contribution rates and scheme rules.',
+      },
+      {
+        title: 'Income Tax Rates and Personal Allowances',
         publisher: 'GOV.UK / HMRC',
         url: 'https://www.gov.uk/income-tax-rates',
-        description: 'UK statutory tax bands and Personal Allowance rules.',
+        description: 'Official UK Income Tax bands and Personal Allowance thresholds.',
+      },
+      {
+        title: 'National Insurance Rates and Thresholds',
+        publisher: 'GOV.UK / HMRC',
+        url: 'https://www.gov.uk/national-insurance-rates-letters',
+        description: 'Official Class 1 Employee National Insurance rates and thresholds.',
+      },
+      {
+        title: 'Tax Codes Explained',
+        publisher: 'GOV.UK / HMRC',
+        url: 'https://www.gov.uk/tax-codes',
+        description: 'Guidance on understanding and checking your HMRC PAYE tax code.',
       },
     ],
     lastUpdated: '2026-04-10',

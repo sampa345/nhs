@@ -76,6 +76,20 @@ export interface CalculatorDefinition {
     heading: string;
     paragraphs: string[];
   };
+  editorialSections?: {
+    heading: string;
+    paragraphs: string[];
+    subsections?: {
+      heading: string;
+      paragraphs: string[];
+    }[];
+    links?: { label: string; href: string }[];
+  }[];
+  conclusionSection?: {
+    heading: string;
+    paragraphs: string[];
+    links?: { label: string; href: string }[];
+  };
   example: ExampleCalculation;
   assumptions: string[];
   limitations: string[];
