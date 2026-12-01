@@ -75,10 +75,25 @@ export interface CalculatorDefinition {
   payRiseSection?: {
     heading: string;
     paragraphs: string[];
+    table?: {
+      caption: string;
+      headers: string[];
+      rows: string[][];
+    };
+    subsections?: {
+      heading: string;
+      paragraphs: string[];
+    }[];
+    links?: { label: string; href: string }[];
   };
   editorialSections?: {
     heading: string;
     paragraphs: string[];
+    table?: {
+      caption: string;
+      headers: string[];
+      rows: string[][];
+    };
     subsections?: {
       heading: string;
       paragraphs: string[];

@@ -29,6 +29,7 @@ export function buildOrganizationNode(): SchemaNode {
     '@id': SCHEMA_IDS.organization,
     name: SITE_CONFIG.name,
     url: `${SITE_CONFIG.domain}/`,
+    logo: resolveAbsoluteAssetUrl('/android-chrome-512x512.png'),
     description:
       'Independent UK NHS salary, pension, shift enhancement, leave, and tax calculator platform. Not affiliated with or endorsed by the NHS.',
     email: SITE_CONFIG.email,

@@ -279,6 +279,97 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
                   {p}
                 </p>
               ))}
+              {calc.payRiseSection.table && (
+                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                  <div className="border-b border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-600 sm:px-4">
+                    {calc.payRiseSection.table.caption}
+                  </div>
+                  <div className="divide-y divide-slate-100 sm:hidden">
+                    {calc.payRiseSection.table.rows.map((row) => (
+                      <div key={row.join('-')} className="space-y-2 p-3.5">
+                        <p className="text-sm font-semibold text-[#2F3432]">{row[0]}</p>
+                        <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
+                          {calc.payRiseSection!.table!.headers.slice(1).map((header, hIdx) => (
+                            <div key={header} className="flex flex-col">
+                              <dt className="text-slate-500">{header}</dt>
+                              <dd className="font-mono font-semibold tabular-nums text-[#2F3432]">
+                                {row[hIdx + 1] ?? '—'}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
+                    ))}
+                  </div>
+                  <div
+                    className="hidden overflow-x-auto sm:block"
+                    tabIndex={0}
+                    role="region"
+                    aria-label={calc.payRiseSection.table.caption}
+                  >
+                    <table className="w-full text-left text-xs sm:text-sm">
+                      <caption className="sr-only">{calc.payRiseSection.table.caption}</caption>
+                      <thead className="border-b border-slate-200 bg-white text-slate-600">
+                        <tr>
+                          {calc.payRiseSection.table.headers.map((h) => (
+                            <th key={h} scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {calc.payRiseSection.table.rows.map((row) => (
+                          <tr key={row.join('-')}>
+                            {row.map((cell, cIdx) => (
+                              <td
+                                key={`${cell}-${cIdx}`}
+                                className={`px-4 py-3 whitespace-nowrap ${
+                                  cIdx === 0
+                                    ? 'font-semibold text-[#2F3432]'
+                                    : 'font-mono tabular-nums text-slate-700'
+                                }`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+              {calc.payRiseSection.subsections && calc.payRiseSection.subsections.length > 0 && (
+                <div className="space-y-5 pt-1">
+                  {calc.payRiseSection.subsections.map((sub) => (
+                    <div key={sub.heading} className="space-y-2.5">
+                      <h3 className="font-display text-lg font-bold text-[#2F3432]">
+                        {sub.heading}
+                      </h3>
+                      {sub.paragraphs.map((sp) => (
+                        <p key={sp} className="text-sm leading-relaxed text-slate-700 sm:text-base">
+                          {sp}
+                        </p>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
+              {calc.payRiseSection.links && calc.payRiseSection.links.length > 0 && (
+                <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1">
+                  {calc.payRiseSection.links.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0074BA] hover:underline"
+                    >
+                      <span>{link.label}</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
+              )}
             </section>
           )}
 
@@ -292,6 +383,69 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
                   {p}
                 </p>
               ))}
+              {section.table && (
+                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                  <div className="border-b border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-600 sm:px-4">
+                    {section.table.caption}
+                  </div>
+                  {/* Mobile-friendly stacked card summary */}
+                  <div className="divide-y divide-slate-100 sm:hidden">
+                    {section.table.rows.map((row) => (
+                      <div key={row.join('-')} className="space-y-2 p-3.5">
+                        <p className="text-sm font-semibold text-[#2F3432]">{row[0]}</p>
+                        <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
+                          {section.table!.headers.slice(1).map((header, hIdx) => (
+                            <div key={header} className="flex flex-col">
+                              <dt className="text-slate-500">{header}</dt>
+                              <dd className="font-mono font-semibold tabular-nums text-[#2F3432]">
+                                {row[hIdx + 1] ?? '—'}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
+                    ))}
+                  </div>
+                  {/* Tablet & desktop tabular view */}
+                  <div
+                    className="hidden overflow-x-auto sm:block"
+                    tabIndex={0}
+                    role="region"
+                    aria-label={section.table.caption}
+                  >
+                    <table className="w-full text-left text-xs sm:text-sm">
+                      <caption className="sr-only">{section.table.caption}</caption>
+                      <thead className="border-b border-slate-200 bg-white text-slate-600">
+                        <tr>
+                          {section.table.headers.map((h) => (
+                            <th key={h} scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {section.table.rows.map((row) => (
+                          <tr key={row.join('-')}>
+                            {row.map((cell, cIdx) => (
+                              <td
+                                key={`${cell}-${cIdx}`}
+                                className={`px-4 py-3 whitespace-nowrap ${
+                                  cIdx === 0
+                                    ? 'font-semibold text-[#2F3432]'
+                                    : 'font-mono tabular-nums text-slate-700'
+                                }`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
               {section.subsections && section.subsections.length > 0 && (
                 <div className="space-y-5 pt-1">
                   {section.subsections.map((sub) => (

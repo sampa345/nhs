@@ -116,7 +116,7 @@ export const ENGLAND_AFC_SCALES_2026_2027: AfcBandScale[] = [
     standardWeeklyHours: 37.5,
     points: [
       { stepName: 'Entry Point', yearsExperience: '0–2 years', annualSalary: 49387 },
-      { stepName: 'Intermediate Point', yearsExperience: '2–5 years', annualSalary: 51930 },
+      { stepName: 'Intermediate Point', yearsExperience: '2–5 years', annualSalary: 51932 },
       { stepName: 'Top Point', yearsExperience: '5+ years', annualSalary: 56515 },
     ],
   },
@@ -171,7 +171,7 @@ export const ENGLAND_AFC_SCALES_2026_2027: AfcBandScale[] = [
     standardWeeklyHours: 37.5,
     points: [
       { stepName: 'Entry Point', yearsExperience: '0–2 years', annualSalary: 112782 },
-      { stepName: 'Intermediate Point', yearsExperience: '2–5 years', annualSalary: 119578 },
+      { stepName: 'Intermediate Point', yearsExperience: '2–5 years', annualSalary: 119583 },
       { stepName: 'Top Point', yearsExperience: '5+ years', annualSalary: 129783 },
     ],
   },

@@ -531,73 +531,203 @@ export const EMPLOYMENT_CALCULATORS: CalculatorDefinition[] = [
   },
   {
     slug: 'nhs-redundancy-pay-calculator',
-    title: 'NHS Redundancy Pay Calculator (2026/2027)',
+    title: 'NHS Redundancy Pay Calculator 2026/2027',
     shortTitle: 'NHS Redundancy Pay Calculator',
     category: 'nhs-employment-calculators',
     iconName: 'ShieldAlert',
-    metaTitle: 'NHS Redundancy Pay Calculator | NHS Staff Calculator',
+    metaTitle: 'NHS Redundancy Pay Calculator 2026/2027 | Estimate Your Pay',
     metaDescription:
-      'Calculate 2026/27 NHS Section 16 redundancy pay using 1 month per year of service, £23k floor, £80k ceiling, 24-month cap, and £30k tax-free rules.',
+      'Use our NHS Redundancy Pay Calculator 2026/2027 to estimate potential redundancy pay. Explore NHS service rules, eligibility and £30,000 tax treatment.',
     shortDescription:
       'Section 16 contractual redundancy calculator applying the 24-month cap, £23,000 floor, £80,000 ceiling, and £30,000 HMRC tax exemption.',
     intro:
-      'Estimate your NHS Agenda for Change Section 16 contractual redundancy entitlement, including the £23,000 earnings floor, £80,000 cap, 24-month maximum, and £30,000 HMRC tax-free allowance.',
+      'Use our free NHS Redundancy Pay Calculator to estimate Section 16 contractual redundancy pay for 2026/2027—covering reckonable service, £23,000–£80,000 bounds, and HMRC tax-free rules.',
+    calculatorSectionHeading: 'Calculate Your NHS Redundancy Pay',
+    calculatorSectionDescription:
+      'Enter your actual annual basic salary and complete years of reckonable NHS service below to calculate NHS redundancy pay using our 2026/2027 England Section 16 estimator.',
+    howToUseHeading: 'How to Use This Redundancy Pay Calculator',
     howToUse: [
-      'Enter your actual annual basic salary (or your actual part-time pro-rata basic salary if working under 37.5 hours/week).',
-      'Enter your total complete years of continuous reckonable NHS service (minimum 2 complete years / 104 weeks required to qualify).',
-      'Review your gross redundancy entitlement, the £30,000 HMRC tax-free band, and any taxable excess above £30,000.',
+      'Enter your Actual Annual Basic Salary in pounds (or your actual part-time basic salary before deductions; see the part-time note below regarding pro-rata thresholds).',
+      'Enter your total Complete Years of Reckonable NHS Service (whole completed years only—at least 2 complete years are required to qualify, up to a 24-year maximum).',
+      'Review your Estimated Contractual Redundancy Pay alongside the £30,000 HMRC tax-free portion and any taxable balance above £30,000.',
     ],
-    howItWorks: [
-      'Checks the minimum 2 complete years of reckonable NHS service test, then applies Agenda for Change Section 16 salary bounds: any reference salary below £23,000 is lifted to £23,000, while salaries above £80,000 are capped at £80,000 (pro-rated if part-time).',
-      'Multiplies one month of capped reference salary (reference salary ÷ 12) by complete years of reckonable service, capped at a maximum of 24 months pay. Under HMRC termination rules, the first £30,000 of genuine redundancy pay is Income Tax and NI free.',
+    referenceTableHeading: 'NHS Redundancy Pay Rules for 2026/2027',
+    referenceTableIntro: [
+      'This redundancy pay calculator NHS staff use is modelled on Section 16 of the NHS Terms and Conditions of Service Handbook for Agenda for Change staff in England. Because NHS employment terms are devolved across England, Scotland, Wales, and Northern Ireland, arrangements in Scotland (which operates separate health board "no compulsory redundancy" policies), Wales, and Northern Ireland can differ—always verify the handbook or circular applicable to your Trust or Health Board.',
+      'Under Section 16 (England), eligible staff receive one month of reference pay per complete year of reckonable NHS service up to 24 months, subject to the salary bounds and HMRC tax exemptions summarised below:',
     ],
-    payrollContext:
-      'Unlike UK statutory redundancy which caps weekly pay and scales by age, NHS Section 16 contractual redundancy pays one full month of reference pay per complete year of reckonable service up to 24 months.',
-    example: {
-      scenarioTitle: 'Band 7 Manager (£51,930) with 12 Complete Years NHS Service',
-      inputsSummary: ['Actual Annual Salary: £51,930', 'Complete Years Service: 12'],
-      outputsSummary: [
-        { label: 'Entitlement (12 Months Pay)', value: '£51,930.00' },
-        { label: 'Tax-Free Portion (First £30k)', value: '£30,000.00' },
-        { label: 'Taxable Portion (Above £30k)', value: '£21,930.00' },
-      ],
-      explanation:
-        'Under HMRC rules, the first £30,000 is tax-free while the remaining £21,930 is subject to Income Tax at your marginal rate.',
-    },
     referenceTable: {
-      caption: 'NHS Section 16 Redundancy Reference Bounds & Tax Treatment',
+      caption: 'NHS Agenda for Change Section 16 Redundancy Bounds & HMRC Tax Treatment (2026/2027)',
       headers: ['Rule Component', 'AfC Section 16 / HMRC Threshold', 'Payroll Effect'],
       rows: [
-        ['Minimum Service', '2 complete years (104 weeks)', 'Required to qualify for Section 16'],
-        ['Multiplier', '1 month pay per complete year', 'Maximum payout capped at 24 months'],
-        ['Salary Floor', '£23,000 (WTE / pro-rata)', 'Salaries under £23k lifted to floor'],
-        ['Salary Ceiling', '£80,000 (WTE / pro-rata)', 'Salaries above £80k capped at ceiling'],
-        ['HMRC Exemption', 'First £30,000', 'Tax-free; excess taxed at marginal rate'],
+        ['Minimum Qualifying Service', '2 complete years (104 weeks)', 'Continuous NHS service required to qualify'],
+        ['Service Multiplier', '1 month pay per complete year', 'Capped at a maximum of 24 months pay'],
+        ['Earnings Floor (Full-Time)', '£23,000 (pro-rated if part-time under AfC)', 'Reference pay under £23k lifted to £23k'],
+        ['Earnings Ceiling (Full-Time)', '£80,000 (pro-rated if part-time under AfC)', 'Reference pay above £80k capped at £80k'],
+        ['HMRC Tax-Free Exemption', 'First £30,000', 'Income Tax & NI free; excess subject to Income Tax'],
       ],
     },
+    referenceTableLink: {
+      label: 'Check your regular net salary and tax deductions in our NHS Pay Calculator',
+      href: '/nhs-pay-calculator/',
+    },
+    takeHomeSectionHeading: 'Understanding NHS Contractual Redundancy Pay',
+    takeHomeParagraphs: [
+      'An NHS Redundancy Pay Calculator helps Agenda for Change employees estimate what a contractual redundancy lump sum might look like before formal HR figures are issued. Unlike UK statutory redundancy pay—which uses age multipliers, caps weekly pay at a lower statutory limit, and caps service at 20 years—NHS contractual redundancy under Section 16 pays one month’s pay per complete year of reckonable service up to 24 years.',
+      'Your salary and NHS service history both determine the result, and previous redundancy or severance payouts can reduce the reckonable years available for a new claim. Because local allowances, weekly pay definitions, notice pay, and pension options vary by case, treat every output from a redundancy pay NHS calculator as an illustrative estimate rather than a guaranteed payment.',
+    ],
+    example: {
+      scenarioTitle: 'Band 7 Manager (£51,930) with 12 Complete Years NHS Service',
+      inputsSummary: ['Actual Annual Basic Salary: £51,930', 'Complete Years of Reckonable Service: 12'],
+      outputsSummary: [
+        { label: 'Reference Salary (within £23k–£80k)', value: '£51,930.00' },
+        { label: 'Months of Pay Counted', value: '12 months' },
+        { label: 'Tax-Free Compensation (First £30,000)', value: '£30,000.00' },
+        { label: 'Taxable Portion Above £30,000', value: '£21,930.00' },
+        { label: 'Total Gross Redundancy Payout', value: '£51,930.00' },
+      ],
+      explanation:
+        'Illustrative estimate using 1/12th of £51,930 (£4,327.50/month) × 12 complete years = £51,930.00 gross. Under HMRC termination rules, the first £30,000 is normally tax-free while the remaining £21,930 is subject to Income Tax at your marginal rate (with no Employee Class 1 National Insurance on genuine redundancy compensation).',
+    },
+    editorialSections: [
+      {
+        heading: 'How NHS Redundancy Pay Is Calculated',
+        paragraphs: [
+          'Under Section 16 of the NHS Terms and Conditions of Service Handbook (England), contractual redundancy compensation is based on your complete years of reckonable NHS service multiplied by a month’s pay, after applying the £23,000 floor and £80,000 ceiling. Statutory redundancy pay is normally included within—not paid on top of—your NHS contractual redundancy payment.',
+        ],
+        subsections: [
+          {
+            heading: 'NHS Reckonable Service',
+            paragraphs: [
+              'Reckonable service is the number of complete years of continuous or aggregated NHS service that count towards the 1-month-per-year payout multiplier, up to a maximum of 24 years (24 months’ pay). Part-years are not rounded up—only complete years are counted.',
+              'Importantly, any NHS service already counted towards an earlier redundancy or severance payment cannot normally be counted again towards a future redundancy payout, and breaks in NHS employment can affect how earlier service is treated depending on Section 16 rules.',
+            ],
+          },
+          {
+            heading: 'NHS Continuous Service',
+            paragraphs: [
+              'Continuous service determines whether you meet the minimum qualifying threshold of at least 2 years (104 weeks) of continuous NHS employment by the date your employment ends. You can hold 2+ years of continuous service to qualify while having a different reckonable service figure if part of your earlier career was previously paid out under severance terms.',
+            ],
+          },
+          {
+            heading: 'How Monthly Pay Is Calculated',
+            paragraphs: [
+              'Under NHS Employers Section 16 guidance for England, a month’s pay is defined as whichever is more beneficial to the employee: one-twelfth (1/12) of annual salary at the date of termination, or 4.35 times a week’s pay, subject to the £23,000 minimum floor and £80,000 maximum cap. This calculator models the 1/12th annual basic salary method (reference salary ÷ 12 × complete years), so HR calculations using 4.35 × weekly pay (or including eligible regular shift allowances) may differ slightly.',
+            ],
+          },
+        ],
+        links: [
+          { label: 'Convert annual, monthly & hourly rates in our NHS Salary Calculator', href: '/nhs-salary-calculator/' },
+          { label: 'Estimate marginal Income Tax bands in our NHS Tax Calculator', href: '/nhs-tax-calculator/' },
+        ],
+      },
+      {
+        heading: 'NHS Redundancy Pay Eligibility',
+        paragraphs: [
+          'To qualify for NHS contractual redundancy pay under Section 16 (England), you must normally be employed under Agenda for Change terms, be dismissed by reason of redundancy, and have at least 2 complete years (104 weeks) of continuous NHS service. Eligibility also depends on not unreasonably refusing an offer of suitable alternative NHS employment.',
+          'Take-up of another NHS role shortly before or within 4 weeks of termination can forfeit redundancy entitlement under Section 16, and higher-paid staff may also face separate public-sector recovery rules if returning to NHS work. Remember too that statutory redundancy pay (GOV.UK) uses separate age-banded week multipliers capped at 20 years and the statutory weekly pay limit, whereas NHS contractual redundancy replaces that with the 1-month-per-year framework where eligible.',
+        ],
+        links: [
+          { label: 'Explore NHS Pension options in our NHS Pension Calculator', href: '/nhs-pension-calculator/' },
+          { label: 'Check Section 13 leave balances in the NHS Annual Leave Calculator', href: '/nhs-annual-leave-calculator/' },
+        ],
+      },
+      {
+        heading: 'NHS Redundancy Pay for Part-Time Employees',
+        paragraphs: [
+          'If you work part-time in the NHS, your contractual redundancy payout is based on your actual part-time salary at the termination date, while your years of service count in full years just like full-time colleagues (they are not reduced because you work fewer hours).',
+          'Under Agenda for Change Section 16 (England), both the £23,000 earnings floor and the £80,000 earnings ceiling are pro-rated proportionally according to your contracted hours compared with full-time hours (Whole Time Equivalent). Note that this calculator applies the standard £23,000 floor and £80,000 cap directly to whatever annual salary figure you enter without asking for WTE hours—so part-time staff earning under £23,000 (or above a pro-rated £80,000 cap) should ask HR for a pro-rated calculation.',
+        ],
+      },
+      {
+        heading: 'Understanding Your Redundancy Pay Results',
+        paragraphs: [
+          'The results panel reports your Estimated Contractual Redundancy Pay (reference salary ÷ 12 × complete years up to 24), the Reference Salary after applying the £23,000 floor or £80,000 ceiling, the number of Months of Pay Counted, the Tax-Free Compensation (up to £30,000), and any Taxable Portion Above £30,000. It automatically flags if fewer than 2 complete years are entered or if the £23,000 floor or £80,000 cap was triggered.',
+          'This calculator provides an illustrative estimate only, based on standard Agenda for Change Section 16 (England) assumptions and the figures you enter. It is not official NHS Employers, HR, or tax advice. Always verify your reckonable service date, notice pay (PILON), pension implications, and final redundancy quotation with your NHS Trust HR or payroll department.',
+        ],
+        links: [
+          { label: 'Read our 2026/2027 NHS Pay Bands Explained Guide', href: '/blog/nhs-pay-bands-explained/' },
+        ],
+      },
+    ],
+    howItWorksHeading: 'How the Section 16 Calculation Works',
+    howItWorks: [
+      'First, the calculator checks the 2-complete-year qualifying test (any fractional years are rounded down to complete years, and values under 2 return £0). Next, it constrains your entered annual basic salary between the £23,000 floor and £80,000 ceiling to establish your effective reference salary.',
+      'It then multiplies one month of effective reference salary (reference salary ÷ 12) by your complete years of service up to a cap of 24 months’ pay. Finally, it splits the total gross payout into the £30,000 HMRC tax-free termination allowance and any excess above £30,000 subject to marginal Income Tax.',
+    ],
+    payrollContext:
+      'Unlike UK statutory redundancy which caps weekly pay and scales by age, NHS Section 16 contractual redundancy in England pays one full month of reference pay per complete year of reckonable service up to 24 months (incorporating any statutory entitlement).',
     assumptions: [
-      'Models Agenda for Change Section 16 contractual redundancy terms (England/Wales framework).',
-      'Assumes redundancy payment rather than Payment in Lieu of Notice (PILON), which is separately taxable.',
+      'Models NHS Agenda for Change Section 16 contractual redundancy terms for England using 1/12th of annual basic salary per complete year of service.',
+      'Assumes 2+ complete years of continuous reckonable NHS service with no prior redundancy or severance deductions against those years.',
+      'Treats the full calculated lump sum as genuine redundancy compensation (separate from Payment in Lieu of Notice, which is taxable as earnings).',
     ],
     limitations: [
-      'NHS England Mutually Agreed Resignation Schemes (MARS) operate separate local caps and lower multipliers.',
-      'Does not calculate early pension access costs or actuarial reductions for staff aged 55+ taking early retirement on redundancy.',
+      'Does not pro-rate the £23,000 floor or £80,000 ceiling by Whole Time Equivalent (WTE) for part-time staff—apply HR pro-rata checks if your salary triggers either bound.',
+      'Does not calculate the alternative Section 16 rule of 4.35 × weekly pay, regular allowances included in termination pay, or devolved Scotland/Wales/NI severance differences.',
+      'Does not model Mutually Agreed Resignation Schemes (MARS), notice pay (PILON), pension strain costs, or early NHS Pension access at age 55+.',
     ],
+    conclusionSection: {
+      heading: 'Planning Ahead After an NHS Redundancy Estimate',
+      paragraphs: [
+        'Using this redundancy pay NHS calculator gives you a clear starting estimate of your gross Section 16 lump sum and how the £30,000 tax-free threshold applies. Before making financial or career decisions, request an official written redundancy illustration from your NHS Trust HR and payroll team confirming your exact reckonable service, weekly vs monthly pay comparison, notice terms, and any NHS Pension options.',
+      ],
+      links: [
+        { label: 'Compare take-home pay in our NHS Pay Calculator', href: '/nhs-pay-calculator/' },
+        { label: 'Review retirement benefits in our NHS Pension Calculator', href: '/nhs-pension-calculator/' },
+      ],
+    },
+    faqHeading: 'NHS Redundancy Pay Calculator FAQs',
     faqs: [
       {
-        question: 'Does NHS Scotland use the £80,000 redundancy salary cap?',
+        question: 'How do I calculate NHS redundancy pay?',
         answer:
-          'NHS Scotland operates distinct statutory/policy protections against compulsory redundancy ("no compulsory redundancy" policy in Scottish health boards) and separate severance terms; always check Scottish Workforce circular rules.',
+          'Under Agenda for Change Section 16 (England), multiply one month’s reference pay (subject to a £23,000 floor and £80,000 cap, pro-rated for part-time staff) by your complete years of reckonable NHS service, up to a maximum of 24 months. Enter your salary and complete years in the calculator above for an instant estimate.',
       },
       {
-        question: 'Do I pay National Insurance on NHS redundancy pay over £30,000?',
+        question: 'How many years of NHS service count towards redundancy pay?',
         answer:
-          'Employee Class 1 National Insurance is not deducted on genuine redundancy payments even above £30,000, though Income Tax applies to the excess above £30,000 (and employers pay Class 1A NI on the excess).',
+          'You need at least 2 complete years (104 weeks) of continuous NHS service to qualify for contractual redundancy pay, and a maximum of 24 complete years of reckonable service can be counted (giving a maximum of 24 months’ pay).',
       },
       {
-        question: 'Can I return to work for another NHS Trust after receiving NHS redundancy pay?',
+        question: 'What is the difference between continuous service and reckonable service?',
         answer:
-          'Under Section 16, if you take up another NHS post within 4 weeks (or receive a suitable alternative offer before termination), your right to redundancy pay can be forfeited or subject to clawback rules for higher-paid staff.',
+          'Continuous service measures uninterrupted NHS employment used to test the 2-year minimum qualifying period, whereas reckonable service counts the complete years eligible for the payout multiplier—excluding any years previously compensated by an earlier redundancy or severance payment.',
+      },
+      {
+        question: 'Is NHS redundancy pay based on monthly or weekly salary?',
+        answer:
+          'Under Section 16 (England), a month’s pay is whichever is greater: 1/12th of annual salary at termination or 4.35 times a week’s pay. This calculator uses the 1/12th annual salary method, while your Trust payroll checks both during formal redundancy calculations.',
+      },
+      {
+        question: 'Does part-time NHS employment affect redundancy pay?',
+        answer:
+          'Yes. Part-time staff still count whole years of service in full, but the monthly payout is based on actual part-time salary, and under Section 16 the £23,000 floor and £80,000 cap are pro-rated by contracted hours. Check with HR if your part-time salary sits near either boundary.',
+      },
+      {
+        question: 'Can previous NHS employment count towards redundancy pay?',
+        answer:
+          'Previous service with another NHS employer can often count towards reckonable service under Section 16 rules provided any break in service is within permitted limits and you did not already receive a redundancy or severance payout for that period.',
+      },
+      {
+        question: 'Is NHS contractual redundancy pay different from statutory redundancy pay?',
+        answer:
+          'Yes. UK statutory redundancy pay uses age factors (0.5, 1, or 1.5 weeks per year), caps weekly pay at a statutory limit, and caps service at 20 years. NHS contractual redundancy pays 1 month per complete year up to 24 years and includes your statutory entitlement within that total.',
+      },
+      {
+        question: 'Is the NHS Redundancy Pay Calculator result exact?',
+        answer:
+          'No—it is an illustrative estimate. Final Trust figures can differ due to 4.35 × weekly pay comparisons, part-time pro-rata floor/cap checks, included allowances, previous severance deductions, Payment in Lieu of Notice (PILON), and exact termination dates.',
+      },
+      {
+        question: 'Does this calculator apply to every UK NHS employee?',
+        answer:
+          'No. The Section 16 model here reflects Agenda for Change terms in England. NHS Scotland applies a separate "no compulsory redundancy" framework with distinct severance policies, and Wales, Northern Ireland, and Medical and Dental contracts can follow modified arrangements.',
+      },
+      {
+        question: 'Can a previous redundancy payment affect my NHS redundancy entitlement?',
+        answer:
+          'Yes. Under NHS Section 16 rules, any years of NHS service that already formed part of an earlier redundancy or severance payment cannot be counted again as reckonable service—and taking another NHS job within 4 weeks of termination can forfeit or claw back entitlement.',
       },
     ],
     relatedCalculators: [
@@ -606,19 +736,31 @@ export const EMPLOYMENT_CALCULATORS: CalculatorDefinition[] = [
       'nhs-pay-calculator',
       'nhs-annual-leave-calculator',
     ],
-    relatedGuides: ['nhs-pay-bands-explained'],
+    relatedGuides: ['nhs-pay-bands-explained', 'nhs-pension-contributions-explained'],
     officialSources: [
       {
-        title: 'Section 16: Redundancy Pay',
+        title: 'NHS Employers – NHS Terms and Conditions of Service Handbook (Section 16)',
         publisher: 'NHS Employers',
         url: 'https://www.nhsemployers.org/publications/tchandbook',
-        description: 'Official Section 16 floor, ceiling, and 24-month cap rules.',
+        description: 'Official Section 16 redundancy qualifying service, £23k floor, £80k ceiling, 24-month cap, and reckonable service rules.',
+      },
+      {
+        title: 'Redundancy: Your Rights',
+        publisher: 'GOV.UK',
+        url: 'https://www.gov.uk/redundancy-your-rights',
+        description: 'Official UK statutory redundancy rights, notice periods, and suitable alternative employment guidance.',
+      },
+      {
+        title: 'Calculate Your Statutory Redundancy Pay',
+        publisher: 'GOV.UK',
+        url: 'https://www.gov.uk/calculate-your-redundancy-pay',
+        description: 'UK statutory redundancy baseline for comparing statutory entitlement against NHS contractual terms.',
       },
       {
         title: 'Tax on Termination & Redundancy Payments',
-        publisher: 'GOV.UK',
+        publisher: 'GOV.UK / HMRC',
         url: 'https://www.gov.uk/termination-payments-and-tax-when-you-leave-a-job',
-        description: 'HMRC £30,000 tax-free redundancy exemption rules.',
+        description: 'HMRC £30,000 tax-free redundancy exemption rules and PILON tax treatment.',
       },
     ],
     lastUpdated: '2026-04-10',

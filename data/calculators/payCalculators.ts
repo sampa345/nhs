@@ -240,61 +240,149 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
   },
   {
     slug: 'nhs-salary-calculator',
-    title: 'NHS Salary Calculator UK (2026/2027)',
+    title: 'NHS Salary Calculator UK 2026/2027',
     shortTitle: 'NHS Salary Calculator',
     category: 'nhs-pay-calculators',
     iconName: 'TrendingUp',
-    metaTitle: 'NHS Salary Calculator UK 2026/27 | NHS Pay Rise Calculator',
+    metaTitle: 'NHS Salary Calculator UK 2026/2027 | Calculate NHS Pay',
     metaDescription:
-      'Free NHS salary calculator UK for 2026/27. Convert gross pay across annual, monthly, weekly and hourly rates, and use our NHS pay rise 2026/27 calculator.',
+      'Use our NHS Salary Calculator UK for 2026/2027 to estimate NHS salaries by band, pay point and hours. Explore full-time and part-time gross pay.',
     shortDescription:
-      'Convert gross UK NHS salaries across pay periods and simulate the 2026/27 pay rise, increment step, or band promotion.',
+      'Convert gross UK NHS salaries across annual, monthly, weekly, and hourly periods by pay band, pay point, London HCAS, and uplift percentage.',
     intro:
-      'Use our free NHS salary calculator UK tool to convert any Agenda for Change or custom NHS salary into monthly, four-weekly, weekly, daily, and hourly gross rates. Designed as both a gross salary calculator NHS staff trust and an NHS pay rise 2026/27 calculator, it lets you model the 3.3% April 2026 uplift or compare any custom pay rise or promotion percentage.',
-    calculatorSectionHeading: 'NHS Salary & 2026/27 Pay Rise Calculator',
+      'Use our free NHS Salary Calculator to estimate 2026/2027 gross NHS pay by band, pay point, and UK nation—converting annual salaries into monthly, weekly, and hourly rates.',
+    calculatorSectionHeading: 'Calculate Your NHS Salary',
     calculatorSectionDescription:
-      'Select your UK nation, Agenda for Change pay point or custom salary, London weighting, and pay rise percentage to run the NHS pay rise 2026 calculator.',
-    howToUseHeading: 'How to Use the NHS Salary Calculator UK',
+      'Select your UK nation, Agenda for Change pay band and point (or custom salary), London weighting, and uplift percentage in this NHS salary calculator UK tool.',
+    howToUseHeading: 'How to Use the NHS Salary Calculator',
     howToUse: [
-      'Select your UK nation (England, Wales, Scotland, or Northern Ireland) so standard annual hours (37.5h/week rUK vs 36h/week Scotland) are applied accurately.',
-      'Choose an Agenda for Change pay point from Band 2 to Band 9, or enable Custom Salary to enter a medical, dental, or senior manager salary.',
-      'Add any London High Cost Area Supplement and adjust the Pay Rise / Promotion Uplift percentage (defaulting to the 3.3% 2026/27 award) to use the NHS pay rise 2026/27 calculator.',
+      'Choose your UK nation (England, Wales, Scotland, or Northern Ireland) so the calculator loads the relevant 2026/2027 pay scales and standard full-time weekly hours (37.5 hours in England, Wales, and Northern Ireland; 36.0 hours in Scotland).',
+      'Select your Agenda for Change pay band and increment point (Bands 2 to 9), or tick Custom salary if you are a doctor, dentist, Very Senior Manager (VSM), or entering a part-time pro-rata figure.',
+      'Select any eligible London High Cost Area Supplement (HCAS) zone and adjust the Pay Rise / Promotion Uplift percentage (defaulting to the 3.3% April 2026 award) to compare gross pay periods side by side.',
     ],
-    referenceTableHeading: '2026/27 NHS Salary & Hourly Rates Across the UK',
+    referenceTableHeading: 'NHS Pay Bands and Salary Scales 2026/2027',
     referenceTableIntro: [
-      'Whether you work in England, Wales, Scotland, or Northern Ireland, this salary calculator NHS table compares full-time annual gross pay and basic hourly rates after the 2026/27 Agenda for Change pay award.',
+      'Most non-medical NHS staff—such as nurses, midwives, paramedics, healthcare assistants, allied health professionals, pharmacists, and administrative teams—are paid under the Agenda for Change (AfC) framework. Band 1 is closed to new entrants, while doctors, dentists, and some executive/Very Senior Managers (VSM) are covered by separate contracts.',
+      'Effective from 1 April 2026, the 2026/2027 England Agenda for Change basic annual salary ranges and derived basic hourly rates (37.5h/week, excluding HCAS and shift enhancements) are shown below. Actual pay depends on your pay step, contract, hours, and location:',
     ],
     referenceTable: {
-      caption: '2026/27 Gross Salary & Hourly Rate Comparison (England 37.5h vs Scotland 36h)',
-      headers: ['Pay Point', 'England Annual', 'England Hourly', 'Scotland Annual', 'Scotland Hourly'],
+      caption: '2026/2027 England NHS Agenda for Change Salary Scales & Basic Hourly Rates (37.5h/wk)',
+      headers: ['Pay Band', 'Entry Point', 'Entry Hourly', 'Top Point', 'Top Hourly'],
       rows: [
-        ['Band 3 Entry', '£25,760', '£13.17/hr', '£29,103', '£15.50/hr'],
-        ['Band 5 Entry', '£32,073', '£16.40/hr', '£34,544', '£18.40/hr'],
-        ['Band 5 Top', '£39,043', '£19.97/hr', '£43,039', '£22.93/hr'],
-        ['Band 6 Entry', '£39,959', '£20.44/hr', '£43,231', '£23.03/hr'],
-        ['Band 6 Top', '£48,117', '£24.61/hr', '£52,679', '£28.06/hr'],
-        ['Band 7 Top', '£56,515', '£28.90/hr', '£61,466', '£32.74/hr'],
+        ['Band 2', '£25,272', '£12.92/hr', '£25,272', '£12.92/hr'],
+        ['Band 3', '£25,760', '£13.17/hr', '£27,476', '£14.05/hr'],
+        ['Band 4', '£28,392', '£14.52/hr', '£31,157', '£15.93/hr'],
+        ['Band 5', '£32,073', '£16.40/hr', '£39,043', '£19.97/hr'],
+        ['Band 6', '£39,959', '£20.44/hr', '£48,117', '£24.61/hr'],
+        ['Band 7', '£49,387', '£25.26/hr', '£56,515', '£28.90/hr'],
+        ['Band 8a', '£57,528', '£29.42/hr', '£64,750', '£33.11/hr'],
+        ['Band 8b', '£66,582', '£34.05/hr', '£77,368', '£39.57/hr'],
+        ['Band 8c', '£79,504', '£40.66/hr', '£91,609', '£46.85/hr'],
+        ['Band 8d', '£94,356', '£48.26/hr', '£108,814', '£55.65/hr'],
+        ['Band 9', '£112,782', '£57.68/hr', '£129,783', '£66.37/hr'],
       ],
     },
     referenceTableLink: {
-      label: 'Estimate your net take-home pay after tax and pension with our NHS Pay Calculator',
-      href: '/nhs-pay-calculator/',
+      label: 'Compare Band 2–9 pay points and promotion jumps in our NHS Band Calculator',
+      href: '/nhs-band-calculator/',
     },
+    takeHomeSectionHeading: 'Gross Salary vs Take-Home Pay',
+    takeHomeParagraphs: [
+      'This salary calculator NHS tool reports gross NHS pay—meaning your headline contractual earnings before any statutory or workplace deductions. It breaks down annual gross pay into monthly, four-weekly, weekly, daily, and basic hourly equivalents, plus an optional uplift comparison.',
+      'Take-home pay is what arrives in your bank account after Income Tax, Employee Class 1 National Insurance, NHS Pension contributions, Student or Postgraduate Loan repayments, and any salary sacrifice schemes. Because this page focuses strictly on gross salary conversion rather than tax-code deductions, use our NHS Pay Calculator (Take-Home Pay Calculator) to model your estimated net payslip.',
+    ],
     payRiseSection: {
-      heading: 'NHS Pay Rise 2026/27 Calculator – How Uplifts Affect Your Salary',
+      heading: 'How 2026/2027 Pay Uplifts & Promotions Affect Gross Salary',
       paragraphs: [
-        'For 2026/27, Agenda for Change pay scales in England and Wales received a 3.3% consolidated uplift from 1 April 2026. Using the uplift percentage control in this NHS pay rise 2026 calculator, you can measure exactly how much a 3.3% pay rise—or a custom increment jump or promotion—adds to your annual, monthly, weekly, and hourly gross pay.',
-        'Because the 2026/27 award is consolidated, your basic hourly rate rises by the same percentage, which also lifts Section 2 unsocial hours enhancements, Section 3 overtime rates, and 1/54th CARE pension accrual. To see how much of a pay rise stays in your bank account after Income Tax, NI, and pension tiers, switch to our NHS Take-Home Pay Calculator.',
+        'For the 2026/2027 pay year (1 April 2026 to 31 March 2027), England and Wales Agenda for Change pay scales incorporate a 3.3% consolidated pay uplift. Using the uplift percentage control in the calculator above, you can simulate that 3.3% increase, test a higher percentage for a band promotion, or compare job offers across pay steps.',
+        'Because consolidated uplifts lift your basic hourly rate as well as annual salary, Section 2 unsocial hours enhancements, Section 3 overtime rates, and 1/54th 2015 CARE pension accrual increase in proportion.',
       ],
     },
+    editorialSections: [
+      {
+        heading: 'NHS Pay Points and Salary Progression',
+        paragraphs: [
+          'Each Agenda for Change pay band contains structured pay points (Entry, Intermediate, and Top depending on the band). Two colleagues working in the same pay band can earn different annual salaries depending on which pay point they hold, their length of reckonable service in that band, whether they have met local appraisal progression criteria, and their contracted weekly hours or location.',
+        ],
+        subsections: [
+          {
+            heading: 'NHS Band 2 to Band 4 Salaries',
+            paragraphs: [
+              'Bands 2 to 4 cover healthcare assistants, clinical support workers, pharmacy assistants, medical secretaries, assistant practitioners, and nursing associates. For 2026/2027 in England (37.5h/week), Band 2 holds a single pay point at £25,272 (£12.92/hr), Band 3 spans £25,760 to £27,476 (£13.17–£14.05/hr), and Band 4 runs from £28,392 to £31,157 (£14.52–£15.93/hr).',
+            ],
+          },
+          {
+            heading: 'NHS Band 5 to Band 7 Salaries',
+            paragraphs: [
+              'Bands 5 to 7 encompass newly qualified and experienced registered nurses, midwives, paramedics, allied health professionals, specialist practitioners, and ward or service managers. In England for 2026/2027, Band 5 runs from £32,073 to £39,043 (£16.40–£19.97/hr), Band 6 runs from £39,959 to £48,117 (£20.44–£24.61/hr), and Band 7 spans £49,387 to £56,515 (£25.26–£28.90/hr).',
+            ],
+          },
+          {
+            heading: 'NHS Band 8a to Band 9 Salaries',
+            paragraphs: [
+              'Bands 8a to 9 cover matrons, principal pharmacists, clinical service managers, consultant AHPs, associate directors, and executive directors. England 2026/2027 ranges extend from £57,528–£64,750 at Band 8a up to £112,782–£129,783 at Band 9.',
+            ],
+          },
+        ],
+        links: [
+          { label: 'Read our 2026/2027 NHS Pay Bands Explained Guide', href: '/blog/nhs-pay-bands-explained/' },
+        ],
+      },
+      {
+        heading: 'NHS Part-Time Salary Calculator',
+        paragraphs: [
+          'If you are looking for an NHS part time salary calculator, it helps to understand how pro-rata annual pay relates to full-time Agenda for Change scales and why part-time colleagues in the same pay point receive lower annual totals while keeping the same basic hourly rate.',
+        ],
+        subsections: [
+          {
+            heading: 'How NHS Part-Time Salary Is Calculated',
+            paragraphs: [
+              'NHS part-time annual pay is calculated pro rata using your contracted weekly hours divided by your nation’s standard full-time hours (37.5 hours in England, Wales, and Northern Ireland, or 36.0 hours in NHS Scotland): Part-time annual salary = Full-time equivalent annual salary × (Contracted weekly hours ÷ Full-time weekly hours).',
+              'For example, on a full-time England Band 5 Entry salary of £32,073 working 30 hours per week instead of 37.5 hours: £32,073 × (30 ÷ 37.5) = £25,658.40 estimated annual gross salary (about £2,138.20/month or £492.08/week). This is an illustrative example—not a separate official pay point. Note that the gross converter widget above models full-time bands (37.5h/36h) or accepts a custom annual figure directly; to enter specific Contracted Weekly Hours with automatic pro-rata scaling and net take-home tax/pension deductions, use our NHS Pay Calculator.',
+            ],
+          },
+          {
+            heading: 'Full-Time Equivalent Salary',
+            paragraphs: [
+              'Full-Time Equivalent (FTE or Whole Time Equivalent, WTE) expresses a post’s salary as if it were full-time (1.00 WTE = 37.5 hours/week in England/Wales/NI or 36.0 hours/week in Scotland). Dividing your contracted hours by full-time hours gives your WTE fraction (for example, 30 ÷ 37.5 = 0.80 WTE), which determines pro-rata basic salary, pro-rata HCAS allowances, and pro-rata annual leave.',
+            ],
+          },
+        ],
+        links: [
+          { label: 'Enter Contracted Weekly Hours for part-time & take-home pay in the NHS Pay Calculator', href: '/nhs-pay-calculator/' },
+        ],
+      },
+      {
+        heading: 'NHS High Cost Area Supplement (HCAS)',
+        paragraphs: [
+          'Eligible NHS staff working in qualifying Trusts in and around London in England receive a High Cost Area Supplement (HCAS) on top of basic pay. For 2026/2027, Inner London adds 20% of basic salary (subject to a £5,794 minimum and £8,746 maximum), Outer London adds 15% (£4,870 minimum, £6,137 maximum), and the London Fringe adds 5% (£1,346 minimum, £2,270 maximum).',
+          'Not every Trust near London qualifies for HCAS, and eligibility depends on your employing Trust’s designated zone. While HCAS increases total annual and monthly gross salary and is pensionable, it is excluded from your basic hourly rate when calculating Section 2 unsocial hours or Section 3 overtime multipliers.',
+        ],
+      },
+      {
+        heading: 'NHS Salary Differences Across the UK',
+        paragraphs: [
+          'NHS pay scales are devolved and are not identical across England, Scotland, Wales, and Northern Ireland. The Band 2–9 scale table above reflects England Agenda for Change pay points (effective 1 April 2026 on a 37.5-hour week). NHS Scotland operates separate STAC pay points with a 36.0-hour standard working week (for example, Band 5 runs from £34,544 to £43,039 in 2026/2027), which the calculator loads automatically when Scotland is selected.',
+          'When Wales or Northern Ireland is selected, this calculator models the 2026/2027 37.5-hour Agenda for Change reference framework (without England London HCAS), while noting that NHS Wales and HSC Northern Ireland implement local pay circulars and Real Living Wage adjustments independently—so always check your nation’s official circular or select Custom salary to match your exact payslip.',
+        ],
+        links: [
+          { label: 'Estimate Income Tax bands in our NHS Tax Calculator', href: '/nhs-tax-calculator/' },
+          { label: 'Project 2015 CARE benefits in the NHS Pension Calculator', href: '/nhs-pension-calculator/' },
+          { label: 'Check member brackets in the NHS Pension Contribution Calculator', href: '/nhs-pension-contribution-calculator/' },
+          { label: 'Plan parental leave in the NHS Maternity Pay Calculator', href: '/nhs-maternity-pay-calculator/' },
+          { label: 'Check Section 14 absence pay in the NHS Sick Pay Calculator', href: '/nhs-sick-pay-calculator/' },
+          { label: 'Estimate Section 16 payouts in the NHS Redundancy Pay Calculator', href: '/nhs-redundancy-pay-calculator/' },
+        ],
+      },
+    ],
     howItWorksHeading: 'How the NHS Salary Calculator Works',
     howItWorks: [
-      'Annual gross salary (including optional London HCAS weighting) is divided by 12 for monthly gross pay, 13 for four-weekly bank/weekly payroll equivalents, 52.1429 (365 ÷ 7) for weekly gross pay, and 260.714 for daily gross pay.',
-      'Your basic hourly rate is derived strictly from annual salary divided by standard annual hours: 1,955.36 hours in England, Wales, and Northern Ireland (37.5h × 52.1429 weeks) or 1,877.14 hours in NHS Scotland (36.0h × 52.1429 weeks).',
-      'When running the NHS pay rise 2026/27 calculator comparison, both your baseline gross pay and uplifted annual, monthly, and hourly figures are calculated side by side so you can benchmark pay awards, increment jumps, or job offers cleanly.',
+      'The calculator retrieves the 2026/2027 Agenda for Change salary for your chosen UK nation and pay point (or uses your custom annual basic salary), then adds any eligible England London High Cost Area Supplement (applying the official min/max caps) to determine total annual gross salary.',
+      'It divides total annual gross pay by 12 for monthly gross, 13 for four-weekly gross, 52.1429 (365 ÷ 7) for weekly gross, and 260.714 for daily gross. Your basic hourly rate is calculated strictly from basic annual salary (excluding HCAS) divided by standard annual hours: 1,955.36 hours in England, Wales, and Northern Ireland (37.5h × 52.1429) or 1,877.14 hours in NHS Scotland (36.0h × 52.1429).',
+      'When you set an uplift percentage (defaulting to 3.3%), both your current baseline and uplifted annual, monthly, and hourly figures are calculated side by side to illustrate pay awards or promotions.',
     ],
     payrollContext:
-      'When comparing job offers across NHS England and NHS Scotland, always check both the headline salary and the standard weekly working hours (37.5h vs 36h), as the hourly rate gap can be significantly larger than the annual difference.',
+      'Because NHS Scotland operates a 36.0-hour full-time week alongside separate STAC pay points compared with 37.5 hours in England, Wales, and Northern Ireland, checking both annual salary and hourly rate gives a much clearer UK comparison.',
     example: {
       scenarioTitle: 'Band 5 Top Point (£39,043) Comparing +3.3% Pay Rise Uplift',
       inputsSummary: ['Base Salary: £39,043', 'Jurisdiction: England (37.5h/week)', 'Comparison Uplift: +3.3%'],
@@ -304,37 +392,90 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
         { label: 'Uplifted Annual Gross (+3.3%)', value: '£40,331.42' },
         { label: 'Annual Gross Gain', value: '+£1,288.42' },
       ],
-      explanation: 'A 3.3% gross uplift on £39,043 adds £107.37 per month (+£0.66/hr) before Income Tax, National Insurance, and NHS Pension deductions.',
+      explanation:
+        'Illustrative gross example before Income Tax, Class 1 National Insurance, and NHS Pension deductions: a 3.3% uplift on £39,043 adds £107.37 per month (+£0.66/hr basic).',
     },
     assumptions: [
-      'All figures shown are gross earnings before Income Tax, Class 1 National Insurance, and NHS Pension deductions.',
-      'NHS payroll uses 52.1429 weeks (365 ÷ 7) per year to derive weekly and basic hourly pay rates.',
+      'All outputs represent gross pay (effective from 1 April 2026 for 2026/2027 pay scales) before Income Tax, National Insurance, NHS Pension, or Student Loan deductions.',
+      'NHS payroll calculations use 52.1429 weeks (365 ÷ 7) per year to derive weekly and basic hourly rates.',
+      'Band selections reflect full-time Agenda for Change hours (37.5h in rUK; 36.0h in Scotland); use Custom salary or our NHS Pay Calculator for part-time weekly hours.',
     ],
     limitations: [
-      'Does not calculate net take-home deductions; use the NHS Pay Calculator to model payslip tax, NI, and pension impact.',
-      'Does not include variable shift enhancements or overtime unless simulated via a Custom Salary figure.',
+      'Does not calculate net take-home deductions—switch to the NHS Pay Calculator to model tax codes, NI, NHS Pension tiers, Student Loans, and part-time weekly hours.',
+      'Does not automatically include variable Section 2 unsocial hours enhancements, Section 3 overtime, or local Recruitment and Retention Premia (RRP) unless entered via Custom salary.',
+      'Wales and Northern Ireland use the 37.5h AfC parity reference rather than separate local circular tables; always confirm exact rates against your Trust payslip.',
     ],
-    faqHeading: 'NHS Salary Calculator & 2026/27 Pay Rise FAQs',
+    conclusionSection: {
+      heading: 'Using Your NHS Salary Estimate',
+      paragraphs: [
+        'Whether you are checking a 2026/2027 Band 5 or Band 6 pay point, comparing England and Scotland hourly rates, or calculating a pro-rata part-time salary before applying for a post, this NHS Salary Calculator gives you an immediate gross benchmark. Once you know your gross figure, use our NHS Pay Calculator to estimate monthly take-home pay after tax and pension deductions, and confirm final pay details with your Trust HR or payroll department.',
+      ],
+      links: [
+        { label: 'Calculate net take-home pay & part-time hours in our NHS Pay Calculator', href: '/nhs-pay-calculator/' },
+        { label: 'Read our 2026/2027 NHS Pay Bands Explained Guide', href: '/blog/nhs-pay-bands-explained/' },
+      ],
+    },
+    faqHeading: 'NHS Salary Calculator FAQs',
     faqs: [
       {
-        question: 'How does the NHS pay rise 2026/27 calculator work?',
+        question: 'What is the NHS Salary Calculator?',
         answer:
-          'Enter your current salary or Agenda for Change band, choose your UK nation and any London HCAS zone, and set the uplift percentage (3.3% for the 2026/27 AfC award, or any custom percentage). The NHS pay rise 2026 calculator immediately shows your uplifted annual, monthly, and hourly gross pay alongside the exact gross increase.',
+          'It is a free gross salary estimation tool for UK healthcare staff that converts 2026/2027 Agenda for Change pay points (or custom salaries) into annual, monthly, four-weekly, weekly, daily, and basic hourly gross rates, with optional London HCAS and pay rise comparisons.',
       },
       {
-        question: 'How many weeks are in an NHS payroll year?',
+        question: 'How do I calculate my NHS salary?',
         answer:
-          'NHS payroll calculates weekly and hourly rates using 52.1429 weeks (365 ÷ 7) rather than 52 flat weeks, ensuring consistent annualised pay across leap-year and standard-year calendars.',
+          'Select your UK nation, choose your Agenda for Change band and step (or tick Custom salary), add any eligible London HCAS zone, and set an optional uplift percentage. The tool immediately breaks down gross pay across every pay period.',
       },
       {
-        question: 'Does London HCAS increase my NHS basic hourly rate for overtime?',
+        question: 'What are the NHS pay bands for 2026/2027?',
         answer:
-          'No. Although London High Cost Area Supplements increase your total annual and monthly gross salary, Agenda for Change overtime and unsocial hours multipliers are calculated on basic salary excluding HCAS.',
+          'In England for 2026/2027 (effective 1 April 2026), Agenda for Change basic full-time bands run from Band 2 (£25,272) up to Band 9 (£112,782–£129,783), including Band 5 (£32,073–£39,043), Band 6 (£39,959–£48,117), and Band 7 (£49,387–£56,515). Band 1 is closed to new starters.',
       },
       {
-        question: 'Why is the NHS Scotland hourly rate higher than England for the same band?',
+        question: 'How much does an NHS Band 5 employee earn?',
         answer:
-          'NHS Scotland operates both higher STAC pay points and a shorter 36.0-hour standard full-time working week (1,877.14 hours/year vs 1,955.36 hours/year in England), lifting the basic hourly rate substantially.',
+          'For 2026/2027 in England (37.5h/week, Outside London), Band 5 basic full-time gross pay is £32,073 at Entry (£16.40/hr), £34,592 at Intermediate, and £39,043 at Top (£19.97/hr). In NHS Scotland (36h/week), Band 5 runs from £34,544 to £43,039.',
+      },
+      {
+        question: 'How do I calculate my NHS part-time salary?',
+        answer:
+          'Multiply the full-time equivalent salary by your contracted weekly hours and divide by standard full-time hours (37.5 in England/Wales/NI, or 36.0 in Scotland). For example, 30 hours on £32,073 is £32,073 × (30 ÷ 37.5) = £25,658.40/year. Use our NHS Pay Calculator to input Contracted Weekly Hours directly.',
+      },
+      {
+        question: 'Is NHS part-time salary calculated pro rata?',
+        answer:
+          'Yes. Basic salary, London HCAS allowances, and annual leave entitlements are all scaled pro rata based on your Whole Time Equivalent (WTE) ratio, while your basic hourly pay rate remains identical to a full-time colleague on the same pay point.',
+      },
+      {
+        question: 'What is the difference between an NHS pay band and a pay point?',
+        answer:
+          'A pay band (Bands 2 to 9) reflects the job-evaluated level of responsibility for a role, whereas a pay point (Entry, Intermediate, or Top) is the specific salary step you occupy within that band based on your experience.',
+      },
+      {
+        question: 'Do NHS employees receive annual pay progression?',
+        answer:
+          'Pay progression under Agenda for Change is not automatic every single year; instead, staff step from Entry to Intermediate and Top after completing set years of reckonable experience in the band (typically 2 to 5 years depending on band) and meeting appraisal requirements.',
+      },
+      {
+        question: 'Does NHS salary include High Cost Area Supplement?',
+        answer:
+          'Basic AfC pay scales exclude HCAS. Eligible staff in qualifying London and Fringe NHS Trusts in England receive HCAS on top of basic pay (Inner London 20% £5,794–£8,746; Outer London 15% £4,870–£6,137; Fringe 5% £1,346–£2,270 in 2026/2027).',
+      },
+      {
+        question: 'Are NHS salaries the same in England, Scotland, Wales and Northern Ireland?',
+        answer:
+          'No. NHS pay is devolved: Scotland sets separate STAC pay points with a 36.0-hour standard week, while England, Wales, and Northern Ireland operate 37.5-hour weeks under separate national government and DoH circulars.',
+      },
+      {
+        question: 'What is the difference between gross salary and take-home pay?',
+        answer:
+          'Gross salary is your total pay before deductions, whereas take-home pay is what you receive after PAYE Income Tax, National Insurance, NHS Pension contributions, and any Student Loan or salary sacrifice deductions. Switch to our NHS Pay Calculator to estimate net take-home pay.',
+      },
+      {
+        question: 'Is the NHS Salary Calculator an official NHS tool?',
+        answer:
+          'No. This website is an independent informational calculator built using published 2026/2027 NHS Employers, NHS Scotland, and GOV.UK figures—not an official NHS, NHS Employers, or HMRC service. Always verify final figures on your ESR payslip.',
       },
     ],
     relatedCalculators: [
@@ -343,75 +484,296 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
       'nhs-unsocial-hours-calculator',
       'nhs-tax-calculator',
     ],
-    relatedGuides: ['nhs-pay-bands-explained'],
+    relatedGuides: ['nhs-pay-bands-explained', 'nhs-pension-contributions-explained'],
     officialSources: [
       {
-        title: 'Agenda for Change Pay Circulars',
+        title: 'NHS Employers – Pay Scales for 2026/27',
         publisher: 'NHS Employers',
         url: 'https://www.nhsemployers.org/articles/pay-scales-202627',
-        description: 'Official 2026/27 AfC salary scales and hours guidance.',
+        description: 'Official 2026/27 England Agenda for Change annual and hourly pay scales effective 1 April 2026.',
+      },
+      {
+        title: 'NHS Employers – NHS Terms and Conditions of Service Handbook',
+        publisher: 'NHS Employers',
+        url: 'https://www.nhsemployers.org/publications/tchandbook',
+        description: 'Official rules on working hours, High Cost Area Supplements (HCAS), and AfC pay terms.',
+      },
+      {
+        title: 'NHS Pay Progression Framework',
+        publisher: 'NHS Employers',
+        url: 'https://www.nhsemployers.org/articles/pay-progression',
+        description: 'Official guidance on moving between Entry, Intermediate, and Top pay points.',
+      },
+      {
+        title: 'NHS Scotland Agenda for Change Pay Circulars',
+        publisher: 'NHS Scotland Publications',
+        url: 'https://www.publications.scot.nhs.uk/',
+        description: 'Official Scottish STAC pay scales and 36-hour working week circulars.',
+      },
+      {
+        title: 'NHS Wales Pay Information',
+        publisher: 'Welsh Government',
+        url: 'https://www.gov.wales/nhs-wales-pay',
+        description: 'Official Welsh Government guidance on NHS Wales Agenda for Change pay awards.',
       },
     ],
     lastUpdated: '2026-04-10',
   },
   {
     slug: 'nhs-band-calculator',
-    title: 'NHS Band Calculator (2026/2027)',
+    title: 'NHS Band Calculator 2026/2027 – NHS Pay Bands & Points',
     shortTitle: 'NHS Band Calculator',
     category: 'nhs-pay-calculators',
     iconName: 'Layers',
-    metaTitle: 'NHS Band Calculator 2026/27 | NHS Pay Bands Calculator',
+    metaTitle: 'NHS Band Calculator 2026/2027 | NHS Pay Bands & Band 5/6',
     metaDescription:
-      'Free 2026/27 NHS band calculator & NHS pay bands calculator. Compare Band 2–9 steps, Band 6 & Band 7 NHS pay, London HCAS, and net promotion gains.',
+      'Use our 2026/2027 NHS Band Calculator to compare NHS pay bands 2–9, Band 5 (£32,073–£39,043) & Band 6 (£39,959–£48,117) pay points, hourly rates & HCAS.',
     shortDescription:
       'Interactive NHS pay bands calculator comparing Band 2–9 Entry, Intermediate, and Top pay points, London HCAS tiers, and hourly rates side by side.',
     intro:
-      'Use our free NHS band calculator to explore and compare every 2026/2027 Agenda for Change pay band from Band 2 to Band 9 across England, Wales, Scotland, and Northern Ireland. Built as a complete NHS pay bands calculator and NHS pay band calculator, it lets you check your current pay step, model promotion jumps, or use it as a Band 6 NHS pay 2026 calculator or Band 7 NHS pay calculator with London weighting and net monthly estimates.',
+      'Use our free NHS Band Calculator to explore 2026/2027 NHS pay bands from Band 2 to Band 9—comparing pay points, Band 5 and Band 6 pay, London weighting, and promotion gains.',
     isPopular: true,
-    calculatorSectionHeading: 'Compare NHS Pay Bands & Promotion Steps',
+    calculatorSectionHeading: 'Calculate Your NHS Pay Band Salary',
     calculatorSectionDescription:
-      'Select your UK nation, London High Cost Area Supplement, current band, and target band below in our 2026/27 NHS pay bands calculator.',
+      'Select your UK nation, London HCAS zone, current band and pay step, and target band below in this NHS pay bands calculator.',
     howToUseHeading: 'How to Use the NHS Pay Band Calculator',
     howToUse: [
-      'Select your UK nation (England, Wales, Scotland, or Northern Ireland) and High Cost Area Supplement (Outside London, Inner London, Outer London, or Fringe) in the NHS pay band calculator.',
-      'Choose your current NHS pay band and step—or click a quick preset such as Band 6 Entry to Top or Band 6 Top to Band 7 Entry—to inspect annual gross, hourly rate, and estimated monthly net pay.',
-      'Select a target band and increment step to compare gross promotion gains and net monthly take-home differences after NHS Pension, Income Tax, and National Insurance.',
+      'Choose your UK nation (England, Wales, Scotland, or Northern Ireland) and any applicable England High Cost Area Supplement (Outside London, Inner London, Outer London, or Fringe) in the NHS pay band calculator.',
+      'Select your current NHS pay band (Bands 2 to 9) and pay step—or click one of the Band 5, Band 6, or Band 7 presets—to see annual gross pay, basic hourly pay, and an illustrative monthly net estimate across every step in that band.',
+      'Select a Target Band and Target Step to compare the annual gross salary gain and indicative monthly net difference for a promotion or increment step.',
     ],
-    referenceTableHeading: '2026/27 NHS Pay Bands 2–9 & London Weighting Caps',
+    referenceTableHeading: 'NHS Pay Bands and Salaries 2026/2027',
     referenceTableIntro: [
-      'The table below summarises 2026/27 England Agenda for Change pay bands from Band 2 to Band 9 alongside Inner and Outer London HCAS allowances—helping you benchmark Band 5, Band 6 (£39,959–£48,117), and Band 7 (£49,387–£56,515) pay ceilings at a glance.',
+      'Effective from 1 April 2026, the England Agenda for Change pay structure spans Band 2 to Band 9 (Band 1 is closed to new entrants). Not every band contains an intermediate pay point, and devolved UK nations—Scotland, Wales, and Northern Ireland—operate separate pay circulars and arrangements.',
+      'The official 2026/2027 England Agenda for Change annual pay points (37.5 hours/week, before London HCAS or shift enhancements) are shown below:',
     ],
     referenceTable: {
-      caption: '2026/27 NHS England Pay Progression Ladders & London HCAS Caps',
-      headers: ['Band', '2026/27 Entry', '2026/27 Top', 'Inner London (+20% Cap)', 'Outer London (+15% Cap)'],
+      caption: '2026/2027 England NHS Agenda for Change Annual Pay Bands (Effective 1 April 2026)',
+      headers: ['Pay Band', 'Entry Point', 'Intermediate Point', 'Top Point'],
       rows: [
-        ['Band 2', '£25,272', '£25,272', '+£5,794 (min)', '+£4,870 (min)'],
-        ['Band 3', '£25,760', '£27,476', '+£5,794 (min)', '+£4,870 (min)'],
-        ['Band 4', '£28,392', '£31,157', '+£5,794 – £6,231', '+£4,870 (min)'],
-        ['Band 5', '£32,073', '£39,043', '+£6,415 – £7,809', '+£4,870 – £5,856'],
-        ['Band 6', '£39,959', '£48,117', '+£7,992 – £8,746', '+£5,994 – £6,137'],
-        ['Band 7', '£49,387', '£56,515', '+£8,746 (max)', '+£6,137 (max)'],
-        ['Band 8a', '£57,528', '£64,750', '+£8,746 (max)', '+£6,137 (max)'],
+        ['Band 2', '£25,272', '—', '£25,272'],
+        ['Band 3', '£25,760', '—', '£27,476'],
+        ['Band 4', '£28,392', '—', '£31,157'],
+        ['Band 5', '£32,073', '£34,592', '£39,043'],
+        ['Band 6', '£39,959', '£42,170', '£48,117'],
+        ['Band 7', '£49,387', '£51,932', '£56,515'],
+        ['Band 8a', '£57,528', '£60,417', '£64,750'],
+        ['Band 8b', '£66,582', '£70,896', '£77,368'],
+        ['Band 8c', '£79,504', '£84,346', '£91,609'],
+        ['Band 8d', '£94,356', '£100,140', '£108,814'],
+        ['Band 9', '£112,782', '£119,583', '£129,783'],
       ],
     },
     referenceTableLink: {
-      label: 'Calculate full net take-home pay with Student Loans & unsocial hours in our NHS Pay Calculator',
+      label: 'Calculate part-time pro-rata hours, Student Loans & net take-home pay in our NHS Pay Calculator',
       href: '/nhs-pay-calculator/',
     },
+    takeHomeSectionHeading: 'How NHS Pay Bands Work',
+    takeHomeParagraphs: [
+      'NHS pay bands under Agenda for Change (AfC) group non-medical NHS posts—across clinical, allied health, scientific, estate, and administrative roles—into structured bands from Band 2 to Band 9 using the NHS Job Evaluation Scheme. Doctors, dentists, and Very Senior Managers (VSM) are paid under separate non-AfC contracts.',
+      'Within each band, pay points (Entry, Intermediate where applicable, and Top) determine your exact basic salary. Two staff members in the same band often earn different annual salaries because they sit on different pay points, work different contracted weekly hours, or qualify for London High Cost Area Supplements (HCAS).',
+    ],
     payRiseSection: {
-      heading: 'Band 6 & Band 7 NHS Pay 2026/27 Explained',
+      heading: 'NHS Pay Points and Progression for 2026/2027',
       paragraphs: [
-        'If you are using this tool as a Band 6 NHS pay 2026 calculator, England full-time Band 6 salaries start at £39,959 (Entry, £20.44/hr), rise to £42,170 (Intermediate after 2 years), and reach £48,117 (Top after 5 years, £24.61/hr). In NHS Scotland, Band 6 runs from £43,231 to £52,679 on a 36-hour standard working week.',
-        'If you are checking a promotion with our Band 7 NHS pay calculator, England Band 7 runs from £49,387 (Entry, £25.26/hr) to £51,930 (Intermediate) and £56,515 (Top, £28.90/hr)—or £52,845 to £61,466 in Scotland. Because Band 7 pay points sit around the £50,270 UK Higher Rate tax threshold and the £52,778 NHS Pension tier boundary (moving from 9.8% to 10.7% in England/Wales), comparing net monthly pay before and after promotion is essential.',
+        'Under the NHS Agenda for Change pay progression framework, salary increases inside a pay band are structured around fixed pay points—Entry, Intermediate (where present), and Top—and are never automatic based solely on length of service. To move up a step in 2026/2027, staff must complete the required years of service in the band and pass a progression gateway review covering annual appraisal, mandatory and statutory training compliance, and absence of live formal capability or disciplinary sanctions.',
+        'Not every NHS pay band has the same number of pay points: Band 2 has a single pay point (£25,272 in England), Bands 3 and 4 have two points (Entry and Top only), while Bands 5 through 9 each have three pay points (Entry, Intermediate, and Top). Using this NHS pay band calculator, you can preview every step value across England and Scotland without guessing future increment dates.',
+      ],
+      table: {
+        caption: '2026/2027 England NHS Pay Points & Minimum Progression Timelines (Bands 2–9)',
+        headers: ['Pay Band', 'Pay Points', 'To Intermediate', 'To Top Point', 'Total Progression Span'],
+        rows: [
+          ['Band 2', '1 point (Single)', '—', 'Immediate (£25,272)', '£0'],
+          ['Band 3', '2 points (Entry, Top)', '—', '2 years (£27,476)', '+£1,716'],
+          ['Band 4', '2 points (Entry, Top)', '—', '3 years (£31,157)', '+£2,765'],
+          ['Band 5', '3 points (Entry, Interm., Top)', '2 years (£34,592)', '4 years (£39,043)', '+£6,970'],
+          ['Band 6', '3 points (Entry, Interm., Top)', '2 years (£42,170)', '5 years (£48,117)', '+£8,158'],
+          ['Band 7', '3 points (Entry, Interm., Top)', '2 years (£51,932)', '5 years (£56,515)', '+£7,128'],
+          ['Band 8a–8d', '3 points (Entry, Interm., Top)', '2 years', '5 years', '+£7,222 to +£14,458'],
+          ['Band 9', '3 points (Entry, Interm., Top)', '2 years (£119,583)', '5 years (£129,783)', '+£17,001'],
+        ],
+      },
+      subsections: [
+        {
+          heading: 'Band 5 Pay Points and Progression (2026/2027)',
+          paragraphs: [
+            'Band 5 offers the fastest three-point progression among registered clinical grades. In England for 2026/2027, newly qualified staff start on Band 5 Entry (£32,073), become eligible for the Intermediate point (£34,592, +£2,519) after 2 years, and can reach the Band 5 Top point (£39,043, +£4,451) after 4 years in the band—unlocking £6,970 in total progression.',
+            'Because Band 5 staff often work nights, weekends, and bank holidays, check both basic step gains in our band 5 NHS pay calculator and shift uplifts before comparing job offers across NHS Trusts.',
+          ],
+        },
+        {
+          heading: 'Band 6 Pay Points and Progression (2026/2027)',
+          paragraphs: [
+            'Band 6 carries a longer 5-year progression timeline from Entry to Top. In England for 2026/2027, Band 6 starts at £39,959 (0–2 years), rises by £2,211 to £42,170 at the 2-year Intermediate point (2–5 years), and jumps by £5,947 to £48,117 at Top after 5+ years—creating an £8,158 progression span.',
+            'Whether you are benchmarking a promotion in our band 6 NHS pay 2026 calculator or planning long-term Band 6 increments, remember that stepping from Band 5 Top (£39,043) to Band 6 Entry (£39,959) raises basic annual pay by £916 immediately while opening that larger Band 6 top ceiling.',
+          ],
+        },
+        {
+          heading: 'Promotion Rules & Scotland Pay Point Differences',
+          paragraphs: [
+            'When promoted to a higher band, NHS Terms and Conditions ensure your new starting salary sits at the Entry point of the higher band—or, if overlapping enhancements apply under local Trust protection policies, on a step that provides a pay increase above your previous basic salary—and your progression clock resets to your promotion date.',
+            'In NHS Scotland (36.0-hour week), Band 5 (£34,544 / £36,911 / £43,039) and Band 6 (£43,231 / £45,135 / £52,679) also use three points, while senior Bands 8a to 9 operate a two-point structure rather than three.',
+          ],
+        },
+      ],
+      links: [
+        { label: 'Read the full NHS Pay Bands & Progression Explained guide', href: '/blog/nhs-pay-bands-explained/' },
+        { label: 'Compare take-home pay at each Band 5 or Band 6 step in the NHS Pay Calculator', href: '/nhs-pay-calculator/' },
       ],
     },
+    editorialSections: [
+      {
+        heading: 'NHS Pay Band Breakdown (2026/2027 England Ranges)',
+        paragraphs: [
+          'The sub-sections below summarise 2026/2027 England Agenda for Change full-time ranges across every pay band group (effective 1 April 2026, before HCAS and deductions).',
+        ],
+        subsections: [
+          {
+            heading: 'NHS Band 2 to Band 4 Salaries',
+            paragraphs: [
+              'Band 2 has a single pay point of £25,272 (£12.92/hr basic). Band 3 spans £25,760 at Entry (£13.17/hr) to £27,476 at Top (£14.05/hr), while Band 4 runs from £28,392 at Entry (£14.52/hr) to £31,157 at Top (£15.93/hr). Neither Band 2, 3, nor 4 has an intermediate pay point.',
+            ],
+          },
+          {
+            heading: 'NHS Band 5 Salary 2026/2027',
+            paragraphs: [
+              'In England for 2026/2027, NHS Band 5 spans three pay points: £32,073 at Entry (£16.40/hr), £34,592 at Intermediate (£17.69/hr), and £39,043 at Top (£19.97/hr)—a £6,970 annual progression range.',
+            ],
+          },
+          {
+            heading: 'NHS Band 6 Salary 2026/2027',
+            paragraphs: [
+              'In England for 2026/2027, NHS Band 6 spans three pay points: £39,959 at Entry (£20.44/hr), £42,170 at Intermediate (£21.57/hr), and £48,117 at Top (£24.61/hr)—an £8,158 annual range.',
+            ],
+          },
+          {
+            heading: 'NHS Band 7 Salary',
+            paragraphs: [
+              'England Band 7 in 2026/2027 runs from £49,387 at Entry (£25.26/hr) to £51,932 at Intermediate (£26.56/hr) and £56,515 at Top (£28.90/hr). Note that moving past £50,270 enters the UK Higher Rate Income Tax band (40% in England/Wales/NI) and crossing £52,778 moves NHS Pension contributions from 9.8% to 10.7%.',
+            ],
+          },
+          {
+            heading: 'NHS Band 8 and Band 9 Salaries',
+            paragraphs: [
+              'Senior Bands 8a to 9 in England (2026/2027) run from £57,528–£64,750 (Band 8a), £66,582–£77,368 (Band 8b), £79,504–£91,609 (Band 8c), and £94,356–£108,814 (Band 8d) up to £112,782–£129,783 at Band 9.',
+            ],
+          },
+        ],
+        links: [
+          { label: 'Read our 2026/2027 NHS Pay Bands Explained Guide', href: '/blog/nhs-pay-bands-explained/' },
+        ],
+      },
+      {
+        heading: 'NHS Band 5 Pay Calculator (2026/2027 Salary Guide)',
+        paragraphs: [
+          'Band 5 is the main entry grade for newly qualified registered clinicians across the NHS—including Registered Nurses, Midwives, Physiotherapists, Radiographers, Occupational Therapists, Operating Department Practitioners, and Paramedics. Using our band 5 NHS pay calculator above, you can inspect all three 2026/2027 England Agenda for Change pay points (effective 1 April 2026 on a 37.5-hour week) alongside derived monthly gross, basic hourly rates, and indicative monthly take-home pay.',
+          'According to NHS Employers 2026/2027 pay scales, England Band 5 starts at £32,073 at Entry (0–2 years), rises by £2,519 to £34,592 at Intermediate (2–4 years), and reaches £39,043 at Top (4+ years)—a £6,970 progression span before London HCAS or unsocial hours.',
+        ],
+        table: {
+          caption: '2026/2027 NHS Band 5 Pay Points Summary (England, 37.5 hrs/week, Outside London)',
+          headers: ['Band 5 Pay Point', 'Experience', 'Annual Gross', 'Monthly Gross', 'Basic Hourly', 'Est. Net / Mo'],
+          rows: [
+            ['Entry Point', '0–2 years', '£32,073', '£2,672.75', '£16.40/hr', '£2,040.21'],
+            ['Intermediate Point', '2–4 years', '£34,592', '£2,882.67', '£17.69/hr', '£2,177.41'],
+            ['Top Point', '4+ years', '£39,043', '£3,253.58', '£19.97/hr', '£2,380.80'],
+          ],
+        },
+        subsections: [
+          {
+            heading: 'Band 5 Progression, Pension Tiers & Take-Home Pay',
+            paragraphs: [
+              'In England, moving from Band 5 Entry (£32,073) to Intermediate (£34,592) keeps you inside the 8.3% NHS Pension tier (£31,148–£35,155). Reaching the Band 5 Top pay point (£39,043) crosses into the 9.8% pension bracket (£35,156–£52,778), while all three points remain below the £50,270 UK Higher Rate Income Tax threshold before London weighting or overtime.',
+              'Progression between Band 5 pay points is subject to the NHS pay progression framework—requiring 2 years of service for Intermediate and 4 years for Top alongside satisfactory appraisals and mandatory training.',
+            ],
+          },
+          {
+            heading: 'Band 5 London HCAS, Unsocial Shifts & Scotland Rates',
+            paragraphs: [
+              'Qualifying NHS Trusts in England add High Cost Area Supplements (HCAS) to Band 5 basic salaries: Inner London (+20%) lifts Band 5 to £38,487.60 at Entry, £41,510.40 at Intermediate, and £46,851.60 at Top; Outer London (+15% with £4,870 floor) yields £36,943.00–£44,899.45; London Fringe (+5%) pays £33,676.65–£40,995.15.',
+              'For shift workers, AfC Band 5 unsocial hours add +30% for nights/Saturdays and +60% for Sundays/Bank Holidays on basic hourly rates. In NHS Scotland (36.0-hour full-time week), 2026/2027 Band 5 pay points sit at £34,544 (Entry, £18.40/hr), £36,911 (Intermediate, £19.66/hr), and £43,039 (Top, £22.93/hr).',
+            ],
+          },
+        ],
+        links: [
+          { label: 'Calculate Band 5 unsocial shifts & net payslips in the NHS Pay Calculator', href: '/nhs-pay-calculator/' },
+          { label: 'Estimate night & weekend shift uplifts in the NHS Unsocial Hours Calculator', href: '/nhs-unsocial-hours-calculator/' },
+        ],
+      },
+      {
+        heading: 'NHS Band 6 Pay Calculator (2026/2027 Salary Guide)',
+        paragraphs: [
+          'Band 6 covers experienced specialist and supervisory posts—such as Senior Nurses, Deputy Charge Nurses, Specialist Practitioners, Experienced Midwives, Senior AHPs, and Health Visitors. Whether you use this page as a band 6 NHS pay 2026 calculator or band 6 NHS pay calculator for future career planning, the verified 2026/2027 England pay points run from £39,959 at Entry to £48,117 at Top.',
+          'Under NHS Employers 2026/2027 pay scales (effective 1 April 2026, 37.5 hours/week), Band 6 offers an £8,158 annual span across three pay points: £39,959 at Entry (0–2 years), £42,170 at Intermediate (2–5 years, +£2,211), and £48,117 at Top (5+ years, +£5,947).',
+        ],
+        table: {
+          caption: '2026/2027 NHS Band 6 Pay Points Summary (England, 37.5 hrs/week, Outside London)',
+          headers: ['Band 6 Pay Point', 'Experience', 'Annual Gross', 'Monthly Gross', 'Basic Hourly', 'Est. Net / Mo'],
+          rows: [
+            ['Entry Point', '0–2 years', '£39,959', '£3,329.92', '£20.44/hr', '£2,429.78'],
+            ['Intermediate Point', '2–5 years', '£42,170', '£3,514.17', '£21.57/hr', '£2,547.99'],
+            ['Top Point', '5+ years', '£48,117', '£4,009.75', '£24.61/hr', '£2,865.96'],
+          ],
+        },
+        subsections: [
+          {
+            heading: 'Band 5 Top to Band 6 Promotion & Progression Span',
+            paragraphs: [
+              'Moving from Band 5 Top (£39,043) to Band 6 Entry (£39,959) delivers an immediate £916/year gross increase (£76.33/month gross) while opening £8,158 of upward progression to the Band 6 Top point (£48,117). Compared with Band 5 Top, reaching Band 6 Top adds £9,074/year in basic gross pay.',
+              'Outside London, all three Band 6 basic pay points sit in the 9.8% NHS Pension contribution tier (£35,156–£52,778) and below England’s £50,270 40% Higher Rate tax threshold—meaning pay increments convert predictably into monthly take-home pay before shift enhancements or student loan deductions.',
+            ],
+          },
+          {
+            heading: 'Band 6 London HCAS Caps, Scotland Scales & Part-Time Examples',
+            paragraphs: [
+              'In 2026/2027, London HCAS caps affect higher Band 6 points: Inner London (+20%, max £8,746) brings Band 6 to £47,950.80 at Entry, £50,604.00 at Intermediate, and £56,863.00 at Top (capped); Outer London (+15%, max £6,137) produces £45,952.85 at Entry and caps Intermediate (£48,307.00) and Top (£54,254.00); London Fringe (+5%, max £2,270) pays £41,956.95–£50,387.00. Note that receiving Inner or Outer London HCAS at Intermediate or Top can move total pay above £50,270 (40% tax) and £52,778 (10.7% pension tier).',
+              'In NHS Scotland (36.0-hour week), Band 6 pay points are £43,231 (Entry, £23.03/hr), £45,135 (Intermediate, £24.04/hr), and £52,679 (Top, £28.06/hr). Part-time Band 6 salaries scale pro rata—for example, 30 hours/week on England Band 6 Entry pays £31,967.20/year (£2,663.93/month gross) at the same £20.44/hr basic rate.',
+            ],
+          },
+        ],
+        links: [
+          { label: 'Model full gross pay uplifts in our NHS Salary Calculator', href: '/nhs-salary-calculator/' },
+          { label: 'Check Band 6 pension tiers in the NHS Pension Contribution Calculator', href: '/nhs-pension-contribution-calculator/' },
+        ],
+      },
+      {
+        heading: 'NHS Part-Time Pay and Pro Rata Calculations',
+        paragraphs: [
+          'If you work part-time, your annual basic salary and HCAS are scaled pro rata from the Full-Time Equivalent (FTE / WTE) salary using your contracted weekly hours: Part-time annual salary = Full-time equivalent annual salary × (Contracted weekly hours ÷ Full-time weekly hours). Standard full-time hours are 37.5 hours/week in England, Wales, and Northern Ireland, or 36.0 hours/week in NHS Scotland.',
+          'For example, on Band 6 Entry (£39,959 full-time in England) working 30 hours per week: £39,959 × (30 ÷ 37.5) = £31,967.20 annual gross pay (£2,663.93/month gross, keeping the same £20.44/hr basic rate). Note that the NHS Band Calculator widget above compares full-time scales (37.5h or 36.0h) rather than taking a custom hours input—use our NHS Pay Calculator whenever you want to enter Contracted Weekly Hours directly.',
+        ],
+        links: [
+          { label: 'Calculate part-time pro-rata pay & deductions in the NHS Pay Calculator', href: '/nhs-pay-calculator/' },
+        ],
+      },
+      {
+        heading: 'NHS Hourly and Monthly Salary',
+        paragraphs: [
+          'For each band step, basic hourly pay is derived from full-time annual basic salary (excluding HCAS) divided by standard annual hours (1,955.36 hours in England/Wales/NI at 37.5h × 52.1429 weeks, or 1,877.14 hours in Scotland at 36h × 52.1429 weeks). Monthly gross pay equals annual gross divided by 12, though actual monthly payslips vary because gross pay is before deductions.',
+          'Gross salary is pay before deductions, whereas take-home pay is what remains after PAYE Income Tax, Class 1 National Insurance, NHS Pension contributions, Student Loans, and salary sacrifice. The band step table above includes an indicative monthly net figure (assuming standard 1257L code and active pension), while our NHS Pay Calculator lets you customise tax codes, Student Loans, and unsocial hours.',
+        ],
+      },
+      {
+        heading: 'High Cost Area Supplement & UK Regional Pay Differences',
+        paragraphs: [
+          'Staff at qualifying NHS Trusts in and around London in England receive a High Cost Area Supplement (HCAS) on top of basic pay: Inner London adds 20% (min £5,794, max £8,746), Outer London adds 15% (min £4,870, max £6,137), and Fringe adds 5% (min £1,346, max £2,270) in 2026/2027. Not every Trust near London qualifies, and HCAS is disabled automatically when Scotland, Wales, or Northern Ireland is selected.',
+          'NHS pay is devolved across the UK: selecting Scotland loads 2026/2027 Scottish STAC scales with a 36.0-hour working week, while Wales and Northern Ireland model the 37.5-hour AfC parity framework—always verify local Welsh Government or DoH NI pay circulars against your Trust payslip.',
+        ],
+        links: [
+          { label: 'Project retirement accrual in our NHS Pension Calculator', href: '/nhs-pension-calculator/' },
+          { label: 'Check member brackets in the NHS Pension Contribution Calculator', href: '/nhs-pension-contribution-calculator/' },
+          { label: 'Estimate maternity pay in our NHS Maternity Pay Calculator', href: '/nhs-maternity-pay-calculator/' },
+          { label: 'Check Section 14 leave in the NHS Sick Pay Calculator', href: '/nhs-sick-pay-calculator/' },
+          { label: 'Estimate Section 16 payouts in the NHS Redundancy Pay Calculator', href: '/nhs-redundancy-pay-calculator/' },
+        ],
+      },
+    ],
     howItWorksHeading: 'How the NHS Band Calculator Works',
     howItWorks: [
-      'This NHS band calculator retrieves the official 2026/27 Agenda for Change salary table for your selected nation, applies High Cost Area Supplement rules (including Inner London £5,794–£8,746, Outer London £4,870–£6,137, and Fringe £1,346–£2,270 caps), and calculates your basic hourly rate.',
-      'For promotion comparisons, it runs both your current pay point and target pay point through the full 2026/27 NHS Pension, Income Tax, and National Insurance engine so you can see the genuine take-home gain—especially when stepping into Band 6 or Band 7 crosses an NHS Pension tier cliff or the 40%/42% Higher Rate tax threshold.',
+      'This NHS band calculator retrieves the 2026/2027 Agenda for Change salary table for your selected UK nation (England/rUK 37.5h or Scotland 36.0h), applies any England London HCAS rules (including official min/max caps), and computes your basic hourly rate.',
+      'For every step in your chosen band and for your selected Target Band promotion comparison, it also runs the 2026/2027 NHS Pension, Income Tax (1257L default), and Class 1 National Insurance calculation so you can compare gross gains alongside an indicative monthly net figure.',
     ],
     payrollContext:
-      'When promoted from the top of one band to the entry point of the next band (for example Band 5 Top to Band 6 Entry, or Band 6 Top to Band 7 Entry), Agenda for Change pay progression rules ensure your basic salary steps onto the next band above your existing pay, unlocking further annual increments.',
+      'When promoted from the top of one band to the entry point of the next band (for example Band 5 Top to Band 6 Entry, or Band 6 Top to Band 7 Entry), Agenda for Change rules ensure your starting salary sits on the next band above your previous basic pay, unlocking further progression.',
     example: {
       scenarioTitle: 'Promoting from Band 5 Top to Band 6 Entry (England, Outside London)',
       inputsSummary: ['Current: Band 5 Top (£39,043)', 'Target: Band 6 Entry (£39,959)'],
@@ -421,42 +783,88 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
         { label: 'Band 6 Top Ceiling', value: '£48,117.00 / yr' },
       ],
       explanation:
-        'Stepping from Band 5 Top into Band 6 Entry adds £916 initially, while unlocking future progression up to £48,117 at Top of Band 6.',
+        'Illustrative full-time comparison: stepping from Band 5 Top into Band 6 Entry adds £916/year gross initially while unlocking progression up to £48,117 at Band 6 Top.',
     },
     assumptions: [
-      'Reflects full-time basic annual salaries (37.5 hours/week in rUK, 36.0 hours/week in Scotland).',
-      'Net monthly comparison assumes standard 1257L tax code and active 2015 NHS Pension membership.',
+      'Displays full-time basic annual salaries (37.5 hours/week in England, Wales, and Northern Ireland; 36.0 hours/week in Scotland), effective 1 April 2026.',
+      'Indicative monthly net figures in the band table assume standard 1257L HMRC tax code, active 2015 NHS Pension membership, and no Student Loan or unsocial hours.',
     ],
     limitations: [
-      'Local transitional pay protection arrangements can vary when moving roles with regular unsocial hours.',
-      'Band 1 is closed to new starters and omitted; Very Senior Managers (VSM) and medical staff are paid outside AfC bands.',
+      'Does not accept custom part-time weekly hours, Student Loans, or variable shift enhancements—use our NHS Pay Calculator for custom hours and deductions.',
+      'Band 1 is closed to new entrants and omitted; doctors, dentists, and Very Senior Managers (VSM) have separate pay structures.',
+      'Wales and Northern Ireland use the 37.5h AfC parity reference rather than separate local circular tables.',
     ],
-    faqHeading: 'NHS Pay Bands Calculator FAQs',
+    conclusionSection: {
+      heading: 'Choosing the Right NHS Band Comparison',
+      paragraphs: [
+        'Use this NHS Band Calculator to benchmark Band 2 to Band 9 pay points, compare Band 5 and Band 6 progression steps, or check how London HCAS changes total gross pay. Once you have selected a target pay point, use our NHS Salary Calculator for gross period conversions or our NHS Pay Calculator to model part-time hours and personalised net take-home pay, and confirm final terms with your Trust HR team.',
+      ],
+      links: [
+        { label: 'Compare part-time hours & net payslips in the NHS Pay Calculator', href: '/nhs-pay-calculator/' },
+        { label: 'Convert salary periods & uplifts in the NHS Salary Calculator', href: '/nhs-salary-calculator/' },
+      ],
+    },
+    faqHeading: 'NHS Pay Bands FAQs',
     faqs: [
       {
-        question: 'What is Band 6 NHS pay in 2026/27?',
+        question: 'What is an NHS Band Calculator?',
         answer:
-          'Using our Band 6 NHS pay 2026 calculator for England (37.5h/week), Band 6 Entry is £39,959, Intermediate (2 years) is £42,170, and Top (5 years) is £48,117 before London weighting. In Scotland (36h/week), Band 6 ranges from £43,231 to £52,679.',
+          'It is a free comparison tool that lets NHS staff inspect 2026/2027 Agenda for Change pay bands (Bands 2 to 9), compare Entry, Intermediate, and Top pay points, check London HCAS weighting, and estimate gross and net differences when moving between bands.',
       },
       {
-        question: 'What is Band 7 NHS pay in 2026/27 and what is the monthly take-home?',
+        question: 'What are the NHS pay bands for 2026/2027?',
         answer:
-          'In England for 2026/27, Band 7 runs from £49,387 (Entry) to £51,930 (Intermediate) and £56,515 (Top). Selecting Band 7 in the Band 7 NHS pay calculator above shows estimated monthly net take-home pay after 9.8%–10.7% NHS Pension, Income Tax, and National Insurance.',
+          'In England for 2026/2027 (effective 1 April 2026), full-time Agenda for Change bands run from Band 2 (£25,272) up to Band 9 (£112,782–£129,783), with Band 1 closed to new entrants. Scotland sets separate STAC scales on a 36-hour working week.',
       },
       {
-        question: 'How long does it take to reach the top of Band 5, Band 6, or Band 7?',
+        question: 'How much does NHS Band 5 pay in 2026/2027?',
         answer:
-          'Under Agenda for Change, Band 5 normally moves from Entry to Intermediate after 2 years and to Top after 4 years; Bands 6 and 7 typically reach Intermediate after 2 years and Top after 5 years, subject to satisfactory appraisal.',
+          'Using this band 5 NHS pay calculator for England (37.5h/week, Outside London), Band 5 pays £32,073 at Entry (£16.40/hr), £34,592 at Intermediate (£17.69/hr), and £39,043 at Top (£19.97/hr). In Scotland (36h/week), Band 5 ranges from £34,544 to £43,039.',
       },
       {
-        question: 'Why does my net pay barely rise when moving between certain pay steps?',
+        question: 'How much does NHS Band 6 pay in 2026/2027?',
         answer:
-          'NHS Pension contribution tiers apply across your whole pensionable salary once crossed. Moving past £35,155 (from 8.3% to 9.8%) or £52,778 (from 9.8% to 10.7%) in England/Wales can absorb part of an increment until further pay rises offset the higher pension tier.',
+          'In our band 6 NHS pay 2026 calculator for England (37.5h/week, Outside London), Band 6 pays £39,959 at Entry (£20.44/hr), £42,170 at Intermediate (£21.57/hr), and £48,117 at Top (£24.61/hr). In Scotland (36h/week), Band 6 ranges from £43,231 to £52,679.',
       },
       {
-        question: 'How do London HCAS minimum and maximum caps work across bands?',
+        question: 'What is the difference between NHS Band 5 and Band 6?',
         answer:
-          'Inner London adds 20% of basic salary (minimum £5,794, maximum £8,746 in 2026/27), Outer London adds 15% (£4,870–£6,137), and Fringe adds 5% (£1,346–£2,270). Lower bands benefit from the floor while Band 6 Top and above hit the ceiling.',
+          'Band 6 roles generally carry greater clinical, specialist, or supervisory responsibility than Band 5 posts and pay £39,959–£48,117 in England (2026/2027) compared with £32,073–£39,043 at Band 5—a £916 initial jump from Band 5 Top to Band 6 Entry and £9,074 higher top ceiling.',
+      },
+      {
+        question: 'What are NHS pay points?',
+        answer:
+          'Pay points (Entry, Intermediate, and Top) are the specific salary steps inside an Agenda for Change pay band. Not every band has an intermediate point—Bands 2, 3, and 4 only have Entry/Single and Top points, whereas Bands 5 to 9 have three points.',
+      },
+      {
+        question: 'How does NHS pay progression work?',
+        answer:
+          'Progression to the next pay point requires completing the required years of experience in the band (typically 2 to 5 years depending on band) plus meeting appraisal and mandatory training conditions—it is not automatic solely from length of service.',
+      },
+      {
+        question: 'How do I calculate my NHS part-time salary?',
+        answer:
+          'Multiply the full-time salary for your band and step by your contracted weekly hours, then divide by standard full-time hours (37.5 in England/Wales/NI or 36.0 in Scotland). For interactive part-time hours and net pay, use our NHS Pay Calculator.',
+      },
+      {
+        question: 'Can I calculate my NHS hourly pay?',
+        answer:
+          'Yes. The band breakdown table above shows the derived basic hourly rate for every pay point in your chosen band, calculated by dividing annual basic salary (excluding HCAS) by 1,955.36 hours (rUK) or 1,877.14 hours (Scotland).',
+      },
+      {
+        question: 'Does NHS band salary include High Cost Area Supplement?',
+        answer:
+          'Published Agenda for Change band tables exclude HCAS. Selecting Inner London (+20%, £5,794–£8,746), Outer London (+15%, £4,870–£6,137), or Fringe (+5%, £1,346–£2,270) in the calculator adds the 2026/2027 supplement for eligible England Trusts.',
+      },
+      {
+        question: 'Are NHS pay bands the same across England, Scotland, Wales and Northern Ireland?',
+        answer:
+          'No. NHS pay is devolved: Scotland uses distinct STAC pay points and a 36.0-hour full-time week, while England, Wales, and Northern Ireland operate 37.5-hour weeks under separate national health circulars.',
+      },
+      {
+        question: 'Is NHS band salary the same as take-home pay?',
+        answer:
+          'No. Band salaries are gross pay before Income Tax, Class 1 National Insurance, NHS Pension contributions, and any Student Loan deductions. Indicative monthly net estimates are shown in the band table, or use our NHS Pay Calculator for a tailored net breakdown.',
       },
     ],
     relatedCalculators: [
@@ -465,13 +873,31 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
       'nhs-pension-calculator',
       'nhs-tax-calculator',
     ],
-    relatedGuides: ['nhs-pay-bands-explained'],
+    relatedGuides: ['nhs-pay-bands-explained', 'nhs-pension-contributions-explained'],
     officialSources: [
+      {
+        title: 'NHS Employers – Pay Scales for 2026/27',
+        publisher: 'NHS Employers',
+        url: 'https://www.nhsemployers.org/articles/pay-scales-202627',
+        description: 'Official 2026/27 England Agenda for Change pay bands and points effective 1 April 2026.',
+      },
       {
         title: 'NHS Pay Progression Framework',
         publisher: 'NHS Employers',
         url: 'https://www.nhsemployers.org/articles/pay-progression',
-        description: 'Guidance on step progression timelines in Agenda for Change.',
+        description: 'Official rules and appraisal conditions for moving between NHS pay points.',
+      },
+      {
+        title: 'NHS Employers – NHS Terms and Conditions of Service Handbook',
+        publisher: 'NHS Employers',
+        url: 'https://www.nhsemployers.org/publications/tchandbook',
+        description: 'Official guidance on Agenda for Change bands, hours, and High Cost Area Supplements.',
+      },
+      {
+        title: 'NHS Scotland Agenda for Change Pay Circulars',
+        publisher: 'NHS Scotland Publications',
+        url: 'https://www.publications.scot.nhs.uk/',
+        description: 'Official Scottish STAC pay bands and 36-hour working week scales.',
       },
     ],
     lastUpdated: '2026-04-10',
