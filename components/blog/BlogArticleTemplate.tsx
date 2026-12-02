@@ -13,7 +13,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildBlogPostingNode,
   buildBreadcrumbNode,
-  buildJsonLdGraph,
+  buildStandaloneSchema,
   buildWebPageNode,
   canonicalUrl,
 } from '@/lib/seo/config';
@@ -38,7 +38,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
   const path = `/blog/${article.slug}/`;
   const pageUrl = canonicalUrl(path);
 
-  const schemaGraph = buildJsonLdGraph(
+  const webPageSchema = buildStandaloneSchema(
     buildWebPageNode({
       path,
       title: article.metaTitle,
@@ -47,7 +47,15 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
       dateModified: article.lastUpdated,
       breadcrumbId: `${pageUrl}#breadcrumb`,
       mainEntityId: `${pageUrl}#blogposting`,
-    }),
+      primaryImage: {
+        url: `/images/og/blog-${article.slug}.webp`,
+        alt: `${article.title} — 2026/2027 UK NHS Guide`,
+        width: 1200,
+        height: 630,
+      },
+    })
+  );
+  const blogPostingSchema = buildStandaloneSchema(
     buildBlogPostingNode({
       path,
       title: article.title,
@@ -61,15 +69,17 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
         height: article.featuredImage.height,
         caption: article.featuredImage.caption,
       },
-    }),
-    buildBreadcrumbNode(breadcrumbs, path)
+    })
   );
+  const breadcrumbSchema = buildStandaloneSchema(buildBreadcrumbNode(breadcrumbs, path));
 
   return (
     <>
       <ReadingProgressBar targetId="blog-article-body" />
       <article id="blog-article-body" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
-        <JsonLd data={schemaGraph} />
+        <JsonLd data={webPageSchema} />
+        <JsonLd data={blogPostingSchema} />
+        <JsonLd data={breadcrumbSchema} />
 
       <Breadcrumbs items={breadcrumbs} />
 

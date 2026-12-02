@@ -14,7 +14,7 @@ import {
   buildBreadcrumbNode,
   buildFaqNode,
   buildItemListNode,
-  buildJsonLdGraph,
+  buildStandaloneSchema,
   buildWebPageNode,
   canonicalUrl,
   SCHEMA_IDS,
@@ -43,7 +43,7 @@ export function CategoryHubTemplate({ category }: { category: CategoryDefinition
     ...relatedGuides.map((guide) => guide.lastUpdated),
   ]);
 
-  const schemaGraph = buildJsonLdGraph(
+  const webPageSchema = buildStandaloneSchema(
     buildWebPageNode({
       path,
       title: category.metaTitle,
@@ -53,8 +53,16 @@ export function CategoryHubTemplate({ category }: { category: CategoryDefinition
       breadcrumbId: `${pageUrl}#breadcrumb`,
       mainEntityId: `${pageUrl}#itemlist`,
       aboutId: SCHEMA_IDS.organization,
-    }),
-    buildBreadcrumbNode(breadcrumbs, path),
+      primaryImage: {
+        url: `/images/og/${category.slug}.webp`,
+        alt: `${category.title} — Free 2026/2027 UK NHS Calculator Hub`,
+        width: 1200,
+        height: 630,
+      },
+    })
+  );
+  const breadcrumbSchema = buildStandaloneSchema(buildBreadcrumbNode(breadcrumbs, path));
+  const itemListSchema = buildStandaloneSchema(
     buildItemListNode({
       path,
       name: category.title,
@@ -63,13 +71,17 @@ export function CategoryHubTemplate({ category }: { category: CategoryDefinition
         path: `/${calc.slug}/`,
         description: calc.shortDescription,
       })),
-    }),
-    ...(category.faqs.length > 0 ? [buildFaqNode(category.faqs, path)] : [])
+    })
   );
+  const faqSchema =
+    category.faqs.length > 0 ? buildStandaloneSchema(buildFaqNode(category.faqs, path)) : null;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
-      <JsonLd data={schemaGraph} />
+      <JsonLd data={webPageSchema} />
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={itemListSchema} />
+      {faqSchema && <JsonLd data={faqSchema} />}
 
       <Breadcrumbs items={breadcrumbs} />
 

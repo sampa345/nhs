@@ -16,6 +16,13 @@ export function buildJsonLdGraph(...nodes: SchemaNode[]) {
   };
 }
 
+export function buildStandaloneSchema(node: SchemaNode) {
+  return {
+    '@context': 'https://schema.org',
+    ...node,
+  };
+}
+
 export function resolveAbsoluteAssetUrl(url: string): string {
   if (url.startsWith('http://') || url.startsWith('https://')) {
     return url;

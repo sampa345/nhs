@@ -46,6 +46,7 @@ export const FOOTER_COLUMNS = [
       { label: 'NHS Annual Leave', href: '/nhs-annual-leave-calculator/' },
       { label: 'NHS Sick Pay', href: '/nhs-sick-pay-calculator/' },
       { label: 'NHS Maternity Pay', href: '/nhs-maternity-pay-calculator/' },
+      { label: 'NHS Paternity Pay', href: '/nhs-paternity-pay-calculator/' },
       { label: 'NHS Redundancy Pay', href: '/nhs-redundancy-pay-calculator/' },
       { label: 'NHS Pay Bands Guide', href: '/blog/nhs-pay-bands-explained/' },
       { label: 'Blog', href: '/blog/' },

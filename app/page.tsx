@@ -25,8 +25,8 @@ import { AdSlot } from '@/components/shared/AdSlot';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildItemListNode,
-  buildJsonLdGraph,
   buildPageMetadata,
+  buildStandaloneSchema,
   buildWebPageNode,
   canonicalUrl,
   DEFAULT_OG_IMAGE,
@@ -35,10 +35,11 @@ import {
 import { resolveLatestW3cDate } from '@/lib/seo/routes';
 
 export const metadata = buildPageMetadata({
-  title: 'Free NHS Pay & Salary Calculators (2026/2027) | NHS Staff Calculator',
+  title: 'NHS Pay & Salary Calculators 2026/27 | NHS Staff Calculator',
   description:
     'Calculate your NHS take-home pay, pension contributions, overtime, shift enhancements, annual leave, and tax for 2026/2027 across England, Scotland, Wales, and NI.',
   path: '/',
+  absoluteTitle: true,
   image: {
     url: '/images/og/home.webp',
     alt: 'Free NHS Pay & Salary Calculators (2026/2027) — NHS Staff Calculator',
@@ -178,10 +179,10 @@ export default function HomePage() {
   return (
     <div className="bg-white pb-12">
       <JsonLd
-        data={buildJsonLdGraph(
+        data={buildStandaloneSchema(
           buildWebPageNode({
             path: '/',
-            title: 'Free NHS Pay & Salary Calculators (2026/2027) | NHS Staff Calculator',
+            title: 'NHS Pay & Salary Calculators 2026/27 | NHS Staff Calculator',
             description:
               'Calculate your NHS take-home pay, pension contributions, overtime, shift enhancements, annual leave, and tax for 2026/2027 across England, Scotland, Wales, and NI.',
             pageType: 'WebPage',
@@ -189,7 +190,11 @@ export default function HomePage() {
             aboutId: SCHEMA_IDS.organization,
             mainEntityId: `${canonicalUrl('/')}#itemlist`,
             primaryImage: DEFAULT_OG_IMAGE,
-          }),
+          })
+        )}
+      />
+      <JsonLd
+        data={buildStandaloneSchema(
           buildItemListNode({
             path: '/',
             name: 'Free UK NHS Pay, Pension, Shift, Leave & Tax Calculators (2026/2027)',

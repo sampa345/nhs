@@ -9,8 +9,8 @@ export type AdSlotPlacement =
  * Keeps fixed minimum height to avoid CLS and stays outside interactive calculator inputs/results.
  */
 export const AD_CONFIGURATION = {
-  enabled: true,
-  showPlaceholderLabel: true,
+  enabled: false,
+  showPlaceholderLabel: false,
 };
 
 export function AdSlot({

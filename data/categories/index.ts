@@ -4,7 +4,7 @@ export const CATEGORIES: CategoryDefinition[] = [
   {
     slug: 'nhs-pay-calculators',
     title: 'NHS Pay Calculators',
-    metaTitle: 'NHS Pay Calculators 2026/27 | Salary, Take-Home & Band Tools',
+    metaTitle: 'NHS Pay & Band Calculators 2026/27 | NHS Staff Calculator',
     metaDescription:
       'Explore our free NHS pay calculators for 2026/27 to estimate your Agenda for Change salary, take-home pay, hourly earnings, and part-time pro-rata income.',
     shortDescription:
@@ -46,7 +46,7 @@ export const CATEGORIES: CategoryDefinition[] = [
   {
     slug: 'nhs-pension-calculators',
     title: 'NHS Pension Calculators',
-    metaTitle: 'NHS Pension Calculators 2026/27 | Contributions, Tax Relief & Net Pay',
+    metaTitle: 'NHS Pension Calculators 2026/27 | NHS Staff Calculator',
     metaDescription:
       'Calculate your 2026/27 NHS Pension Scheme contribution tier, employer contribution, Net Pay tax relief, and monthly take-home pay impact.',
     shortDescription:
@@ -88,7 +88,7 @@ export const CATEGORIES: CategoryDefinition[] = [
   {
     slug: 'nhs-shift-calculators',
     title: 'NHS Shift & Overtime Calculators',
-    metaTitle: 'NHS Shift & Overtime Calculators 2026/27 | Nights, Weekends & Bank Holidays',
+    metaTitle: 'NHS Shift & Overtime Calculators | NHS Staff Calculator',
     metaDescription:
       'Estimate NHS Section 2 unsocial hours enhancements for night shifts, Saturdays, Sundays, bank holidays, and Section 3 overtime rates for 2026/27.',
     shortDescription:
@@ -130,7 +130,7 @@ export const CATEGORIES: CategoryDefinition[] = [
   {
     slug: 'nhs-employment-calculators',
     title: 'NHS Employment Calculators',
-    metaTitle: 'NHS Employment Calculators 2026/27 | Leave, Sick, Maternity & Redundancy',
+    metaTitle: 'NHS Employment Calculators 2026/27 | NHS Staff Calculator',
     metaDescription:
       'Calculate NHS annual leave in days and hours, bank holiday entitlement, occupational sick pay, maternity pay (OMP), paternity pay, and redundancy pay.',
     shortDescription:
@@ -172,7 +172,7 @@ export const CATEGORIES: CategoryDefinition[] = [
   {
     slug: 'nhs-tax-calculators',
     title: 'NHS Tax Calculators',
-    metaTitle: 'NHS Tax Calculators 2026/27 | Income Tax, NI, Salary Sacrifice & Loans',
+    metaTitle: 'NHS Tax & NI Calculators 2026/27 | NHS Staff Calculator',
     metaDescription:
       'Estimate your 2026/27 UK or Scottish Income Tax, Class 1 National Insurance, NHS salary sacrifice savings, and Student Loan repayments.',
     shortDescription:

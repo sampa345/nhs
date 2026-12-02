@@ -3,8 +3,8 @@ import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildBreadcrumbNode,
-  buildJsonLdGraph,
   buildPageMetadata,
+  buildStandaloneSchema,
   buildWebPageNode,
   canonicalUrl,
 } from '@/lib/seo/config';
@@ -15,6 +15,7 @@ export const metadata = buildPageMetadata({
   description:
     'Important independence and accuracy disclaimer for NHSStaffCalculator.co.uk calculators and UK payroll guides.',
   path: '/disclaimer/',
+  absoluteTitle: true,
   image: {
     url: '/images/og/disclaimer.webp',
     alt: 'Disclaimer — NHS Staff Calculator Independence & Accuracy Notice',
@@ -31,7 +32,7 @@ export default function DisclaimerPage() {
 
   const path = '/disclaimer/';
   const pageUrl = canonicalUrl(path);
-  const schemaGraph = buildJsonLdGraph(
+  const webPageSchema = buildStandaloneSchema(
     buildWebPageNode({
       path,
       title: 'Disclaimer | NHS Staff Calculator',
@@ -40,13 +41,20 @@ export default function DisclaimerPage() {
       pageType: 'WebPage',
       dateModified: GOVERNANCE_CONTENT_DATES[path],
       breadcrumbId: `${pageUrl}#breadcrumb`,
-    }),
-    buildBreadcrumbNode(breadcrumbs, path)
+      primaryImage: {
+        url: '/images/og/disclaimer.webp',
+        alt: 'Disclaimer — NHS Staff Calculator Independence & Accuracy Notice',
+        width: 1200,
+        height: 630,
+      },
+    })
   );
+  const breadcrumbSchema = buildStandaloneSchema(buildBreadcrumbNode(breadcrumbs, path));
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-12">
-      <JsonLd data={schemaGraph} />
+      <JsonLd data={webPageSchema} />
+      <JsonLd data={breadcrumbSchema} />
       <Breadcrumbs items={breadcrumbs} />
 
       <h1 className="font-display text-2xl font-bold tracking-tight text-[#2F3432] sm:text-3xl lg:text-4xl">

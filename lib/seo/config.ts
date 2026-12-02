@@ -85,6 +85,7 @@ export function buildPageMetadata({
 export {
   SCHEMA_IDS,
   buildJsonLdGraph,
+  buildStandaloneSchema,
   buildOrganizationNode,
   buildWebsiteNode,
   buildWebPageNode,

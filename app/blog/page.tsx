@@ -10,18 +10,19 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildBlogNode,
   buildBreadcrumbNode,
-  buildJsonLdGraph,
   buildPageMetadata,
+  buildStandaloneSchema,
   buildWebPageNode,
   canonicalUrl,
 } from '@/lib/seo/config';
 import { resolveLatestW3cDate } from '@/lib/seo/routes';
 
 export const metadata = buildPageMetadata({
-  title: 'NHS Pay, Pension & Shift Guides (2026/2027) | NHS Staff Calculator',
+  title: 'NHS Pay & Pension Guides 2026/27 | NHS Staff Calculator',
   description:
     'In-depth UK NHS pay guides explaining 2026/2027 Agenda for Change bands, NHSBSA & SPPA pension tiers, unsocial hours enhancements, and overtime rates.',
   path: '/blog/',
+  absoluteTitle: true,
   image: {
     url: '/images/og/blog.webp',
     alt: 'NHS Pay, Pension & Shift Guides (2026/2027) — NHS Staff Calculator',
@@ -40,10 +41,10 @@ export default function BlogHubPage() {
   const pageUrl = canonicalUrl(path);
   const blogIndexLastMod = resolveLatestW3cDate(BLOG_ARTICLES.map((article) => article.lastUpdated));
 
-  const schemaGraph = buildJsonLdGraph(
+  const webPageSchema = buildStandaloneSchema(
     buildWebPageNode({
       path,
-      title: 'NHS Pay, Pension & Shift Guides (2026/2027) | NHS Staff Calculator',
+      title: 'NHS Pay & Pension Guides 2026/27 | NHS Staff Calculator',
       description:
         'In-depth UK NHS pay guides explaining 2026/2027 Agenda for Change bands, NHSBSA & SPPA pension tiers, unsocial hours enhancements, and overtime rates.',
       pageType: 'CollectionPage',
@@ -51,12 +52,14 @@ export default function BlogHubPage() {
       breadcrumbId: `${pageUrl}#breadcrumb`,
       mainEntityId: `${pageUrl}#blog`,
       primaryImage: {
-        url: '/images/guides/nhs-pay-bands-explained-2026-2027.jpg',
-        alt: 'UK NHS pay, pension, and shift guides overview image',
-        width: 1376,
-        height: 768,
+        url: '/images/og/blog.webp',
+        alt: 'NHS Pay, Pension & Shift Guides (2026/2027) — NHS Staff Calculator',
+        width: 1200,
+        height: 630,
       },
-    }),
+    })
+  );
+  const blogSchema = buildStandaloneSchema(
     buildBlogNode({
       path,
       name: 'NHS Staff Calculator Blog',
@@ -73,13 +76,15 @@ export default function BlogHubPage() {
           height: article.featuredImage.height,
         },
       })),
-    }),
-    buildBreadcrumbNode(breadcrumbs, path)
+    })
   );
+  const breadcrumbSchema = buildStandaloneSchema(buildBreadcrumbNode(breadcrumbs, path));
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
-      <JsonLd data={schemaGraph} />
+      <JsonLd data={webPageSchema} />
+      <JsonLd data={blogSchema} />
+      <JsonLd data={breadcrumbSchema} />
       <Breadcrumbs items={breadcrumbs} />
 
       <header className="max-w-3xl">

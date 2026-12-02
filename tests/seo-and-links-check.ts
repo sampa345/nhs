@@ -5,6 +5,7 @@ import { ALL_CALCULATORS } from '../data/calculators';
 import { CATEGORIES } from '../data/categories';
 import { BLOG_ARTICLES } from '../data/articles';
 import { HEADER_NAV_LINKS, HEADER_PRIMARY_CTA, FOOTER_COLUMNS } from '../data/navigation/links';
+import { AD_CONFIGURATION } from '../components/shared/AdSlot';
 import sitemap from '../app/sitemap';
 import { CANONICAL_ROUTE_PATHS, getSitemapRouteEntries, isValidW3cDate } from '../lib/seo/routes';
 
@@ -55,6 +56,22 @@ for (const link of [
   assert.ok(validPaths.has(link.href), `Broken navigation link: ${link.href}`);
 }
 
+const footerHrefSet = new Set<string>(FOOTER_COLUMNS.flatMap((c) => c.links.map((l) => l.href)));
+for (const slug of EXPECTED_CALCULATOR_SLUGS) {
+  assert.ok(footerHrefSet.has(`/${slug}/`), `Calculator missing from FOOTER_COLUMNS: /${slug}/`);
+}
+const leaveColumn = FOOTER_COLUMNS.find((c) => c.heading === 'Leave & Guides');
+assert.ok(leaveColumn, 'Missing Leave & Guides footer column');
+assert.ok(
+  leaveColumn.links.some((l) => l.href === '/nhs-paternity-pay-calculator/' && l.label === 'NHS Paternity Pay'),
+  'NHS Paternity Pay link missing under Leave & Guides footer column'
+);
+
+assert.equal(AD_CONFIGURATION.enabled, false, 'AD_CONFIGURATION.enabled must be false until verified AdSense is active');
+assert.equal(AD_CONFIGURATION.showPlaceholderLabel, false, 'AD_CONFIGURATION.showPlaceholderLabel must be false');
+const adsTxtContent = fs.readFileSync(path.join(process.cwd(), 'public', 'ads.txt'), 'utf8');
+assert.ok(!adsTxtContent.includes('pub-0000000000000000'), 'Dummy publisher ID must be removed from public/ads.txt');
+
 for (const calc of ALL_CALCULATORS) {
   assert.ok(
     calc.metaTitle.length >= 30 && calc.metaTitle.length <= 60,
@@ -92,6 +109,7 @@ import {
   buildItemListNode,
   buildJsonLdGraph,
   buildOrganizationNode,
+  buildStandaloneSchema,
   buildWebApplicationNode,
   buildWebPageNode,
   buildWebsiteNode,
@@ -102,7 +120,18 @@ import {
 } from '../lib/seo/config';
 import type { SchemaNode } from '../lib/seo/schema';
 
+for (const cat of CATEGORIES) {
+  assert.ok(
+    cat.metaTitle.length >= 30 && cat.metaTitle.length <= 60,
+    `Category ${cat.slug} metaTitle length must be 30–60 chars (got ${cat.metaTitle.length}: "${cat.metaTitle}")`
+  );
+}
+
 for (const article of BLOG_ARTICLES) {
+  assert.ok(
+    article.metaTitle.length >= 30 && article.metaTitle.length <= 60,
+    `Article ${article.slug} metaTitle length must be 30–60 chars (got ${article.metaTitle.length}: "${article.metaTitle}")`
+  );
   assert.ok(validPaths.has(`/${article.relatedCategory}/`), `Broken category on ${article.slug}`);
   for (const calc of article.relatedCalculators) {
     assert.ok(validPaths.has(`/${calc}/`), `Broken calculator link on ${article.slug}: ${calc}`);
@@ -137,7 +166,12 @@ function assertValidGraph(label: string, graph: { '@context': string; '@graph': 
   }
 }
 
-// 1. Root Organization + WebSite & Homepage Graph
+// 1. Root Organization + WebSite & Homepage Standalone Schemas
+const rootOrgSchema = buildStandaloneSchema(buildOrganizationNode());
+const rootWebsiteSchema = buildStandaloneSchema(buildWebsiteNode());
+assert.equal(rootOrgSchema['@context'], 'https://schema.org');
+assert.equal(rootWebsiteSchema['@context'], 'https://schema.org');
+
 const rootGraph = buildJsonLdGraph(buildOrganizationNode(), buildWebsiteNode());
 assertValidGraph('RootLayout', rootGraph, ['Organization', 'WebSite']);
 assert.equal(rootGraph['@graph'][0]['@id'], SCHEMA_IDS.organization);
@@ -152,7 +186,7 @@ assert.equal(
 const homeGraph = buildJsonLdGraph(
   buildWebPageNode({
     path: '/',
-    title: 'Free NHS Pay & Salary Calculators (2026/2027) | NHS Staff Calculator',
+    title: 'NHS Pay & Salary Calculators 2026/27 | NHS Staff Calculator',
     description: 'Homepage description',
     pageType: 'WebPage',
     aboutId: SCHEMA_IDS.organization,
@@ -183,6 +217,12 @@ for (const cat of CATEGORIES) {
       breadcrumbId: `${url}#breadcrumb`,
       mainEntityId: `${url}#itemlist`,
       aboutId: SCHEMA_IDS.organization,
+      primaryImage: {
+        url: `/images/og/${cat.slug}.webp`,
+        alt: cat.title,
+        width: 1200,
+        height: 630,
+      },
     }),
     buildBreadcrumbNode(
       [
@@ -255,7 +295,7 @@ for (const calc of ALL_CALCULATORS) {
 const blogGraph = buildJsonLdGraph(
   buildWebPageNode({
     path: '/blog/',
-    title: 'NHS Pay, Pension & Shift Guides (2026/2027) | NHS Staff Calculator',
+    title: 'NHS Pay & Pension Guides 2026/27 | NHS Staff Calculator',
     description: 'Guides',
     pageType: 'CollectionPage',
     breadcrumbId: `${canonicalUrl('/blog/')}#breadcrumb`,

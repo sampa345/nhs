@@ -4,7 +4,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'nhs-pay-bands-explained',
     title: 'NHS Pay Bands Explained (2026/2027): Agenda for Change Across the UK',
-    metaTitle: 'NHS Pay Bands Explained 2026/2027 | England, Scotland, Wales & NI',
+    metaTitle: 'NHS Pay Bands Explained 2026/27 | NHS Staff Calculator',
     metaDescription:
       'Complete 2026/2027 guide to NHS Agenda for Change pay bands 2 to 9 across England, Scotland, Wales, and Northern Ireland, including pay progression and London HCAS.',
     excerpt:
@@ -92,7 +92,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'nhs-pension-contributions-explained',
     title: 'NHS Pension Contributions Explained (2026/2027): Tiers, Tax Relief & Take-Home Pay',
-    metaTitle: 'NHS Pension Contributions Explained 2026/27 | NHSBSA & SPPA Tiers',
+    metaTitle: 'NHS Pension Contributions 2026/27 | NHS Staff Calculator',
     metaDescription:
       'Learn how 2026/2027 NHS Pension Scheme contribution tiers work in England, Wales, Scotland, and Northern Ireland, plus Net Pay tax relief and 1/54th CARE accrual.',
     excerpt:
@@ -177,7 +177,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'nhs-unsocial-hours-pay-explained',
     title: 'NHS Unsocial Hours Pay Explained: Nights, Saturdays, Sundays & Bank Holidays',
-    metaTitle: 'NHS Unsocial Hours Pay Explained 2026/27 | Section 2 Rates by Band',
+    metaTitle: 'NHS Unsocial Hours Pay 2026/27 | NHS Staff Calculator',
     metaDescription:
       'How NHS Agenda for Change Section 2 unsocial hours enhancements work for night shifts, Saturdays, Sundays, and bank holidays across Bands 2 to 9.',
     excerpt:
@@ -250,7 +250,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'nhs-overtime-rates-explained',
     title: 'NHS Overtime Rates Explained: Section 3 Rules, Part-Time Pay & TOIL',
-    metaTitle: 'NHS Overtime Rates Explained 2026/27 | 1.5x, 2.0x & Part-Time Rules',
+    metaTitle: 'NHS Overtime Rates Guide 2026/27 | NHS Staff Calculator',
     metaDescription:
       'How NHS Agenda for Change Section 3 overtime works in 2026/27: 1.5x standard overtime, 2.0x public holiday overtime, part-time plain time rules, and Band 8b+ TOIL.',
     excerpt:

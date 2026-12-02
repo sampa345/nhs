@@ -15,7 +15,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildBreadcrumbNode,
   buildFaqNode,
-  buildJsonLdGraph,
+  buildStandaloneSchema,
   buildWebApplicationNode,
   buildWebPageNode,
   canonicalUrl,
@@ -46,7 +46,7 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
     height: 630,
   };
 
-  const schemaGraph = buildJsonLdGraph(
+  const webPageSchema = buildStandaloneSchema(
     buildWebPageNode({
       path,
       title: calc.metaTitle,
@@ -57,8 +57,10 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
       mainEntityId: `${pageUrl}#webapp`,
       primaryImage: ogImage,
       relatedLinks: relatedCalcs.map((rel) => canonicalUrl(`/${rel.slug}/`)),
-    }),
-    buildBreadcrumbNode(breadcrumbs, path),
+    })
+  );
+  const breadcrumbSchema = buildStandaloneSchema(buildBreadcrumbNode(breadcrumbs, path));
+  const webAppSchema = buildStandaloneSchema(
     buildWebApplicationNode({
       path,
       name: calc.title,
@@ -68,13 +70,17 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
         calc.slug === 'nhs-annual-leave-calculator' ? 'UtilitiesApplication' : 'FinanceApplication',
       ...(category ? { applicationSubCategory: category.title } : {}),
       imageUrl: ogImage.url,
-    }),
-    ...(calc.faqs.length > 0 ? [buildFaqNode(calc.faqs, path)] : [])
+    })
   );
+  const faqSchema =
+    calc.faqs.length > 0 ? buildStandaloneSchema(buildFaqNode(calc.faqs, path)) : null;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
-      <JsonLd data={schemaGraph} />
+      <JsonLd data={webPageSchema} />
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={webAppSchema} />
+      {faqSchema && <JsonLd data={faqSchema} />}
 
       <Breadcrumbs items={breadcrumbs} />
 

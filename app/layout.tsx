@@ -4,8 +4,8 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
-  buildJsonLdGraph,
   buildOrganizationNode,
+  buildStandaloneSchema,
   buildWebsiteNode,
   DEFAULT_OG_IMAGE,
   SITE_CONFIG,
@@ -36,7 +36,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
   title: {
-    default: 'NHS Staff Calculator | Free UK NHS Pay, Pension & Tax Calculators',
+    default: 'NHS Pay & Salary Calculators 2026/27 | NHS Staff Calculator',
     template: '%s | NHS Staff Calculator',
   },
   description:
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   },
   manifest: '/site.webmanifest',
   openGraph: {
-    title: 'NHS Staff Calculator | Free UK NHS Pay, Pension & Tax Calculators',
+    title: 'NHS Pay & Salary Calculators 2026/27 | NHS Staff Calculator',
     description:
       'Free UK NHS salary, take-home pay, pension, overtime, shift enhancement, leave, and tax calculators updated for the 2026/2027 tax year.',
     url: `${SITE_CONFIG.domain}/`,
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NHS Staff Calculator | Free UK NHS Pay, Pension & Tax Calculators',
+    title: 'NHS Pay & Salary Calculators 2026/27 | NHS Staff Calculator',
     description:
       'Calculate your NHS take-home pay, pension contributions, overtime, shift payments, and employment entitlements for 2026/2027.',
     images: [
@@ -96,7 +96,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
-        <JsonLd data={buildJsonLdGraph(buildOrganizationNode(), buildWebsiteNode())} />
+        <JsonLd data={buildStandaloneSchema(buildOrganizationNode())} />
+        <JsonLd data={buildStandaloneSchema(buildWebsiteNode())} />
         <SiteHeader />
         <main id="main-content" className="flex-1">{children}</main>
         <SiteFooter />

@@ -2,8 +2,8 @@ import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildBreadcrumbNode,
-  buildJsonLdGraph,
   buildPageMetadata,
+  buildStandaloneSchema,
   buildWebPageNode,
   canonicalUrl,
   SITE_CONFIG,
@@ -15,6 +15,7 @@ export const metadata = buildPageMetadata({
   description:
     'Read the Privacy Policy for NHSStaffCalculator.co.uk, explaining client-side calculation privacy, cookies, and Google AdSense data practices.',
   path: '/privacy-policy/',
+  absoluteTitle: true,
   image: {
     url: '/images/og/privacy-policy.webp',
     alt: 'Privacy Policy — NHS Staff Calculator Local Browser Privacy',
@@ -31,7 +32,7 @@ export default function PrivacyPolicyPage() {
 
   const path = '/privacy-policy/';
   const pageUrl = canonicalUrl(path);
-  const schemaGraph = buildJsonLdGraph(
+  const webPageSchema = buildStandaloneSchema(
     buildWebPageNode({
       path,
       title: 'Privacy Policy | NHS Staff Calculator',
@@ -40,13 +41,20 @@ export default function PrivacyPolicyPage() {
       pageType: 'WebPage',
       dateModified: GOVERNANCE_CONTENT_DATES[path],
       breadcrumbId: `${pageUrl}#breadcrumb`,
-    }),
-    buildBreadcrumbNode(breadcrumbs, path)
+      primaryImage: {
+        url: '/images/og/privacy-policy.webp',
+        alt: 'Privacy Policy — NHS Staff Calculator Local Browser Privacy',
+        width: 1200,
+        height: 630,
+      },
+    })
   );
+  const breadcrumbSchema = buildStandaloneSchema(buildBreadcrumbNode(breadcrumbs, path));
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-12">
-      <JsonLd data={schemaGraph} />
+      <JsonLd data={webPageSchema} />
+      <JsonLd data={breadcrumbSchema} />
       <Breadcrumbs items={breadcrumbs} />
 
       <h1 className="font-display text-2xl font-bold tracking-tight text-[#2F3432] sm:text-3xl lg:text-4xl">

@@ -11,6 +11,7 @@ export function createCategoryMetadata(slug: CategorySlug) {
     title: cat.metaTitle,
     description: cat.metaDescription,
     path: `/${cat.slug}/`,
+    absoluteTitle: true,
     image: {
       url: `/images/og/${cat.slug}.webp`,
       alt: `${cat.title} — Free 2026/2027 UK NHS Calculator Hub`,

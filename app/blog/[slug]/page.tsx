@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: article.metaDescription,
     path: `/blog/${article.slug}/`,
     type: 'article',
+    absoluteTitle: true,
     image: {
       url: `/images/og/blog-${article.slug}.webp`,
       alt: `${article.title} — 2026/2027 UK NHS Guide`,

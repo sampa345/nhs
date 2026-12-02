@@ -3,8 +3,8 @@ import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import {
   buildBreadcrumbNode,
-  buildJsonLdGraph,
   buildPageMetadata,
+  buildStandaloneSchema,
   buildWebPageNode,
   canonicalUrl,
   SCHEMA_IDS,
@@ -12,10 +12,11 @@ import {
 import { JsonLd } from '@/components/seo/JsonLd';
 
 export const metadata = buildPageMetadata({
-  title: 'About NHS Staff Calculator | Independent UK NHS Payroll Tools',
+  title: 'About NHS Staff Calculator | Independent UK Payroll Tools',
   description:
     'Learn about NHSStaffCalculator.co.uk—an independent informational calculator platform built to help UK NHS staff understand pay, pensions, shifts, and leave.',
   path: '/about/',
+  absoluteTitle: true,
   image: {
     url: '/images/og/about.webp',
     alt: 'About NHS Staff Calculator — Independent UK NHS Payroll Tools',
@@ -32,22 +33,29 @@ export default function AboutPage() {
 
   const path = '/about/';
   const pageUrl = canonicalUrl(path);
-  const schemaGraph = buildJsonLdGraph(
+  const webPageSchema = buildStandaloneSchema(
     buildWebPageNode({
       path,
-      title: 'About NHS Staff Calculator | Independent UK NHS Payroll Tools',
+      title: 'About NHS Staff Calculator | Independent UK Payroll Tools',
       description:
         'Learn about NHSStaffCalculator.co.uk—an independent informational calculator platform built to help UK NHS staff understand pay, pensions, shifts, and leave.',
       pageType: 'AboutPage',
       breadcrumbId: `${pageUrl}#breadcrumb`,
       mainEntityId: SCHEMA_IDS.organization,
-    }),
-    buildBreadcrumbNode(breadcrumbs, path)
+      primaryImage: {
+        url: '/images/og/about.webp',
+        alt: 'About NHS Staff Calculator — Independent UK NHS Payroll Tools',
+        width: 1200,
+        height: 630,
+      },
+    })
   );
+  const breadcrumbSchema = buildStandaloneSchema(buildBreadcrumbNode(breadcrumbs, path));
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-12">
-      <JsonLd data={schemaGraph} />
+      <JsonLd data={webPageSchema} />
+      <JsonLd data={breadcrumbSchema} />
       <Breadcrumbs items={breadcrumbs} />
 
       <h1 className="font-display text-2xl font-bold tracking-tight text-[#2F3432] sm:text-3xl lg:text-4xl">
