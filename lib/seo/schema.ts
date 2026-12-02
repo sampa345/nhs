@@ -57,6 +57,7 @@ export function buildWebsiteNode(): SchemaNode {
     '@type': 'WebSite',
     '@id': SCHEMA_IDS.website,
     name: SITE_CONFIG.name,
+    alternateName: 'NHSStaffCalculator.co.uk',
     url: `${SITE_CONFIG.domain}/`,
     description:
       'Free UK NHS pay, take-home salary, pension, shift enhancement, leave, and tax calculators for the 2026/2027 tax year.',
@@ -77,6 +78,7 @@ export function buildWebPageNode({
   mainEntityId,
   aboutId,
   primaryImage,
+  relatedLinks,
 }: {
   path: string;
   title: string;
@@ -92,6 +94,7 @@ export function buildWebPageNode({
     width?: number;
     height?: number;
   };
+  relatedLinks?: string[];
 }): SchemaNode {
   const url = canonicalUrl(path);
   return {
@@ -113,13 +116,16 @@ export function buildWebPageNode({
       ? {
           primaryImageOfPage: {
             '@type': 'ImageObject',
+            '@id': `${url}#primaryimage`,
             url: resolveAbsoluteAssetUrl(primaryImage.url),
+            contentUrl: resolveAbsoluteAssetUrl(primaryImage.url),
             ...(primaryImage.width ? { width: primaryImage.width } : {}),
             ...(primaryImage.height ? { height: primaryImage.height } : {}),
             ...(primaryImage.alt ? { caption: primaryImage.alt } : {}),
           },
         }
       : {}),
+    ...(relatedLinks && relatedLinks.length > 0 ? { relatedLink: relatedLinks } : {}),
     ...(dateModified ? { dateModified } : {}),
     inLanguage: 'en-GB',
   };
@@ -171,6 +177,7 @@ export function buildWebApplicationNode({
   dateModified,
   applicationCategory = 'FinanceApplication',
   applicationSubCategory,
+  imageUrl,
 }: {
   path: string;
   name: string;
@@ -178,6 +185,7 @@ export function buildWebApplicationNode({
   dateModified?: string;
   applicationCategory?: 'FinanceApplication' | 'UtilitiesApplication';
   applicationSubCategory?: string;
+  imageUrl?: string;
 }): SchemaNode {
   const url = canonicalUrl(path);
   return {
@@ -197,6 +205,7 @@ export function buildWebApplicationNode({
     operatingSystem: 'All',
     browserRequirements: 'Requires JavaScript',
     isAccessibleForFree: true,
+    ...(imageUrl ? { image: resolveAbsoluteAssetUrl(imageUrl) } : {}),
     offers: {
       '@type': 'Offer',
       price: '0',

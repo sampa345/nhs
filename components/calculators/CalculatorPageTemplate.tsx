@@ -39,6 +39,13 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
   const path = `/${calc.slug}/`;
   const pageUrl = canonicalUrl(path);
 
+  const ogImage = {
+    url: `/images/og/${calc.slug}.webp`,
+    alt: `${calc.title} (2026/2027) — NHS Staff Calculator`,
+    width: 1200,
+    height: 630,
+  };
+
   const schemaGraph = buildJsonLdGraph(
     buildWebPageNode({
       path,
@@ -48,6 +55,8 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
       dateModified: calc.lastUpdated,
       breadcrumbId: `${pageUrl}#breadcrumb`,
       mainEntityId: `${pageUrl}#webapp`,
+      primaryImage: ogImage,
+      relatedLinks: relatedCalcs.map((rel) => canonicalUrl(`/${rel.slug}/`)),
     }),
     buildBreadcrumbNode(breadcrumbs, path),
     buildWebApplicationNode({
@@ -58,6 +67,7 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
       applicationCategory:
         calc.slug === 'nhs-annual-leave-calculator' ? 'UtilitiesApplication' : 'FinanceApplication',
       ...(category ? { applicationSubCategory: category.title } : {}),
+      imageUrl: ogImage.url,
     }),
     ...(calc.faqs.length > 0 ? [buildFaqNode(calc.faqs, path)] : [])
   );

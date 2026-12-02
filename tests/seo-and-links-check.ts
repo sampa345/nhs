@@ -142,6 +142,7 @@ const rootGraph = buildJsonLdGraph(buildOrganizationNode(), buildWebsiteNode());
 assertValidGraph('RootLayout', rootGraph, ['Organization', 'WebSite']);
 assert.equal(rootGraph['@graph'][0]['@id'], SCHEMA_IDS.organization);
 assert.equal(rootGraph['@graph'][1]['@id'], SCHEMA_IDS.website);
+assert.equal(rootGraph['@graph'][1].alternateName, 'NHSStaffCalculator.co.uk');
 assert.equal(
   (rootGraph['@graph'][0].logo as Record<string, unknown>)['@type'],
   'ImageObject',
@@ -162,10 +163,11 @@ const homeGraph = buildJsonLdGraph(
     path: '/',
     name: 'Free UK NHS Pay, Pension, Shift, Leave & Tax Calculators (2026/2027)',
     items: ALL_CALCULATORS.map((c) => ({ name: c.shortTitle, path: `/${c.slug}/`, description: c.shortDescription })),
-  }),
-  buildFaqNode([{ question: 'Q?', answer: 'A.' }], '/')
+  })
 );
-assertValidGraph('Homepage', homeGraph, ['WebPage', 'ItemList', 'FAQPage']);
+assertValidGraph('Homepage', homeGraph, ['WebPage', 'ItemList']);
+assert.ok(!homeGraph['@graph'].some((n) => n['@type'] === 'FAQPage'), 'Homepage must not emit FAQPage for collapsed/non-eligible content');
+assert.ok(!homeGraph['@graph'].some((n) => n['@type'] === 'BreadcrumbList'), 'Homepage must not emit BreadcrumbList without visible breadcrumbs');
 
 // 2. Category Hubs
 for (const cat of CATEGORIES) {
@@ -203,6 +205,12 @@ for (const cat of CATEGORIES) {
 for (const calc of ALL_CALCULATORS) {
   const p = `/${calc.slug}/`;
   const url = canonicalUrl(p);
+  const ogImage = {
+    url: `/images/og/${calc.slug}.webp`,
+    alt: `${calc.title} (2026/2027) — NHS Staff Calculator`,
+    width: 1200,
+    height: 630,
+  };
   const webAppNode = buildWebApplicationNode({
     path: p,
     name: calc.title,
@@ -211,18 +219,24 @@ for (const calc of ALL_CALCULATORS) {
     applicationCategory:
       calc.slug === 'nhs-annual-leave-calculator' ? 'UtilitiesApplication' : 'FinanceApplication',
     applicationSubCategory: calc.category,
+    imageUrl: ogImage.url,
   });
   assert.deepEqual(webAppNode.mainEntityOfPage, { '@id': `${url}#webpage` });
+  assert.equal(webAppNode.image, `${SITE_CONFIG.domain}${ogImage.url}`);
+  const webPageNode = buildWebPageNode({
+    path: p,
+    title: calc.metaTitle,
+    description: calc.metaDescription,
+    pageType: 'WebPage',
+    dateModified: calc.lastUpdated,
+    breadcrumbId: `${url}#breadcrumb`,
+    mainEntityId: `${url}#webapp`,
+    primaryImage: ogImage,
+    relatedLinks: calc.relatedCalculators.map((rel) => canonicalUrl(`/${rel}/`)),
+  });
+  assert.equal((webPageNode.primaryImageOfPage as Record<string, unknown>).url, `${SITE_CONFIG.domain}${ogImage.url}`);
   const calcGraph = buildJsonLdGraph(
-    buildWebPageNode({
-      path: p,
-      title: calc.metaTitle,
-      description: calc.metaDescription,
-      pageType: 'WebPage',
-      dateModified: calc.lastUpdated,
-      breadcrumbId: `${url}#breadcrumb`,
-      mainEntityId: `${url}#webapp`,
-    }),
+    webPageNode,
     buildBreadcrumbNode(
       [
         { label: 'Home', href: '/' },

@@ -24,7 +24,6 @@ import { ExpandableAboutSection } from '@/components/shared/ExpandableAboutSecti
 import { AdSlot } from '@/components/shared/AdSlot';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
-  buildFaqNode,
   buildItemListNode,
   buildJsonLdGraph,
   buildPageMetadata,
@@ -199,8 +198,7 @@ export default function HomePage() {
               path: `/${calc.slug}/`,
               description: calc.shortDescription,
             })),
-          }),
-          buildFaqNode(HOMEPAGE_FAQS, '/')
+          })
         )}
       />
       {/* Emerald Hero Banner matching screenshot */}
