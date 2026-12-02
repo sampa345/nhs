@@ -5,8 +5,8 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
+  buildJsonLdGraph,
   buildOrganizationNode,
-  buildStandaloneSchema,
   buildWebsiteNode,
   DEFAULT_OG_IMAGE,
   SITE_CONFIG,
@@ -98,8 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
-        <JsonLd data={buildStandaloneSchema(buildOrganizationNode())} />
-        <JsonLd data={buildStandaloneSchema(buildWebsiteNode())} />
+        <JsonLd data={buildJsonLdGraph(buildOrganizationNode(), buildWebsiteNode())} />
         <SiteHeader />
         <main id="main-content" className="flex-1">{children}</main>
         <SiteFooter />

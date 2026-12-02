@@ -13,12 +13,34 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildBlogPostingNode,
   buildBreadcrumbNode,
-  buildStandaloneSchema,
+  buildJsonLdGraph,
   buildWebPageNode,
   canonicalUrl,
 } from '@/lib/seo/config';
 import type { BlogArticle } from '@/types/seo';
 import { ReadingProgressBar } from './ReadingProgressBar';
+import { formatDisplayDate } from '@/lib/utils';
+
+function renderParagraphWithLinks(text: string) {
+  const parts = text.split(/(\[[^\]]+\]\(\/[a-z0-9\-\/]+\))/g);
+  if (parts.length === 1) return text;
+
+  return parts.map((part, index) => {
+    const match = part.match(/^\[([^\]]+)\]\((\/[a-z0-9\-\/]+)\)$/);
+    if (match) {
+      return (
+        <Link
+          key={`${match[2]}-${index}`}
+          href={match[2]}
+          className="font-semibold text-[#0074BA] hover:underline"
+        >
+          {match[1]}
+        </Link>
+      );
+    }
+    return part;
+  });
+}
 
 export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
   const category = getCategoryBySlug(article.relatedCategory);
@@ -38,7 +60,13 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
   const path = `/blog/${article.slug}/`;
   const pageUrl = canonicalUrl(path);
 
-  const webPageSchema = buildStandaloneSchema(
+  const citations = article.officialSources.map((src) => ({
+    title: src.title,
+    publisher: src.publisher,
+    url: src.url,
+  }));
+
+  const articleSchemaGraph = buildJsonLdGraph(
     buildWebPageNode({
       path,
       title: article.metaTitle,
@@ -47,15 +75,14 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
       dateModified: article.lastUpdated,
       breadcrumbId: `${pageUrl}#breadcrumb`,
       mainEntityId: `${pageUrl}#blogposting`,
+      citations,
       primaryImage: {
         url: `/images/og/blog-${article.slug}.webp`,
         alt: `${article.title} — 2026/2027 UK NHS Guide`,
         width: 1200,
         height: 630,
       },
-    })
-  );
-  const blogPostingSchema = buildStandaloneSchema(
+    }),
     buildBlogPostingNode({
       path,
       title: article.title,
@@ -63,23 +90,22 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
       publishedDate: article.publishedDate,
       lastUpdated: article.lastUpdated,
       categoryLabel: article.categoryLabel,
+      citations,
       image: {
         url: article.featuredImage.src,
         width: article.featuredImage.width,
         height: article.featuredImage.height,
         caption: article.featuredImage.caption,
       },
-    })
+    }),
+    buildBreadcrumbNode(breadcrumbs, path)
   );
-  const breadcrumbSchema = buildStandaloneSchema(buildBreadcrumbNode(breadcrumbs, path));
 
   return (
     <>
       <ReadingProgressBar targetId="blog-article-body" />
       <article id="blog-article-body" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
-        <JsonLd data={webPageSchema} />
-        <JsonLd data={blogPostingSchema} />
-        <JsonLd data={breadcrumbSchema} />
+        <JsonLd data={articleSchemaGraph} />
 
       <Breadcrumbs items={breadcrumbs} />
 
@@ -87,7 +113,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
           <span>{article.categoryLabel}</span>
           <span aria-hidden="true">·</span>
-          <span>Last verified {article.lastUpdated}</span>
+          <span>Last verified {formatDisplayDate(article.lastUpdated)}</span>
           <span aria-hidden="true">·</span>
           <span>{article.readTime}</span>
         </div>
@@ -151,9 +177,26 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
               </h2>
               {sec.paragraphs.map((p) => (
                 <p key={p} className="text-sm leading-relaxed text-slate-700 sm:text-base">
-                  {p}
+                  {renderParagraphWithLinks(p)}
                 </p>
               ))}
+
+              {sec.subsections && sec.subsections.length > 0 && (
+                <div className="space-y-4 pt-1">
+                  {sec.subsections.map((sub) => (
+                    <div key={sub.id} id={sub.id} className="scroll-mt-20 space-y-2.5">
+                      <h3 className="font-display text-lg font-bold text-[#2F3432]">
+                        {sub.heading}
+                      </h3>
+                      {sub.paragraphs.map((sp) => (
+                        <p key={sp} className="text-sm leading-relaxed text-slate-700 sm:text-base">
+                          {renderParagraphWithLinks(sp)}
+                        </p>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {sec.table && (
                 <ResponsiveDataTable
@@ -161,6 +204,21 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
                   headers={sec.table.headers}
                   rows={sec.table.rows}
                 />
+              )}
+
+              {sec.links && sec.links.length > 0 && (
+                <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1">
+                  {sec.links.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0074BA] hover:underline"
+                    >
+                      <span>{link.label}</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
               )}
 
               {idx === 0 && <AdSlot placement="in-article" />}

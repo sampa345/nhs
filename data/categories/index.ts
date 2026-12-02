@@ -40,7 +40,12 @@ export const CATEGORIES: CategoryDefinition[] = [
       },
     ],
     relatedCategories: ['nhs-pension-calculators', 'nhs-shift-calculators', 'nhs-tax-calculators'],
-    relatedGuides: ['nhs-pay-bands-explained', 'nhs-pension-contributions-explained'],
+    relatedGuides: [
+      'how-to-calculate-nhs-take-home-pay-after-tax',
+      'calculate-nhs-take-home-pay-after-tax-and-pension',
+      'nhs-pay-bands-explained',
+      'nhs-pension-contributions-explained',
+    ],
     iconName: 'PoundSterling',
   },
   {
@@ -82,7 +87,12 @@ export const CATEGORIES: CategoryDefinition[] = [
       },
     ],
     relatedCategories: ['nhs-pay-calculators', 'nhs-tax-calculators', 'nhs-employment-calculators'],
-    relatedGuides: ['nhs-pension-contributions-explained', 'nhs-pay-bands-explained'],
+    relatedGuides: [
+      'calculate-nhs-take-home-pay-after-tax-and-pension',
+      'nhs-pension-contributions-explained',
+      'how-to-calculate-nhs-take-home-pay-after-tax',
+      'nhs-pay-bands-explained',
+    ],
     iconName: 'ShieldCheck',
   },
   {
@@ -208,7 +218,12 @@ export const CATEGORIES: CategoryDefinition[] = [
       },
     ],
     relatedCategories: ['nhs-pay-calculators', 'nhs-pension-calculators', 'nhs-shift-calculators'],
-    relatedGuides: ['nhs-pension-contributions-explained', 'nhs-pay-bands-explained'],
+    relatedGuides: [
+      'how-to-calculate-nhs-take-home-pay-after-tax',
+      'calculate-nhs-take-home-pay-after-tax-and-pension',
+      'nhs-pension-contributions-explained',
+      'nhs-pay-bands-explained',
+    ],
     iconName: 'Receipt',
   },
 ];

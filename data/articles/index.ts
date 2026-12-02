@@ -75,7 +75,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     },
     relatedCalculators: ['nhs-band-calculator', 'nhs-pay-calculator', 'nhs-salary-calculator'],
     relatedCategory: 'nhs-pay-calculators',
-    relatedArticles: ['nhs-pension-contributions-explained', 'nhs-unsocial-hours-pay-explained'],
+    relatedArticles: [
+      'how-to-calculate-nhs-take-home-pay-after-tax',
+      'nhs-pension-contributions-explained',
+      'nhs-unsocial-hours-pay-explained',
+    ],
     officialSources: [
       {
         title: 'NHS Terms and Conditions of Service Handbook',
@@ -160,7 +164,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'nhs-salary-sacrifice-calculator',
     ],
     relatedCategory: 'nhs-pension-calculators',
-    relatedArticles: ['nhs-pay-bands-explained', 'nhs-unsocial-hours-pay-explained'],
+    relatedArticles: [
+      'calculate-nhs-take-home-pay-after-tax-and-pension',
+      'nhs-pay-bands-explained',
+      'nhs-unsocial-hours-pay-explained',
+    ],
     officialSources: [
       {
         title: 'Cost of Being in the Scheme (Member Contributions)',
@@ -310,6 +318,251 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         title: 'Section 3: Overtime Payments',
         publisher: 'NHS Employers',
         url: 'https://www.nhsemployers.org/publications/tchandbook',
+      },
+    ],
+  },
+  {
+    slug: 'how-to-calculate-nhs-take-home-pay-after-tax',
+    title: 'How to Calculate My NHS Take-Home Pay After Tax (2026/2027 Guide)',
+    metaTitle: 'How to Calculate NHS Pay After Tax | NHS Staff Calculator',
+    metaDescription:
+      'Step-by-step 2026/27 guide showing how to calculate NHS take-home pay after Income Tax, National Insurance, and Student Loans across England, Scotland, Wales, and NI.',
+    excerpt:
+      'Learn the exact 2026/2027 formula to turn your NHS Agenda for Change salary into net monthly take-home pay after UK/Scottish Income Tax, Class 1 NI, and Student Loans.',
+    publishedDate: '2026-12-02',
+    lastUpdated: '2026-12-02',
+    readTime: '7 min read',
+    categoryLabel: 'NHS Tax & Net Pay',
+    authorNote:
+      'Prepared by the NHS Staff Calculator Editorial Team for informational guidance only. Verify exact figures against your ESR payslip and HMRC tax code.',
+    featuredImage: {
+      src: '/images/guides/how-to-calculate-nhs-take-home-pay-after-tax-2026-2027.jpg',
+      alt: 'Desk calculator showing tax rate keys beside a pencil and yellow notepad representing NHS take-home pay after tax calculations',
+      width: 1376,
+      height: 768,
+      caption: 'Understanding PAYE Income Tax bands, Class 1 National Insurance thresholds, and your HMRC tax code is key to checking your NHS net payslip. (CC0 photo via StockSnap)',
+    },
+    intro:
+      'If you have ever looked at your NHS payslip and asked, "How do I calculate my NHS take-home pay after tax?", the key is applying HMRC and NHS payroll rules in the exact order ESR uses. In 2026/2027, your net salary depends on your Agenda for Change gross pay, your HMRC tax code, your UK nation tax schedule, Class 1 National Insurance, and any Student Loan plan.',
+    sections: [
+      {
+        id: 'gross-nhs-salary-components',
+        heading: 'Step 1: Work Out Your Gross NHS Taxable Pay',
+        paragraphs: [
+          'Before deducting tax, add together every taxable element of your NHS pay for the year. This starts with your basic [NHS Agenda for Change pay band](/nhs-band-calculator/) salary (scaled to your contracted hours if you work part-time using our [NHS Salary Calculator](/nhs-salary-calculator/)), plus any London High Cost Area Supplement (HCAS), [Section 2 unsocial hours](/nhs-unsocial-hours-calculator/), and [Section 3 overtime](/nhs-overtime-calculator/).',
+          'If you participate in an [NHS salary sacrifice scheme](/nhs-salary-sacrifice-calculator/) such as NHS Fleet Solutions or Cycle to Work, subtract that annual sacrifice amount first because it reduces your gross pay before Income Tax, Class 1 National Insurance, and Student Loan repayments are assessed.',
+        ],
+        links: [
+          { label: 'Calculate Pro-Rata Gross Salary', href: '/nhs-salary-calculator/' },
+          { label: 'Compare NHS Pay Bands 2–9', href: '/nhs-band-calculator/' },
+        ],
+      },
+      {
+        id: 'uk-vs-scottish-income-tax',
+        heading: 'Step 2: Deduct 2026/2027 UK or Scottish Income Tax',
+        paragraphs: [
+          'Next, apply your HMRC tax code—typically 1257L in 2026/2027, which gives a standard £12,570 tax-free Personal Allowance. Note that if you contribute to the NHS Pension Scheme, your pension deduction is taken first under a Net Pay Arrangement before Income Tax is calculated—read our companion guide on [calculating NHS take-home pay after tax and pension contributions](/blog/calculate-nhs-take-home-pay-after-tax-and-pension/) for that exact step.',
+          'For England, Wales, and Northern Ireland, taxable pay above £12,570 is taxed across three bands (20%, 40%, and 45%). For NHS Scotland staff, HMRC uses six Scottish Income Tax bands starting at 19% and stepping through 20%, 21%, 42%, 45%, and 48%. You can test any tax code directly inside our [NHS Tax Calculator](/nhs-tax-calculator/).',
+        ],
+        table: {
+          caption: '2026/2027 UK Income Tax Bands (England, Wales & Northern Ireland — Tax Code 1257L)',
+          headers: ['Tax Band', 'Annual Gross / Taxable Range (No Pension)', 'Tax Rate'],
+          rows: [
+            ['Personal Allowance', 'Up to £12,570', '0%'],
+            ['Basic rate', '£12,571 to £50,270', '20%'],
+            ['Higher rate', '£50,271 to £125,140', '40%'],
+            ['Additional rate', 'Over £125,140', '45%'],
+          ],
+        },
+        links: [
+          { label: 'Open NHS Tax Calculator (UK & Scotland)', href: '/nhs-tax-calculator/' },
+        ],
+      },
+      {
+        id: 'ni-and-student-loans',
+        heading: 'Step 3: Subtract Class 1 National Insurance & Student Loans',
+        paragraphs: [
+          'Once Income Tax is calculated, subtract Employee Class 1 National Insurance (Category A). In 2026/2027 across all four UK nations, you pay 0% on the first £12,570 (£1,048/month), 8% on gross NIable pay between £12,570 and £50,270, and 2% on earnings above £50,270. Check your exact NI slice with our [NHS National Insurance Calculator](/nhs-national-insurance-calculator/).',
+          'If you have an outstanding Student Loan, repay 9% above your plan threshold—£26,900 (Plan 1), £29,385 (Plan 2), £33,795 (Plan 4 Scotland), or £25,000 (Plan 5)—plus 6% above £21,000 if you also hold a Postgraduate Loan. Model your loan repayments inside the [NHS Student Loan Calculator](/nhs-student-loan-calculator/) or run everything together on our main [NHS Pay Calculator](/nhs-pay-calculator/).',
+        ],
+        table: {
+          caption: '2026/2027 Estimated NHS Take-Home Pay After Tax, NI & Pension (England, 1257L, No Student Loan)',
+          headers: ['NHS Band & Point', 'Gross Basic Pay', 'With Active Pension (Net/mo)', 'Without Pension Opt-Out (Net/mo)'],
+          rows: [
+            ['Band 5 Entry Point', '£32,073', '£2,040.21 / mo', '£2,217.68 / mo'],
+            ['Band 5 Top Point', '£39,043', '£2,380.80 / mo', '£2,616.56 / mo'],
+            ['Band 6 Entry Point', '£39,959', '£2,429.78 / mo', '£2,677.67 / mo'],
+            ['Band 6 Top Point', '£48,117', '£2,865.96 / mo', '£3,180.32 / mo'],
+            ['Band 7 Entry Point', '£49,387', '£2,933.86 / mo', '£3,256.52 / mo'],
+          ],
+        },
+        links: [
+          { label: 'Calculate Full NHS Take-Home Pay', href: '/nhs-pay-calculator/' },
+          { label: 'Check NHS National Insurance', href: '/nhs-national-insurance-calculator/' },
+          { label: 'Check Student Loan Deductions', href: '/nhs-student-loan-calculator/' },
+        ],
+      },
+    ],
+    exampleBox: {
+      title: 'Example: Calculating Band 5 Entry Take-Home Pay After Tax (England 2026/27, Opted Out of Pension)',
+      summary: 'A full-time Band 5 nurse on £32,073 in England with tax code 1257L, no pension deduction, and no Student Loan.',
+      steps: [
+        'Gross annual basic pay (Band 5 Entry, 37.5h/wk): £32,073.00 (£2,672.75/month)',
+        'Taxable pay above £12,570 Personal Allowance: £32,073.00 − £12,570.00 = £19,503.00',
+        'Income Tax (20% basic rate on £19,503.00): £3,900.60/year (£325.05/month)',
+        'Class 1 National Insurance (8% on £32,073 − £12,570): £1,560.24/year (£130.02/month)',
+        'Net annual take-home pay after tax & NI: £26,612.16/year (£2,217.68/month)',
+      ],
+    },
+    relatedCalculators: [
+      'nhs-pay-calculator',
+      'nhs-tax-calculator',
+      'nhs-national-insurance-calculator',
+      'nhs-student-loan-calculator',
+    ],
+    relatedCategory: 'nhs-tax-calculators',
+    relatedArticles: [
+      'calculate-nhs-take-home-pay-after-tax-and-pension',
+      'nhs-pay-bands-explained',
+      'nhs-pension-contributions-explained',
+    ],
+    officialSources: [
+      {
+        title: 'Income Tax Rates and Personal Allowances',
+        publisher: 'GOV.UK / HMRC',
+        url: 'https://www.gov.uk/income-tax-rates',
+      },
+      {
+        title: 'National Insurance Rates and Thresholds',
+        publisher: 'GOV.UK / HMRC',
+        url: 'https://www.gov.uk/national-insurance-rates-letters',
+      },
+      {
+        title: 'NHS Employers – 2026/27 Pay Scales',
+        publisher: 'NHS Employers',
+        url: 'https://www.nhsemployers.org/articles/pay-scales-202627',
+      },
+    ],
+  },
+  {
+    slug: 'calculate-nhs-take-home-pay-after-tax-and-pension',
+    title: 'How Do I Calculate My NHS Take-Home Pay After Tax and Pension Contributions?',
+    metaTitle: 'NHS Pay After Tax & Pension Guide | NHS Staff Calculator',
+    metaDescription:
+      'Step-by-step 2026/27 guide explaining how to calculate NHS take-home pay after tax and pension contributions using Net Pay tax relief, NHSBSA/SPPA tiers, and Class 1 NI.',
+    excerpt:
+      'See the exact payroll sequence for calculating NHS net pay after 2026/27 NHS Pension tiers, Net Pay Income Tax relief, Class 1 NI, and Student Loans.',
+    publishedDate: '2026-12-02',
+    lastUpdated: '2026-12-02',
+    readTime: '7 min read',
+    categoryLabel: 'NHS Pay & Pensions',
+    authorNote:
+      'Prepared by the NHS Staff Calculator Editorial Team for informational guidance only. This article does not constitute regulated financial or pension advice.',
+    featuredImage: {
+      src: '/images/guides/nhs-take-home-pay-after-tax-and-pension-2026-2027.jpg',
+      alt: 'Blue medical stethoscope beside a silver laptop representing an NHS clinician calculating take-home pay after tax and pension contributions',
+      width: 1376,
+      height: 768,
+      caption: 'NHS Pension contributions are deducted before PAYE Income Tax under a Net Pay Arrangement, reducing your taxable income before 2026/27 tax bands apply. (CC0 photo via StockSnap)',
+    },
+    intro:
+      'Most NHS staff are automatically enrolled in the 2015 CARE Pension Scheme, so calculating your true monthly payslip means deducting your pension tier before Income Tax—not after. Here is how to calculate your NHS take-home pay after tax and pension contributions accurately for the 2026/2027 tax year.',
+    sections: [
+      {
+        id: 'payroll-deduction-order',
+        heading: '1. Follow the Exact NHS Payroll Deduction Order',
+        paragraphs: [
+          'A common mistake when estimating an NHS payslip by hand is deducting Income Tax first and pension second. Under HMRC rules, the NHS Pension Scheme operates a Net Pay Arrangement: your pension percentage is subtracted from pensionable gross pay before Income Tax is calculated, giving you automatic tax relief at your highest marginal tax rate.',
+          'However, NHS Pension contributions do not reduce your Class 1 National Insurance or Student Loan deductions. Only [NHS salary sacrifice schemes](/nhs-salary-sacrifice-calculator/) reduce NIable gross pay. Use our [NHS Pay Calculator](/nhs-pay-calculator/) to automate all four deductions together for England, Wales, Scotland, and Northern Ireland.',
+        ],
+        links: [
+          { label: 'Run the All-in-One NHS Pay Calculator', href: '/nhs-pay-calculator/' },
+          { label: 'Read Our After-Tax Pay Guide', href: '/blog/how-to-calculate-nhs-take-home-pay-after-tax/' },
+        ],
+      },
+      {
+        id: 'match-your-pension-tier',
+        heading: '2. Match Your 2026/2027 NHS Pension Contribution Percentage',
+        paragraphs: [
+          'First, calculate your actual annual pensionable pay: pro-rata basic salary + London HCAS + regular [Section 2 unsocial hours](/nhs-unsocial-hours-calculator/) (excluding standard non-pensionable Section 3 overtime above full-time hours). Because brackets use actual pay rather than whole-time equivalent salary, part-time staff often sit in a lower tier—verify yours with our [NHS Pension Contribution Calculator](/nhs-pension-contribution-calculator/).',
+          'For 2026/2027, England, Wales, and HSC Northern Ireland tiers range from 5.2% to 12.5%, while NHS Scotland SPPA tiers range from 5.7% to 12.7%. Multiply your pensionable pay by that single whole-salary tier rate, and check your long-term retirement build-up on our [NHS Pension Calculator](/nhs-pension-calculator/).',
+        ],
+        table: {
+          caption: '2026/2027 NHS Pension Member Tiers — England/Wales (NHSBSA) vs Scotland (SPPA) Snapshot',
+          headers: ['Nation / Scheme', 'Band 5 Entry Tier Rate', 'Band 5 Top Tier Rate', 'Band 6–7 Tier Rate', 'Employer Rate'],
+          rows: [
+            ['England & Wales (NHSBSA)', '8.3% (£32,073)', '9.8% (£39,043)', '9.8% (up to £52,778)', '23.7%'],
+            ['Scotland (SPPA 36h)', '8.7% (£34,544)', '9.8% (£43,039)', '9.8%–11.2%', '22.5%'],
+            ['Northern Ireland (HSC)', '8.3% (£32,073)', '9.8% (£39,043)', '9.8% (up to £52,778)', '23.2%'],
+          ],
+        },
+        links: [
+          { label: 'Find Your Pension Tier & Headroom', href: '/nhs-pension-contribution-calculator/' },
+          { label: 'Estimate 2015 CARE Pension Accrual', href: '/nhs-pension-calculator/' },
+          { label: 'Explore Pension Tiers Explained', href: '/blog/nhs-pension-contributions-explained/' },
+        ],
+      },
+      {
+        id: 'apply-tax-ni-and-loans',
+        heading: '3. Subtract Income Tax (After Pension), Class 1 NI & Student Loans',
+        paragraphs: [
+          'Subtract your annual NHS Pension deduction from your gross pay to find your taxable income, then subtract your £12,570 Personal Allowance (on a 1257L code) and apply [UK or Scottish Income Tax bands](/nhs-tax-calculator/). For a basic-rate taxpayer (20%), pension tax relief immediately cuts your out-of-pocket pension cost by 20p in the pound; for a higher-rate taxpayer (40% or 42% in Scotland), it cuts the cost by 40p or 42p.',
+          'Finally, calculate 8%/2% [Class 1 National Insurance](/nhs-national-insurance-calculator/) and any [Student Loan repayments](/nhs-student-loan-calculator/) on your gross NIable pay (before subtracting pension). Subtracting pension + Income Tax + National Insurance + Student Loans gives your exact annual and monthly NHS net take-home pay.',
+        ],
+        table: {
+          caption: 'Band 5 Entry (£32,073) England vs Inner London (£38,487.60) vs Scotland (£34,544) — After Tax & Pension',
+          headers: ['Scenario (2026/27, 1257L)', 'Pension Rate', 'Pension / yr', 'Income Tax / yr', 'Class 1 NI / yr', 'Net Take-Home / mo'],
+          rows: [
+            ['England Band 5 Entry (37.5h)', '8.3%', '£2,662.06', '£3,368.19', '£1,560.24', '£2,040.21 / mo'],
+            ['England Band 5 + Plan 2 Loan', '8.3%', '£2,662.06', '£3,368.19', '£1,560.24', '£2,020.05 / mo'],
+            ['Inner London Band 5 Entry (+20%)', '9.8%', '£3,771.78', '£4,429.16', '£2,073.41', '£2,351.10 / mo'],
+            ['NHS Scotland Band 5 Entry (36h)', '8.7%', '£3,005.33', '£3,774.19', '£1,757.92', '£2,167.21 / mo'],
+          ],
+        },
+        links: [
+          { label: 'Open NHS Pay Calculator', href: '/nhs-pay-calculator/' },
+          { label: 'Explore NHS Pay Bands Guide', href: '/blog/nhs-pay-bands-explained/' },
+        ],
+      },
+    ],
+    exampleBox: {
+      title: 'Example: Band 5 Entry Nurse (£32,073) in England — Full Tax & Pension Calculation',
+      summary: 'A full-time Band 5 nurse on £32,073 in England (Outside London, active NHS Pension, 1257L code, no Student Loan) for 2026/27.',
+      steps: [
+        '1. NHS Pension deduction (8.3% tier on £32,073): £2,662.06/year (£221.84/month) — earns £593.94/year CARE pension for life',
+        '2. Taxable income after Net Pay pension relief: £32,073.00 − £2,662.06 = £29,410.94',
+        '3. Income Tax (20% on £29,410.94 − £12,570.00 PA = £16,840.94): £3,368.19/year (£280.68/month) — saving £532.41 tax vs opting out',
+        '4. Class 1 National Insurance (8% on £32,073.00 − £12,570.00): £1,560.24/year (£130.02/month)',
+        '5. Net take-home pay after tax & pension: £24,482.51/year (£2,040.21/month)',
+      ],
+    },
+    relatedCalculators: [
+      'nhs-pay-calculator',
+      'nhs-pension-calculator',
+      'nhs-pension-contribution-calculator',
+      'nhs-tax-calculator',
+    ],
+    relatedCategory: 'nhs-pay-calculators',
+    relatedArticles: [
+      'how-to-calculate-nhs-take-home-pay-after-tax',
+      'nhs-pension-contributions-explained',
+      'nhs-pay-bands-explained',
+    ],
+    officialSources: [
+      {
+        title: 'Cost of Being in the Scheme (Member Contributions)',
+        publisher: 'NHS Business Services Authority (NHSBSA)',
+        url: 'https://www.nhsbsa.nhs.uk/member-hub/cost-being-scheme',
+      },
+      {
+        title: 'Income Tax Rates and Personal Allowances',
+        publisher: 'GOV.UK / HMRC',
+        url: 'https://www.gov.uk/income-tax-rates',
+      },
+      {
+        title: 'SPPA NHS Pension Scheme Scotland Contributions',
+        publisher: 'Scottish Public Pensions Agency',
+        url: 'https://pensions.gov.scot/nhs',
       },
     ],
   },

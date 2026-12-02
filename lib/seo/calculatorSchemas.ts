@@ -2,6 +2,7 @@ import type { CalculatorDefinition, CalculatorSlug, CategoryDefinition } from '@
 import { canonicalUrl } from './constants';
 import {
   buildBreadcrumbNode,
+  buildDatasetNode,
   buildFaqNode,
   buildHowToNode,
   buildJsonLdGraph,
@@ -469,9 +470,23 @@ export function buildCalculatorPageSchemaGraph(
     name: calc.howToUseHeading ?? `How to Use the ${calc.shortTitle}`,
     description: calc.shortDescription,
     steps: calc.howToUse,
+    toolName: calc.shortTitle,
+    imageUrl: ogImage.url,
   });
 
   const nodes = [webPageNode, breadcrumbNode, webAppNode, howToNode];
+  if (calc.referenceTable) {
+    nodes.push(
+      buildDatasetNode({
+        path,
+        name: calc.referenceTable.caption,
+        description: `${calc.referenceTable.caption}. Official 2026/2027 UK NHS reference dataset covering ${calc.referenceTable.headers.join(', ')} used by the ${calc.shortTitle}.`,
+        dateModified: calc.lastUpdated,
+        variableMeasured: calc.referenceTable.headers,
+        citations,
+      })
+    );
+  }
   if (calc.faqs.length > 0) {
     nodes.push(buildFaqNode(calc.faqs, path));
   }

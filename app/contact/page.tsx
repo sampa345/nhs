@@ -4,14 +4,15 @@ import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildBreadcrumbNode,
+  buildJsonLdGraph,
   buildPageMetadata,
-  buildStandaloneSchema,
   buildWebPageNode,
   canonicalUrl,
   SCHEMA_IDS,
   SITE_CONFIG,
 } from '@/lib/seo/config';
 import { GOVERNANCE_CONTENT_DATES } from '@/lib/seo/routes';
+import { formatDisplayDate } from '@/lib/utils';
 
 export const metadata = buildPageMetadata({
   title: 'Contact Us | NHS Staff Calculator',
@@ -35,7 +36,7 @@ export default function ContactPage() {
 
   const path = '/contact/';
   const pageUrl = canonicalUrl(path);
-  const webPageSchema = buildStandaloneSchema(
+  const pageSchemaGraph = buildJsonLdGraph(
     buildWebPageNode({
       path,
       title: 'Contact Us | NHS Staff Calculator',
@@ -51,20 +52,19 @@ export default function ContactPage() {
         width: 1200,
         height: 630,
       },
-    })
+    }),
+    buildBreadcrumbNode(breadcrumbs, path)
   );
-  const breadcrumbSchema = buildStandaloneSchema(buildBreadcrumbNode(breadcrumbs, path));
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-12">
-      <JsonLd data={webPageSchema} />
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={pageSchemaGraph} />
       <Breadcrumbs items={breadcrumbs} />
 
       <h1 className="font-display text-2xl font-bold tracking-tight text-[#2F3432] sm:text-3xl lg:text-4xl">
         Contact NHS Staff Calculator
       </h1>
-      <p className="mt-2 text-xs text-slate-500">Last verified {GOVERNANCE_CONTENT_DATES[path]}</p>
+      <p className="mt-2 text-xs text-slate-500">Last verified {formatDisplayDate(GOVERNANCE_CONTENT_DATES[path])}</p>
       <p className="mt-3 text-base leading-relaxed text-slate-600">
         Spotted a new NHS pay circular update, a regional variation, or an accessibility issue? Let us know using the form below or email{' '}
         <a href={`mailto:${SITE_CONFIG.email}`} className="break-all font-semibold text-[#0074BA] hover:underline sm:break-normal">

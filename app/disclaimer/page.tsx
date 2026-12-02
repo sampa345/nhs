@@ -3,12 +3,13 @@ import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildBreadcrumbNode,
+  buildJsonLdGraph,
   buildPageMetadata,
-  buildStandaloneSchema,
   buildWebPageNode,
   canonicalUrl,
 } from '@/lib/seo/config';
 import { GOVERNANCE_CONTENT_DATES } from '@/lib/seo/routes';
+import { formatDisplayDate } from '@/lib/utils';
 
 export const metadata = buildPageMetadata({
   title: 'Disclaimer | NHS Staff Calculator',
@@ -32,7 +33,7 @@ export default function DisclaimerPage() {
 
   const path = '/disclaimer/';
   const pageUrl = canonicalUrl(path);
-  const webPageSchema = buildStandaloneSchema(
+  const pageSchemaGraph = buildJsonLdGraph(
     buildWebPageNode({
       path,
       title: 'Disclaimer | NHS Staff Calculator',
@@ -47,20 +48,19 @@ export default function DisclaimerPage() {
         width: 1200,
         height: 630,
       },
-    })
+    }),
+    buildBreadcrumbNode(breadcrumbs, path)
   );
-  const breadcrumbSchema = buildStandaloneSchema(buildBreadcrumbNode(breadcrumbs, path));
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-12">
-      <JsonLd data={webPageSchema} />
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={pageSchemaGraph} />
       <Breadcrumbs items={breadcrumbs} />
 
       <h1 className="font-display text-2xl font-bold tracking-tight text-[#2F3432] sm:text-3xl lg:text-4xl">
         Disclaimer
       </h1>
-      <p className="mt-2 text-xs text-slate-500">Last verified {GOVERNANCE_CONTENT_DATES[path]}</p>
+      <p className="mt-2 text-xs text-slate-500">Last verified {formatDisplayDate(GOVERNANCE_CONTENT_DATES[path])}</p>
 
       <div className="mt-6">
         <DisclaimerBanner />

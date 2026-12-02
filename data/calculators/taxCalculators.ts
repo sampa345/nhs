@@ -81,7 +81,12 @@ export const TAX_CALCULATORS: CalculatorDefinition[] = [
       'nhs-pension-calculator',
       'nhs-salary-sacrifice-calculator',
     ],
-    relatedGuides: ['nhs-pension-contributions-explained', 'nhs-pay-bands-explained'],
+    relatedGuides: [
+      'how-to-calculate-nhs-take-home-pay-after-tax',
+      'calculate-nhs-take-home-pay-after-tax-and-pension',
+      'nhs-pension-contributions-explained',
+      'nhs-pay-bands-explained',
+    ],
     officialSources: [
       {
         title: 'Income Tax Rates and Personal Allowances',
@@ -174,7 +179,11 @@ export const TAX_CALCULATORS: CalculatorDefinition[] = [
       'nhs-pay-calculator',
       'nhs-student-loan-calculator',
     ],
-    relatedGuides: ['nhs-pay-bands-explained'],
+    relatedGuides: [
+      'how-to-calculate-nhs-take-home-pay-after-tax',
+      'calculate-nhs-take-home-pay-after-tax-and-pension',
+      'nhs-pay-bands-explained',
+    ],
     officialSources: [
       {
         title: 'National Insurance Rates and Categories',
@@ -261,7 +270,10 @@ export const TAX_CALCULATORS: CalculatorDefinition[] = [
       'nhs-pay-calculator',
       'nhs-student-loan-calculator',
     ],
-    relatedGuides: ['nhs-pension-contributions-explained'],
+    relatedGuides: [
+      'calculate-nhs-take-home-pay-after-tax-and-pension',
+      'nhs-pension-contributions-explained',
+    ],
     officialSources: [
       {
         title: 'Salary Sacrifice & Your NHS Pension',
@@ -348,7 +360,11 @@ export const TAX_CALCULATORS: CalculatorDefinition[] = [
       'nhs-national-insurance-calculator',
       'nhs-tax-calculator',
     ],
-    relatedGuides: ['nhs-pay-bands-explained'],
+    relatedGuides: [
+      'how-to-calculate-nhs-take-home-pay-after-tax',
+      'calculate-nhs-take-home-pay-after-tax-and-pension',
+      'nhs-pay-bands-explained',
+    ],
     officialSources: [
       {
         title: 'Repaying Your Student Loan: Thresholds 2026/27',

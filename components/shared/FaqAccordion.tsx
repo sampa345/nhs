@@ -7,14 +7,16 @@ import type { FaqItem } from '@/types/calculator';
 export function FaqAccordion({
   faqs,
   heading = 'Frequently Asked Questions',
+  id = 'faqs',
 }: {
   faqs: FaqItem[];
   heading?: string;
+  id?: string;
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section aria-labelledby="faq-heading" className="space-y-4">
+    <section id={id} aria-labelledby="faq-heading" className="scroll-mt-20 space-y-4">
       <h2 id="faq-heading" className="font-display text-2xl font-bold tracking-tight text-[#2F3432]">
         {heading}
       </h2>

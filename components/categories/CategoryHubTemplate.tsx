@@ -14,12 +14,13 @@ import {
   buildBreadcrumbNode,
   buildFaqNode,
   buildItemListNode,
-  buildStandaloneSchema,
+  buildJsonLdGraph,
   buildWebPageNode,
   canonicalUrl,
   SCHEMA_IDS,
 } from '@/lib/seo/config';
 import { resolveLatestW3cDate } from '@/lib/seo/routes';
+import { formatDisplayDate } from '@/lib/utils';
 import type { CategoryDefinition } from '@/types/calculator';
 
 export function CategoryHubTemplate({ category }: { category: CategoryDefinition }) {
@@ -43,7 +44,7 @@ export function CategoryHubTemplate({ category }: { category: CategoryDefinition
     ...relatedGuides.map((guide) => guide.lastUpdated),
   ]);
 
-  const webPageSchema = buildStandaloneSchema(
+  const schemaNodes = [
     buildWebPageNode({
       path,
       title: category.metaTitle,
@@ -59,10 +60,8 @@ export function CategoryHubTemplate({ category }: { category: CategoryDefinition
         width: 1200,
         height: 630,
       },
-    })
-  );
-  const breadcrumbSchema = buildStandaloneSchema(buildBreadcrumbNode(breadcrumbs, path));
-  const itemListSchema = buildStandaloneSchema(
+    }),
+    buildBreadcrumbNode(breadcrumbs, path),
     buildItemListNode({
       path,
       name: category.title,
@@ -71,17 +70,13 @@ export function CategoryHubTemplate({ category }: { category: CategoryDefinition
         path: `/${calc.slug}/`,
         description: calc.shortDescription,
       })),
-    })
-  );
-  const faqSchema =
-    category.faqs.length > 0 ? buildStandaloneSchema(buildFaqNode(category.faqs, path)) : null;
+    }),
+    ...(category.faqs.length > 0 ? [buildFaqNode(category.faqs, path)] : []),
+  ];
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
-      <JsonLd data={webPageSchema} />
-      <JsonLd data={breadcrumbSchema} />
-      <JsonLd data={itemListSchema} />
-      {faqSchema && <JsonLd data={faqSchema} />}
+      <JsonLd data={buildJsonLdGraph(...schemaNodes)} />
 
       <Breadcrumbs items={breadcrumbs} />
 
@@ -93,7 +88,7 @@ export function CategoryHubTemplate({ category }: { category: CategoryDefinition
           {category.intro}
         </p>
         <p className="mt-2 text-xs text-slate-500">
-          {calculators.length} calculators · Updated for 2026/2027 tax year · UK NHS jurisdictions · Last verified {categoryLastMod ?? '2026-12-02'}
+          {calculators.length} calculators · Updated for 2026/2027 tax year · UK NHS jurisdictions · Last verified {formatDisplayDate(categoryLastMod ?? '2026-12-02')}
         </p>
       </header>
 

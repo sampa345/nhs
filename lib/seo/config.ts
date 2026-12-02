@@ -93,6 +93,7 @@ export {
   buildItemListNode,
   buildWebApplicationNode,
   buildHowToNode,
+  buildDatasetNode,
   buildBlogNode,
   buildBlogPostingNode,
   buildFaqNode,

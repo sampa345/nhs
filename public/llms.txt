@@ -1,0 +1,65 @@
+# NHS Staff Calculator (https://nhsstaffcalculator.co.uk/)
+
+> Independent UK NHS pay, pension, shift enhancement, leave, and tax calculator suite configured for the 2026/2027 UK tax year (6 April 2026 – 5 April 2027). Last verified: 2026-12-02.
+
+NHS Staff Calculator helps nurses, doctors, allied health professionals, healthcare assistants, administrative teams, and bank workers across England, Wales, Scotland (36-hour week, STAC scales, SPPA pension, Scottish Income Tax), and Northern Ireland estimate payslip figures locally in the browser without collecting personal data.
+
+Not affiliated with or endorsed by the NHS, NHS Employers, NHSBSA, SPPA, HSC Northern Ireland, or HMRC.
+
+## Category Hubs
+
+- [NHS Pay Calculators](https://nhsstaffcalculator.co.uk/nhs-pay-calculators/): Take-home pay, gross-to-hourly conversion, Agenda for Change Bands 2–9 comparisons, and pay rise arrears.
+- [NHS Pension Calculators](https://nhsstaffcalculator.co.uk/nhs-pension-calculators/): 2015 CARE 1/54th retirement pension accrual and 2026/27 NHSBSA, SPPA, and HSC member contribution tiers.
+- [NHS Shift & Overtime Calculators](https://nhsstaffcalculator.co.uk/nhs-shift-calculators/): Section 2 unsocial hours enhancements, Section 3 overtime rates, and bank holiday shifts.
+- [NHS Employment Calculators](https://nhsstaffcalculator.co.uk/nhs-employment-calculators/): Section 13 annual leave, Section 14 sick pay, Section 15 maternity & paternity pay, and Section 16 redundancy pay.
+- [NHS Tax Calculators](https://nhsstaffcalculator.co.uk/nhs-tax-calculators/): UK & Scottish Income Tax, Class 1 National Insurance, salary sacrifice net cost, and Student Loan deductions.
+
+## Calculators (18 Tools)
+
+### NHS Pay
+- [NHS Pay Calculator](https://nhsstaffcalculator.co.uk/nhs-pay-calculator/): All-in-one 2026/2027 NHS salary and net take-home pay calculator supporting AfC bands, London HCAS, pension tiers, tax codes, and UK nations.
+- [NHS Salary Calculator](https://nhsstaffcalculator.co.uk/nhs-salary-calculator/): Convert gross UK NHS salaries across annual, monthly, weekly, and hourly periods by pay band, pay point, London HCAS, and uplift percentage.
+- [NHS Band Calculator](https://nhsstaffcalculator.co.uk/nhs-band-calculator/): Interactive NHS pay bands calculator comparing Band 2–9 Entry, Intermediate, and Top pay points, London HCAS tiers, and hourly rates side by side.
+- [NHS Pay Rise Calculator](https://nhsstaffcalculator.co.uk/nhs-pay-rise-calculator/): Calculate your 2026/2027 NHS pay rise in gross and net take-home pay after tax, NI, and NHS Pension tier changes, plus lump-sum back pay arrears.
+
+### NHS Pensions
+- [NHS Pension Calculator](https://nhsstaffcalculator.co.uk/nhs-pension-calculator/): Estimate your 2026/27 member tier, employer funding, Net Pay tax relief, and 2015 CARE Scheme 1/54th annual retirement pension accrued.
+- [NHS Pension Contribution Calculator](https://nhsstaffcalculator.co.uk/nhs-pension-contribution-calculator/): Find your exact 2026/27 pension tier percentage, monthly deduction, and how close you are to the next contribution bracket.
+
+### Shifts & Overtime
+- [NHS Overtime Calculator](https://nhsstaffcalculator.co.uk/nhs-overtime-calculator/): Agenda for Change Section 3 overtime calculator supporting 1.5x, 2.0x public holidays, part-time plain-time rules, and Band 8b+ TOIL checks.
+- [NHS Unsocial Hours Calculator](https://nhsstaffcalculator.co.uk/nhs-unsocial-hours-calculator/): Full monthly roster builder combining daytime, night, Saturday, Sunday, and bank holiday hours into one blended hourly rate and enhancement total.
+- [NHS Bank Holiday Pay Calculator](https://nhsstaffcalculator.co.uk/nhs-bank-holiday-pay-calculator/): Compare rostered Bank Holiday pay (+60% to +83% plus day off in lieu) versus 2.0x Public Holiday overtime.
+
+### Leave & Employment
+- [NHS Annual Leave Calculator](https://nhsstaffcalculator.co.uk/nhs-annual-leave-calculator/): Calculate Section 13 NHS annual leave in days, hours, and shifts by service length, contracted hours, and UK nation (37.5h vs 36h Scotland).
+- [NHS Sick Pay Calculator](https://nhsstaffcalculator.co.uk/nhs-sick-pay-calculator/): Calculate Section 14 Occupational Sick Pay full-pay and half-pay months by NHS service length, plus SSP interaction.
+- [NHS Maternity Pay Calculator](https://nhsstaffcalculator.co.uk/nhs-maternity-pay-calculator/): Week-by-week 52-week maternity schedule modelling 8 weeks Full Pay, 18 weeks Half Pay + £194.32 SMP, 13 weeks SMP, and 9- or 12-month gross averages.
+- [NHS Paternity Pay Calculator](https://nhsstaffcalculator.co.uk/nhs-paternity-pay-calculator/): Check eligibility for 2 weeks NHS Full Pay paternity leave versus 2026/27 Statutory Paternity Pay (£194.32/wk).
+- [NHS Redundancy Pay Calculator](https://nhsstaffcalculator.co.uk/nhs-redundancy-pay-calculator/): Section 16 contractual redundancy calculator applying the 24-month cap, £23,000 floor, £80,000 ceiling, and £30,000 HMRC tax exemption.
+
+### Tax, NI & Deductions
+- [NHS Tax Calculator](https://nhsstaffcalculator.co.uk/nhs-tax-calculator/): Detailed band-by-band UK and Scottish Income Tax calculator for NHS staff, handling £100k+ allowance taper and Net Pay pension relief.
+- [NHS National Insurance Calculator](https://nhsstaffcalculator.co.uk/nhs-national-insurance-calculator/): Calculate Class 1 Employee National Insurance at 8% (£12,570–£50,270) and 2% (above £50,270) plus salary sacrifice NI savings.
+- [NHS Salary Sacrifice Calculator](https://nhsstaffcalculator.co.uk/nhs-salary-sacrifice-calculator/): Calculate net monthly cost after Income Tax, NI, and Student Loan savings—plus transparent warning on CARE pension impact.
+- [NHS Student Loan Calculator](https://nhsstaffcalculator.co.uk/nhs-student-loan-calculator/): Calculate PAYE Student Loan and concurrent Postgraduate Loan repayments across all 2026/27 thresholds using gross NIable NHS pay.
+
+## Official Guides
+
+- [NHS Pay & Pension Guides Hub](https://nhsstaffcalculator.co.uk/blog/): Index of verified UK NHS pay, pension, shift enhancement, and overtime guides.
+- [How to Calculate My NHS Take Home Pay After Tax (2026/2027 Guide)](https://nhsstaffcalculator.co.uk/blog/how-to-calculate-nhs-take-home-pay-after-tax/)
+- [How Do I Calculate My NHS Take-Home Pay After Tax and Pension Contributions?](https://nhsstaffcalculator.co.uk/blog/calculate-nhs-take-home-pay-after-tax-and-pension/)
+- [NHS Pay Bands Explained (2026/2027): Agenda for Change Across the UK](https://nhsstaffcalculator.co.uk/blog/nhs-pay-bands-explained/)
+- [NHS Pension Contributions Explained (2026/2027): Tiers, Tax Relief & Take-Home Pay](https://nhsstaffcalculator.co.uk/blog/nhs-pension-contributions-explained/)
+- [NHS Unsocial Hours Pay Explained: Nights, Saturdays, Sundays & Bank Holidays](https://nhsstaffcalculator.co.uk/blog/nhs-unsocial-hours-pay-explained/)
+- [NHS Overtime Rates Explained: Section 3 Rules, Part-Time Pay & TOIL](https://nhsstaffcalculator.co.uk/blog/nhs-overtime-rates-explained/)
+
+## Verification, Methodology & Governance
+
+- [About NHS Staff Calculator](https://nhsstaffcalculator.co.uk/about/)
+- [Editorial Policy & Data Verification](https://nhsstaffcalculator.co.uk/editorial-policy/)
+- [Disclaimer](https://nhsstaffcalculator.co.uk/disclaimer/)
+- [Privacy Policy](https://nhsstaffcalculator.co.uk/privacy-policy/)
+- [Terms and Conditions](https://nhsstaffcalculator.co.uk/terms-and-conditions/)
+- [Contact Us](https://nhsstaffcalculator.co.uk/contact/)
+- [XML Sitemap](https://nhsstaffcalculator.co.uk/sitemap.xml)

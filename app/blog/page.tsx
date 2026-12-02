@@ -10,12 +10,13 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildBlogNode,
   buildBreadcrumbNode,
+  buildJsonLdGraph,
   buildPageMetadata,
-  buildStandaloneSchema,
   buildWebPageNode,
   canonicalUrl,
 } from '@/lib/seo/config';
 import { resolveLatestW3cDate } from '@/lib/seo/routes';
+import { formatDisplayDate } from '@/lib/utils';
 
 export const metadata = buildPageMetadata({
   title: 'NHS Pay & Pension Guides 2026/27 | NHS Staff Calculator',
@@ -41,7 +42,7 @@ export default function BlogHubPage() {
   const pageUrl = canonicalUrl(path);
   const blogIndexLastMod = resolveLatestW3cDate(BLOG_ARTICLES.map((article) => article.lastUpdated));
 
-  const webPageSchema = buildStandaloneSchema(
+  const pageSchemaGraph = buildJsonLdGraph(
     buildWebPageNode({
       path,
       title: 'NHS Pay & Pension Guides 2026/27 | NHS Staff Calculator',
@@ -57,9 +58,7 @@ export default function BlogHubPage() {
         width: 1200,
         height: 630,
       },
-    })
-  );
-  const blogSchema = buildStandaloneSchema(
+    }),
     buildBlogNode({
       path,
       name: 'NHS Staff Calculator Blog',
@@ -76,15 +75,13 @@ export default function BlogHubPage() {
           height: article.featuredImage.height,
         },
       })),
-    })
+    }),
+    buildBreadcrumbNode(breadcrumbs, path)
   );
-  const breadcrumbSchema = buildStandaloneSchema(buildBreadcrumbNode(breadcrumbs, path));
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
-      <JsonLd data={webPageSchema} />
-      <JsonLd data={blogSchema} />
-      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={pageSchemaGraph} />
       <Breadcrumbs items={breadcrumbs} />
 
       <header className="max-w-3xl">
@@ -95,7 +92,7 @@ export default function BlogHubPage() {
           Clear, factually checked explanations of NHS Agenda for Change pay bands, pension contribution brackets, unsocial hours, and overtime rules for 2026/2027.
         </p>
         <p className="mt-2 text-xs text-slate-500">
-          Last verified {blogIndexLastMod ?? '2026-12-02'}
+          Last verified {formatDisplayDate(blogIndexLastMod ?? '2026-12-02')}
         </p>
       </header>
 
@@ -122,7 +119,7 @@ export default function BlogHubPage() {
                 <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                   <span>{article.categoryLabel}</span>
                   <span aria-hidden="true">·</span>
-                  <span>Last verified {article.lastUpdated}</span>
+                  <span>Last verified {formatDisplayDate(article.lastUpdated)}</span>
                   <span aria-hidden="true">·</span>
                   <span>{article.readTime}</span>
                 </div>

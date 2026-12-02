@@ -17,6 +17,7 @@ export interface ArticleSection {
     headers: string[];
     rows: string[][];
   };
+  links?: { label: string; href: string }[];
 }
 
 export interface BlogArticle {

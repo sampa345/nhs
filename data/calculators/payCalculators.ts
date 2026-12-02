@@ -203,7 +203,12 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
       'nhs-pension-calculator',
       'nhs-tax-calculator',
     ],
-    relatedGuides: ['nhs-pay-bands-explained', 'nhs-pension-contributions-explained'],
+    relatedGuides: [
+      'how-to-calculate-nhs-take-home-pay-after-tax',
+      'calculate-nhs-take-home-pay-after-tax-and-pension',
+      'nhs-pay-bands-explained',
+      'nhs-pension-contributions-explained',
+    ],
     officialSources: [
       {
         title: 'NHS Employers – 2026/27 Pay Scales',
@@ -484,7 +489,11 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
       'nhs-unsocial-hours-calculator',
       'nhs-tax-calculator',
     ],
-    relatedGuides: ['nhs-pay-bands-explained', 'nhs-pension-contributions-explained'],
+    relatedGuides: [
+      'how-to-calculate-nhs-take-home-pay-after-tax',
+      'nhs-pay-bands-explained',
+      'nhs-pension-contributions-explained',
+    ],
     officialSources: [
       {
         title: 'NHS Employers – Pay Scales for 2026/27',
@@ -873,7 +882,11 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
       'nhs-pension-calculator',
       'nhs-tax-calculator',
     ],
-    relatedGuides: ['nhs-pay-bands-explained', 'nhs-pension-contributions-explained'],
+    relatedGuides: [
+      'nhs-pay-bands-explained',
+      'how-to-calculate-nhs-take-home-pay-after-tax',
+      'nhs-pension-contributions-explained',
+    ],
     officialSources: [
       {
         title: 'NHS Employers – Pay Scales for 2026/27',
@@ -1053,7 +1066,12 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
       'nhs-band-calculator',
       'nhs-pension-contribution-calculator',
     ],
-    relatedGuides: ['nhs-pay-bands-explained', 'nhs-pension-contributions-explained'],
+    relatedGuides: [
+      'calculate-nhs-take-home-pay-after-tax-and-pension',
+      'how-to-calculate-nhs-take-home-pay-after-tax',
+      'nhs-pay-bands-explained',
+      'nhs-pension-contributions-explained',
+    ],
     officialSources: [
       {
         title: 'NHS Employers – Pay Scales for 2026/27',

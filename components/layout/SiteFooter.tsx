@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FOOTER_COLUMNS } from '@/data/navigation/links';
 import { SITE_CONFIG } from '@/lib/seo/config';
+import { formatDisplayDate } from '@/lib/utils';
 
 export function SiteFooter() {
   return (
@@ -31,7 +32,7 @@ export function SiteFooter() {
               Configured for the {SITE_CONFIG.taxYearLabel} UK tax year across England, Wales, Scotland, and Northern Ireland.
             </p>
             <p className="mt-3 text-xs text-slate-500">
-              All calculations run locally in your browser. No personal or payslip data is stored. Last verified {SITE_CONFIG.lastVerifiedDate}.
+              All calculations run locally in your browser. No personal or payslip data is stored. Last verified {formatDisplayDate(SITE_CONFIG.lastVerifiedDate)}.
             </p>
           </div>
         </div>

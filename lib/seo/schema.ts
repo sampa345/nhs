@@ -48,6 +48,7 @@ export function buildOrganizationNode(): SchemaNode {
     },
     description:
       'Independent UK NHS salary, pension, shift enhancement, leave, and tax calculator platform. Not affiliated with or endorsed by the NHS.',
+    publishingPrinciples: canonicalUrl('/editorial-policy/'),
     email: SITE_CONFIG.email,
     contactPoint: {
       '@type': 'ContactPoint',
@@ -173,6 +174,11 @@ export function buildWebPageNode({
         }
       : {}),
     ...(dateModified ? { dateModified } : {}),
+    reviewedBy: {
+      '@type': 'Organization',
+      name: `${SITE_CONFIG.name} Editorial & Payroll Review Team`,
+      url: canonicalUrl('/editorial-policy/'),
+    },
     inLanguage: 'en-GB',
   };
 }
@@ -256,10 +262,16 @@ export function buildWebApplicationNode({
     },
     applicationCategory,
     ...(applicationSubCategory ? { applicationSubCategory } : {}),
+    softwareVersion: SITE_CONFIG.taxYearLabel,
     operatingSystem: 'All',
     browserRequirements: 'Requires JavaScript',
     isAccessibleForFree: true,
-    ...(imageUrl ? { image: resolveAbsoluteAssetUrl(imageUrl) } : {}),
+    ...(imageUrl
+      ? {
+          image: resolveAbsoluteAssetUrl(imageUrl),
+          screenshot: resolveAbsoluteAssetUrl(imageUrl),
+        }
+      : {}),
     ...(featureList && featureList.length > 0 ? { featureList } : {}),
     ...(keywords && keywords.length > 0 ? { keywords: keywords.join(', ') } : {}),
     ...(aboutTerm
@@ -303,11 +315,15 @@ export function buildHowToNode({
   name,
   description,
   steps,
+  toolName,
+  imageUrl,
 }: {
   path: string;
   name: string;
   description: string;
   steps: string[];
+  toolName?: string;
+  imageUrl?: string;
 }): SchemaNode {
   const url = canonicalUrl(path);
   return {
@@ -318,9 +334,24 @@ export function buildHowToNode({
     isPartOf: {
       '@id': `${url}#webpage`,
     },
-    tool: {
-      '@id': `${url}#webapp`,
-    },
+    ...(imageUrl
+      ? {
+          image: {
+            '@type': 'ImageObject',
+            url: resolveAbsoluteAssetUrl(imageUrl),
+            width: 1200,
+            height: 630,
+          },
+        }
+      : {}),
+    ...(toolName
+      ? {
+          tool: {
+            '@type': 'HowToTool',
+            name: toolName,
+          },
+        }
+      : {}),
     totalTime: 'PT2M',
     inLanguage: 'en-GB',
     step: steps.map((text, idx) => ({
@@ -328,8 +359,61 @@ export function buildHowToNode({
       position: idx + 1,
       name: `Step ${idx + 1}`,
       text,
-      url: `${url}#how-to-use`,
+      url: `${url}#how-to-use-step-${idx + 1}`,
     })),
+  };
+}
+
+export function buildDatasetNode({
+  path,
+  name,
+  description,
+  dateModified,
+  variableMeasured,
+  citations,
+}: {
+  path: string;
+  name: string;
+  description: string;
+  dateModified?: string;
+  variableMeasured?: string[];
+  citations?: SchemaCitation[];
+}): SchemaNode {
+  const url = canonicalUrl(path);
+  return {
+    '@type': 'Dataset',
+    '@id': `${url}#dataset`,
+    name,
+    description,
+    url: `${url}#reference-table`,
+    isPartOf: {
+      '@id': `${url}#webpage`,
+    },
+    isAccessibleForFree: true,
+    license: canonicalUrl('/terms-and-conditions/'),
+    creator: {
+      '@id': SCHEMA_IDS.organization,
+    },
+    publisher: {
+      '@id': SCHEMA_IDS.organization,
+    },
+    spatialCoverage: {
+      '@type': 'Place',
+      name: 'United Kingdom',
+    },
+    temporalCoverage: '2026-04-06/2027-04-05',
+    ...(variableMeasured && variableMeasured.length > 0 ? { variableMeasured } : {}),
+    ...(citations && citations.length > 0
+      ? {
+          isBasedOn: citations.map((src) => ({
+            '@type': 'CreativeWork',
+            name: src.title,
+            url: src.url,
+          })),
+        }
+      : {}),
+    ...(dateModified ? { dateModified } : {}),
+    inLanguage: 'en-GB',
   };
 }
 
@@ -408,6 +492,7 @@ export function buildBlogPostingNode({
   lastUpdated,
   categoryLabel,
   image,
+  citations,
 }: {
   path: string;
   title: string;
@@ -421,6 +506,7 @@ export function buildBlogPostingNode({
     height: number;
     caption?: string;
   };
+  citations?: SchemaCitation[];
 }): SchemaNode {
   const url = canonicalUrl(path);
   return {
@@ -454,9 +540,27 @@ export function buildBlogPostingNode({
       name: `${SITE_CONFIG.name} Editorial Team`,
       url: canonicalUrl('/about/'),
     },
+    reviewedBy: {
+      '@type': 'Organization',
+      name: `${SITE_CONFIG.name} Editorial & Payroll Review Team`,
+      url: canonicalUrl('/editorial-policy/'),
+    },
     publisher: {
       '@id': SCHEMA_IDS.organization,
     },
+    ...(citations && citations.length > 0
+      ? {
+          citation: citations.map((src) => ({
+            '@type': 'CreativeWork',
+            name: src.title,
+            url: src.url,
+            publisher: {
+              '@type': 'Organization',
+              name: src.publisher,
+            },
+          })),
+        }
+      : {}),
     inLanguage: 'en-GB',
   };
 }

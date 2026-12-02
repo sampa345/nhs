@@ -255,22 +255,32 @@ for (const calc of ALL_CALCULATORS) {
     'BreadcrumbList',
     'WebApplication',
     'HowTo',
+    'Dataset',
     'FAQPage',
   ]);
 
   const webPageNode = calcGraph['@graph'].find((n) => n['@type'] === 'WebPage')!;
   const webAppNode = calcGraph['@graph'].find((n) => n['@type'] === 'WebApplication')!;
   const howToNode = calcGraph['@graph'].find((n) => n['@type'] === 'HowTo')!;
+  const datasetNode = calcGraph['@graph'].find((n) => n['@type'] === 'Dataset')!;
 
   assert.equal(webPageNode['@id'], `${url}#webpage`);
   assert.equal(webAppNode['@id'], `${url}#webapp`);
   assert.equal(howToNode['@id'], `${url}#howto`);
+  assert.equal(datasetNode['@id'], `${url}#dataset`);
   assert.deepEqual(webAppNode.mainEntityOfPage, { '@id': `${url}#webpage` });
   assert.equal(webAppNode.image, `${SITE_CONFIG.domain}/images/og/${calc.slug}.webp`);
+  assert.equal(webAppNode.screenshot, `${SITE_CONFIG.domain}/images/og/${calc.slug}.webp`);
   assert.equal(
     (webPageNode.primaryImageOfPage as Record<string, unknown>).url,
     `${SITE_CONFIG.domain}/images/og/${calc.slug}.webp`
   );
+  assert.equal(
+    (howToNode.image as Record<string, unknown> | undefined)?.url,
+    `${SITE_CONFIG.domain}/images/og/${calc.slug}.webp`
+  );
+  assert.equal(datasetNode.isAccessibleForFree, true, `${calc.slug} Dataset must be free`);
+  assert.ok(String(datasetNode.description ?? '').length >= 50, `${calc.slug} Dataset description >= 50 chars`);
 
   const subCat = String(webAppNode.applicationSubCategory ?? '');
   assert.ok(subCat.length > 0, `${calc.slug} missing page-specific applicationSubCategory`);
@@ -284,7 +294,20 @@ for (const calc of ALL_CALCULATORS) {
 
   assert.ok(Array.isArray(webAppNode.featureList) && webAppNode.featureList.length >= 3, `${calc.slug} missing featureList`);
   assert.ok(typeof webAppNode.keywords === 'string' && webAppNode.keywords.length > 10, `${calc.slug} missing keywords`);
-  assert.ok(Array.isArray(howToNode.step) && howToNode.step.length >= 2, `${calc.slug} missing HowTo steps`);
+
+  const howToTool = howToNode.tool as Record<string, unknown> | undefined;
+  assert.equal(howToTool?.['@type'], 'HowToTool', `${calc.slug} HowTo.tool must have @type "HowToTool"`);
+  assert.equal(typeof howToTool?.name, 'string', `${calc.slug} HowToTool missing name`);
+  assert.ok(String(howToTool?.name ?? '').length > 0, `${calc.slug} HowToTool name must be non-empty`);
+
+  const steps = howToNode.step as Array<Record<string, unknown>> | undefined;
+  assert.ok(Array.isArray(steps) && steps.length >= 2, `${calc.slug} missing HowTo steps`);
+  steps.forEach((step, idx) => {
+    assert.equal(step['@type'], 'HowToStep', `${calc.slug} step ${idx + 1} must be HowToStep`);
+    assert.ok(typeof step.name === 'string' && step.name.length > 0, `${calc.slug} step ${idx + 1} missing name`);
+    assert.ok(typeof step.text === 'string' && step.text.length > 0, `${calc.slug} step ${idx + 1} missing text`);
+    assert.equal(step.url, `${url}#how-to-use-step-${idx + 1}`, `${calc.slug} step ${idx + 1} invalid url`);
+  });
 }
 
 // 4. Blog Index + Blog Articles
@@ -391,8 +414,8 @@ assert.equal(SITE_CONFIG.domain, 'https://nhsstaffcalculator.co.uk', 'SITE_CONFI
 const routeEntries = getSitemapRouteEntries();
 const sitemapEntries = sitemap();
 
-assert.equal(routeEntries.length, 35, `Expected 35 canonical routes, got ${routeEntries.length}`);
-assert.equal(sitemapEntries.length, 35, `Expected 35 sitemap URLs, got ${sitemapEntries.length}`);
+assert.equal(routeEntries.length, 37, `Expected 37 canonical routes, got ${routeEntries.length}`);
+assert.equal(sitemapEntries.length, 37, `Expected 37 sitemap URLs, got ${sitemapEntries.length}`);
 
 const seenUrls = new Set<string>();
 for (const entry of sitemapEntries) {
@@ -469,9 +492,9 @@ const EXPECTED_OG_FILES = new Map<string, string>([
   ...BLOG_ARTICLES.map((article): [string, string] => [`/blog/${article.slug}/`, `blog-${article.slug}.webp`]),
 ]);
 
-assert.equal(EXPECTED_OG_FILES.size, 35, 'Expected 35 unique OG image mappings');
+assert.equal(EXPECTED_OG_FILES.size, 37, 'Expected 37 unique OG image mappings');
 const uniqueOgFilenames = new Set(EXPECTED_OG_FILES.values());
-assert.equal(uniqueOgFilenames.size, 35, 'Every canonical route must map to a unique OG image filename');
+assert.equal(uniqueOgFilenames.size, 37, 'Every canonical route must map to a unique OG image filename');
 
 for (const [routePath, ogFilename] of EXPECTED_OG_FILES.entries()) {
   assert.ok(validPaths.has(routePath), `OG mapping route missing from canonical routes: ${routePath}`);
@@ -479,6 +502,23 @@ for (const [routePath, ogFilename] of EXPECTED_OG_FILES.entries()) {
   assert.ok(fs.existsSync(diskPath), `Missing generated OG image on disk: ${diskPath}`);
   const stat = fs.statSync(diskPath);
   assert.ok(stat.size > 10_000, `OG image appears empty or corrupt (${stat.size} bytes): ${diskPath}`);
+}
+
+// 8. Verify public/llms.txt exists and includes all 18 calculators
+const llmsTxtPath = path.join(process.cwd(), 'public', 'llms.txt');
+assert.ok(fs.existsSync(llmsTxtPath), 'Missing public/llms.txt file');
+const llmsTxtContent = fs.readFileSync(llmsTxtPath, 'utf8');
+for (const calc of ALL_CALCULATORS) {
+  assert.ok(
+    llmsTxtContent.includes(`/${calc.slug}/`),
+    `Calculator /${calc.slug}/ missing from public/llms.txt`
+  );
+}
+for (const article of BLOG_ARTICLES) {
+  assert.ok(
+    llmsTxtContent.includes(`/blog/${article.slug}/`),
+    `Blog article /blog/${article.slug}/ missing from public/llms.txt`
+  );
 }
 
 console.log(

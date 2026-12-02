@@ -207,7 +207,12 @@ export const PENSION_CALCULATORS: CalculatorDefinition[] = [
       'nhs-salary-calculator',
       'nhs-tax-calculator',
     ],
-    relatedGuides: ['nhs-pension-contributions-explained', 'nhs-pay-bands-explained'],
+    relatedGuides: [
+      'calculate-nhs-take-home-pay-after-tax-and-pension',
+      'nhs-pension-contributions-explained',
+      'how-to-calculate-nhs-take-home-pay-after-tax',
+      'nhs-pay-bands-explained',
+    ],
     officialSources: [
       {
         title: 'NHS Pensions – Official Scheme Information',
@@ -316,7 +321,11 @@ export const PENSION_CALCULATORS: CalculatorDefinition[] = [
       'nhs-pay-calculator',
       'nhs-tax-calculator',
     ],
-    relatedGuides: ['nhs-pension-contributions-explained'],
+    relatedGuides: [
+      'calculate-nhs-take-home-pay-after-tax-and-pension',
+      'nhs-pension-contributions-explained',
+      'how-to-calculate-nhs-take-home-pay-after-tax',
+    ],
     officialSources: [
       {
         title: 'NHSBSA Member Contribution Tiers 2026/27',
