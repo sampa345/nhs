@@ -211,7 +211,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-4xl text-center">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0E7A60] px-3.5 py-1 text-xs font-medium text-white">
             <MapPin className="h-3.5 w-3.5 text-white" aria-hidden="true" />
-            <span>United Kingdom · 2026/2027 Tax Year</span>
+            <span>United Kingdom · 2026/2027 Tax Year · Last verified {homepageLastMod ?? '2026-12-02'}</span>
           </div>
 
           <h1 className="mt-4 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
@@ -507,7 +507,7 @@ export default function HomePage() {
                   </div>
                   <div className="p-4">
                     <p className="text-xs text-slate-500">
-                      {article.categoryLabel} · {article.readTime} · Updated {article.lastUpdated}
+                      {article.categoryLabel} · {article.readTime} · Last verified {article.lastUpdated}
                     </p>
                     <p className="mt-1 font-display text-sm font-bold text-[#2F3432] group-hover:text-[#149777]">
                       {article.title}

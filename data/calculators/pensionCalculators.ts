@@ -234,7 +234,7 @@ export const PENSION_CALCULATORS: CalculatorDefinition[] = [
         description: 'Official NHS Scotland 2015 CARE Scheme and SPPA Circular 2026/03 member tiers.',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
   {
     slug: 'nhs-pension-contribution-calculator',
@@ -325,6 +325,6 @@ export const PENSION_CALCULATORS: CalculatorDefinition[] = [
         description: 'Official 2026/27 tier boundaries effective 1 April 2026.',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
 ];

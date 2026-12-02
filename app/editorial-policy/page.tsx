@@ -59,7 +59,7 @@ export default function EditorialPolicyPage() {
       <h1 className="font-display text-2xl font-bold tracking-tight text-[#2F3432] sm:text-3xl lg:text-4xl">
         Editorial Policy &amp; Data Verification
       </h1>
-      <p className="mt-2 text-xs text-slate-500">Last reviewed: 10 April 2026</p>
+      <p className="mt-2 text-xs text-slate-500">Last verified {GOVERNANCE_CONTENT_DATES[path]}</p>
 
       <div className="mt-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-relaxed text-slate-700 sm:p-8 sm:text-base">
         <section>

@@ -37,10 +37,12 @@ export interface CanonicalRouteEntry {
  * emitting unverified or build-time timestamps.
  */
 export const GOVERNANCE_CONTENT_DATES = {
-  '/privacy-policy/': '2026-04-10',
-  '/terms-and-conditions/': '2026-04-10',
-  '/disclaimer/': '2026-04-10',
-  '/editorial-policy/': '2026-04-10',
+  '/about/': '2026-12-02',
+  '/contact/': '2026-12-02',
+  '/privacy-policy/': '2026-12-02',
+  '/terms-and-conditions/': '2026-12-02',
+  '/disclaimer/': '2026-12-02',
+  '/editorial-policy/': '2026-12-02',
 } as const;
 
 const W3C_DATE_PATTERN =
@@ -121,6 +123,7 @@ function buildStaticAndGovernanceRoutes(): CanonicalRouteEntry[] {
       path: '/about/',
       kind: 'governance',
       indexable: true,
+      lastModified: GOVERNANCE_CONTENT_DATES['/about/'],
       changeFrequency: 'yearly',
       priority: 0.5,
     },
@@ -128,6 +131,7 @@ function buildStaticAndGovernanceRoutes(): CanonicalRouteEntry[] {
       path: '/contact/',
       kind: 'governance',
       indexable: true,
+      lastModified: GOVERNANCE_CONTENT_DATES['/contact/'],
       changeFrequency: 'yearly',
       priority: 0.5,
     },

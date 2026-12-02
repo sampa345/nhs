@@ -75,6 +75,17 @@ export function buildWebsiteNode(): SchemaNode {
   };
 }
 
+export interface SchemaCitation {
+  title: string;
+  publisher: string;
+  url: string;
+}
+
+export interface SchemaAboutTerm {
+  name: string;
+  description: string;
+}
+
 export function buildWebPageNode({
   path,
   title,
@@ -84,8 +95,10 @@ export function buildWebPageNode({
   breadcrumbId,
   mainEntityId,
   aboutId,
+  aboutTerm,
   primaryImage,
   relatedLinks,
+  citations,
 }: {
   path: string;
   title: string;
@@ -95,6 +108,7 @@ export function buildWebPageNode({
   breadcrumbId?: string;
   mainEntityId?: string;
   aboutId?: string;
+  aboutTerm?: SchemaAboutTerm;
   primaryImage?: {
     url: string;
     alt?: string;
@@ -102,6 +116,7 @@ export function buildWebPageNode({
     height?: number;
   };
   relatedLinks?: string[];
+  citations?: SchemaCitation[];
 }): SchemaNode {
   const url = canonicalUrl(path);
   return {
@@ -116,7 +131,18 @@ export function buildWebPageNode({
     publisher: {
       '@id': SCHEMA_IDS.organization,
     },
-    ...(aboutId ? { about: { '@id': aboutId } } : {}),
+    ...(aboutId
+      ? { about: { '@id': aboutId } }
+      : aboutTerm
+        ? {
+            about: {
+              '@type': 'DefinedTerm',
+              '@id': `${url}#topic`,
+              name: aboutTerm.name,
+              description: aboutTerm.description,
+            },
+          }
+        : {}),
     ...(mainEntityId ? { mainEntity: { '@id': mainEntityId } } : {}),
     ...(breadcrumbId ? { breadcrumb: { '@id': breadcrumbId } } : {}),
     ...(primaryImage
@@ -133,6 +159,19 @@ export function buildWebPageNode({
         }
       : {}),
     ...(relatedLinks && relatedLinks.length > 0 ? { relatedLink: relatedLinks } : {}),
+    ...(citations && citations.length > 0
+      ? {
+          citation: citations.map((src) => ({
+            '@type': 'CreativeWork',
+            name: src.title,
+            url: src.url,
+            publisher: {
+              '@type': 'Organization',
+              name: src.publisher,
+            },
+          })),
+        }
+      : {}),
     ...(dateModified ? { dateModified } : {}),
     inLanguage: 'en-GB',
   };
@@ -185,6 +224,10 @@ export function buildWebApplicationNode({
   applicationCategory = 'FinanceApplication',
   applicationSubCategory,
   imageUrl,
+  featureList,
+  keywords,
+  aboutTerm,
+  citations,
 }: {
   path: string;
   name: string;
@@ -193,6 +236,10 @@ export function buildWebApplicationNode({
   applicationCategory?: 'FinanceApplication' | 'UtilitiesApplication';
   applicationSubCategory?: string;
   imageUrl?: string;
+  featureList?: string[];
+  keywords?: string[];
+  aboutTerm?: SchemaAboutTerm;
+  citations?: SchemaCitation[];
 }): SchemaNode {
   const url = canonicalUrl(path);
   return {
@@ -213,6 +260,24 @@ export function buildWebApplicationNode({
     browserRequirements: 'Requires JavaScript',
     isAccessibleForFree: true,
     ...(imageUrl ? { image: resolveAbsoluteAssetUrl(imageUrl) } : {}),
+    ...(featureList && featureList.length > 0 ? { featureList } : {}),
+    ...(keywords && keywords.length > 0 ? { keywords: keywords.join(', ') } : {}),
+    ...(aboutTerm
+      ? {
+          about: {
+            '@id': `${url}#topic`,
+          },
+        }
+      : {}),
+    ...(citations && citations.length > 0
+      ? {
+          isBasedOn: citations.map((src) => ({
+            '@type': 'CreativeWork',
+            name: src.title,
+            url: src.url,
+          })),
+        }
+      : {}),
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -230,6 +295,41 @@ export function buildWebApplicationNode({
     },
     ...(dateModified ? { dateModified } : {}),
     inLanguage: 'en-GB',
+  };
+}
+
+export function buildHowToNode({
+  path,
+  name,
+  description,
+  steps,
+}: {
+  path: string;
+  name: string;
+  description: string;
+  steps: string[];
+}): SchemaNode {
+  const url = canonicalUrl(path);
+  return {
+    '@type': 'HowTo',
+    '@id': `${url}#howto`,
+    name,
+    description,
+    isPartOf: {
+      '@id': `${url}#webpage`,
+    },
+    tool: {
+      '@id': `${url}#webapp`,
+    },
+    totalTime: 'PT2M',
+    inLanguage: 'en-GB',
+    step: steps.map((text, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: `Step ${idx + 1}`,
+      text,
+      url: `${url}#how-to-use`,
+    })),
   };
 }
 

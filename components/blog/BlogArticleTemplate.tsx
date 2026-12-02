@@ -87,7 +87,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
           <span>{article.categoryLabel}</span>
           <span aria-hidden="true">·</span>
-          <span>Updated {article.lastUpdated}</span>
+          <span>Last verified {article.lastUpdated}</span>
           <span aria-hidden="true">·</span>
           <span>{article.readTime}</span>
         </div>

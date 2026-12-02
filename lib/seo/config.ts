@@ -92,8 +92,15 @@ export {
   buildBreadcrumbNode,
   buildItemListNode,
   buildWebApplicationNode,
+  buildHowToNode,
   buildBlogNode,
   buildBlogPostingNode,
   buildFaqNode,
 } from './schema';
+export {
+  CALCULATOR_SCHEMA_PROFILES,
+  getCalculatorSchemaProfile,
+  buildCalculatorPageSchemaGraph,
+} from './calculatorSchemas';
+
 

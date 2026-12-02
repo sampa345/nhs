@@ -60,7 +60,7 @@ export default function DisclaimerPage() {
       <h1 className="font-display text-2xl font-bold tracking-tight text-[#2F3432] sm:text-3xl lg:text-4xl">
         Disclaimer
       </h1>
-      <p className="mt-2 text-xs text-slate-500">Last updated: 10 April 2026</p>
+      <p className="mt-2 text-xs text-slate-500">Last verified {GOVERNANCE_CONTENT_DATES[path]}</p>
 
       <div className="mt-6">
         <DisclaimerBanner />

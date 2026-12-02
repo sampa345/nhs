@@ -3,6 +3,7 @@ export const SITE_CONFIG = {
   domain: 'https://nhsstaffcalculator.co.uk',
   email: 'hello@nhsstaffcalculator.co.uk',
   taxYearLabel: '2026/2027',
+  lastVerifiedDate: '2026-12-02',
   disclaimerText:
     'NHS Staff Calculator is an independent informational website and is not affiliated with or endorsed by the NHS. Calculator results are estimates and should not be treated as official payroll, pension, tax, or employment advice.',
 } as const;

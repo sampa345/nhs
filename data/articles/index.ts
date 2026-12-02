@@ -10,7 +10,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     excerpt:
       'How NHS Agenda for Change pay bands work in 2026/2027, pay step progression timelines, London Weighting (HCAS), and key differences across UK nations.',
     publishedDate: '2026-04-06',
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
     readTime: '7 min read',
     categoryLabel: 'NHS Pay & Progression',
     authorNote:
@@ -98,7 +98,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     excerpt:
       'A practical breakdown of 2026/2027 NHSBSA and SPPA pension brackets, why part-time staff pay on actual earnings, and how tax relief lowers your net cost.',
     publishedDate: '2026-04-06',
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
     readTime: '6 min read',
     categoryLabel: 'NHS Pensions',
     authorNote:
@@ -183,7 +183,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     excerpt:
       'Exact Section 2 enhancement percentages by pay band, what hours qualify as night shifts, and why HCAS is excluded from shift calculations.',
     publishedDate: '2026-04-06',
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
     readTime: '6 min read',
     categoryLabel: 'Shifts & Enhancements',
     authorNote:
@@ -256,7 +256,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     excerpt:
       'Understand when 1.5x or 2.0x NHS overtime applies, why part-time staff receive plain time up to 37.5h/36h, and how bank shifts differ from overtime.',
     publishedDate: '2026-04-06',
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
     readTime: '5 min read',
     categoryLabel: 'Overtime & Bank Shifts',
     authorNote:

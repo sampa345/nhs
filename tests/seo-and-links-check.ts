@@ -105,6 +105,7 @@ import {
   buildBlogNode,
   buildBlogPostingNode,
   buildBreadcrumbNode,
+  buildCalculatorPageSchemaGraph,
   buildFaqNode,
   buildItemListNode,
   buildJsonLdGraph,
@@ -241,54 +242,49 @@ for (const cat of CATEGORIES) {
   assertValidGraph(`Category:${cat.slug}`, catGraph, ['CollectionPage', 'BreadcrumbList', 'ItemList', 'FAQPage']);
 }
 
-// 3. Individual Calculators
+// 3. Individual Calculators (Page-Specific Schema Graph Verification)
+const seenSubCategories = new Set<string>();
+const seenTopicNames = new Set<string>();
 for (const calc of ALL_CALCULATORS) {
   const p = `/${calc.slug}/`;
   const url = canonicalUrl(p);
-  const ogImage = {
-    url: `/images/og/${calc.slug}.webp`,
-    alt: `${calc.title} (2026/2027) — NHS Staff Calculator`,
-    width: 1200,
-    height: 630,
-  };
-  const webAppNode = buildWebApplicationNode({
-    path: p,
-    name: calc.title,
-    description: calc.metaDescription,
-    dateModified: calc.lastUpdated,
-    applicationCategory:
-      calc.slug === 'nhs-annual-leave-calculator' ? 'UtilitiesApplication' : 'FinanceApplication',
-    applicationSubCategory: calc.category,
-    imageUrl: ogImage.url,
-  });
+  const category = CATEGORIES.find((c) => c.slug === calc.category);
+  const calcGraph = buildCalculatorPageSchemaGraph(calc, category);
+  assertValidGraph(`Calculator:${calc.slug}`, calcGraph, [
+    'WebPage',
+    'BreadcrumbList',
+    'WebApplication',
+    'HowTo',
+    'FAQPage',
+  ]);
+
+  const webPageNode = calcGraph['@graph'].find((n) => n['@type'] === 'WebPage')!;
+  const webAppNode = calcGraph['@graph'].find((n) => n['@type'] === 'WebApplication')!;
+  const howToNode = calcGraph['@graph'].find((n) => n['@type'] === 'HowTo')!;
+
+  assert.equal(webPageNode['@id'], `${url}#webpage`);
+  assert.equal(webAppNode['@id'], `${url}#webapp`);
+  assert.equal(howToNode['@id'], `${url}#howto`);
   assert.deepEqual(webAppNode.mainEntityOfPage, { '@id': `${url}#webpage` });
-  assert.equal(webAppNode.image, `${SITE_CONFIG.domain}${ogImage.url}`);
-  const webPageNode = buildWebPageNode({
-    path: p,
-    title: calc.metaTitle,
-    description: calc.metaDescription,
-    pageType: 'WebPage',
-    dateModified: calc.lastUpdated,
-    breadcrumbId: `${url}#breadcrumb`,
-    mainEntityId: `${url}#webapp`,
-    primaryImage: ogImage,
-    relatedLinks: calc.relatedCalculators.map((rel) => canonicalUrl(`/${rel}/`)),
-  });
-  assert.equal((webPageNode.primaryImageOfPage as Record<string, unknown>).url, `${SITE_CONFIG.domain}${ogImage.url}`);
-  const calcGraph = buildJsonLdGraph(
-    webPageNode,
-    buildBreadcrumbNode(
-      [
-        { label: 'Home', href: '/' },
-        { label: calc.category, href: `/${calc.category}/` },
-        { label: calc.shortTitle, href: p },
-      ],
-      p
-    ),
-    webAppNode,
-    buildFaqNode(calc.faqs, p)
+  assert.equal(webAppNode.image, `${SITE_CONFIG.domain}/images/og/${calc.slug}.webp`);
+  assert.equal(
+    (webPageNode.primaryImageOfPage as Record<string, unknown>).url,
+    `${SITE_CONFIG.domain}/images/og/${calc.slug}.webp`
   );
-  assertValidGraph(`Calculator:${calc.slug}`, calcGraph, ['WebPage', 'BreadcrumbList', 'WebApplication', 'FAQPage']);
+
+  const subCat = String(webAppNode.applicationSubCategory ?? '');
+  assert.ok(subCat.length > 0, `${calc.slug} missing page-specific applicationSubCategory`);
+  assert.ok(!seenSubCategories.has(subCat), `Duplicate applicationSubCategory: ${subCat}`);
+  seenSubCategories.add(subCat);
+
+  const topicName = String((webPageNode.about as Record<string, unknown> | undefined)?.name ?? '');
+  assert.ok(topicName.length > 0, `${calc.slug} missing page-specific about.name`);
+  assert.ok(!seenTopicNames.has(topicName), `Duplicate page topic name: ${topicName}`);
+  seenTopicNames.add(topicName);
+
+  assert.ok(Array.isArray(webAppNode.featureList) && webAppNode.featureList.length >= 3, `${calc.slug} missing featureList`);
+  assert.ok(typeof webAppNode.keywords === 'string' && webAppNode.keywords.length > 10, `${calc.slug} missing keywords`);
+  assert.ok(Array.isArray(howToNode.step) && howToNode.step.length >= 2, `${calc.slug} missing HowTo steps`);
 }
 
 // 4. Blog Index + Blog Articles

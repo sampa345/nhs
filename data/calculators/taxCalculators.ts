@@ -96,7 +96,7 @@ export const TAX_CALCULATORS: CalculatorDefinition[] = [
         description: 'Official 2026/27 Scottish Income Tax thresholds.',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
   {
     slug: 'nhs-national-insurance-calculator',
@@ -183,7 +183,7 @@ export const TAX_CALCULATORS: CalculatorDefinition[] = [
         description: 'Official 2026/27 Class 1 Primary Threshold (£12,570) and UEL (£50,270).',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
   {
     slug: 'nhs-salary-sacrifice-calculator',
@@ -270,7 +270,7 @@ export const TAX_CALCULATORS: CalculatorDefinition[] = [
         description: 'Guidance on how salary sacrifice interacts with CARE pensionable pay.',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
   {
     slug: 'nhs-student-loan-calculator',
@@ -357,6 +357,6 @@ export const TAX_CALCULATORS: CalculatorDefinition[] = [
         description: 'Official 2026/27 Plan 1, 2, 4, 5, and Postgraduate thresholds.',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
 ];

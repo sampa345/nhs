@@ -94,6 +94,9 @@ export default function BlogHubPage() {
         <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
           Clear, factually checked explanations of NHS Agenda for Change pay bands, pension contribution brackets, unsocial hours, and overtime rules for 2026/2027.
         </p>
+        <p className="mt-2 text-xs text-slate-500">
+          Last verified {blogIndexLastMod ?? '2026-12-02'}
+        </p>
       </header>
 
       <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -119,7 +122,7 @@ export default function BlogHubPage() {
                 <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                   <span>{article.categoryLabel}</span>
                   <span aria-hidden="true">·</span>
-                  <span>Updated {article.lastUpdated}</span>
+                  <span>Last verified {article.lastUpdated}</span>
                   <span aria-hidden="true">·</span>
                   <span>{article.readTime}</span>
                 </div>

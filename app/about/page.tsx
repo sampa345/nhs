@@ -9,6 +9,7 @@ import {
   canonicalUrl,
   SCHEMA_IDS,
 } from '@/lib/seo/config';
+import { GOVERNANCE_CONTENT_DATES } from '@/lib/seo/routes';
 import { JsonLd } from '@/components/seo/JsonLd';
 
 export const metadata = buildPageMetadata({
@@ -40,6 +41,7 @@ export default function AboutPage() {
       description:
         'Learn about NHSStaffCalculator.co.uk—an independent informational calculator platform built to help UK NHS staff understand pay, pensions, shifts, and leave.',
       pageType: 'AboutPage',
+      dateModified: GOVERNANCE_CONTENT_DATES[path],
       breadcrumbId: `${pageUrl}#breadcrumb`,
       mainEntityId: SCHEMA_IDS.organization,
       primaryImage: {
@@ -61,6 +63,7 @@ export default function AboutPage() {
       <h1 className="font-display text-2xl font-bold tracking-tight text-[#2F3432] sm:text-3xl lg:text-4xl">
         About NHS Staff Calculator
       </h1>
+      <p className="mt-2 text-xs text-slate-500">Last verified {GOVERNANCE_CONTENT_DATES[path]}</p>
       <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
         NHSStaffCalculator.co.uk is an independent UK informational platform dedicated to helping NHS staff—including nurses, doctors, healthcare assistants, allied health professionals, administrative staff, and bank workers—estimate their pay, pension contributions, shift enhancements, leave, and tax deductions.
       </p>

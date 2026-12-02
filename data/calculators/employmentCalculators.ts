@@ -179,7 +179,7 @@ export const EMPLOYMENT_CALCULATORS: CalculatorDefinition[] = [
         description: 'Official AfC leave tiers and hours conversion formulas.',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
   {
     slug: 'nhs-sick-pay-calculator',
@@ -266,7 +266,7 @@ export const EMPLOYMENT_CALCULATORS: CalculatorDefinition[] = [
         description: 'Official Section 14 OSP service tiers and rolling 12-month rules.',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
   {
     slug: 'nhs-maternity-pay-calculator',
@@ -536,7 +536,7 @@ export const EMPLOYMENT_CALCULATORS: CalculatorDefinition[] = [
         description: 'Official qualifying week and due-date calculation tables for 2026.',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
   {
     slug: 'nhs-paternity-pay-calculator',
@@ -620,7 +620,7 @@ export const EMPLOYMENT_CALCULATORS: CalculatorDefinition[] = [
         description: 'Official 2026/27 £194.32/week SPP threshold and flexibility rules.',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
   {
     slug: 'nhs-redundancy-pay-calculator',
@@ -856,6 +856,6 @@ export const EMPLOYMENT_CALCULATORS: CalculatorDefinition[] = [
         description: 'HMRC £30,000 tax-free redundancy exemption rules and PILON tax treatment.',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
 ];

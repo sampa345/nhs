@@ -91,7 +91,7 @@ export const SHIFT_CALCULATORS: CalculatorDefinition[] = [
         description: 'Official AfC overtime eligibility and multiplier rules.',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
   {
     slug: 'nhs-unsocial-hours-calculator',
@@ -179,7 +179,7 @@ export const SHIFT_CALCULATORS: CalculatorDefinition[] = [
         description: 'Handbook rules on unsocial shifts and holiday pay averaging.',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
   {
     slug: 'nhs-bank-holiday-pay-calculator',
@@ -268,6 +268,6 @@ export const SHIFT_CALCULATORS: CalculatorDefinition[] = [
         description: 'Official NHS public holiday pay and leave-in-lieu rules.',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
 ];

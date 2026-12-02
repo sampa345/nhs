@@ -236,7 +236,7 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
         description: 'Guidance on understanding and checking your HMRC PAYE tax code.',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
   {
     slug: 'nhs-salary-calculator',
@@ -517,7 +517,7 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
         description: 'Official Welsh Government guidance on NHS Wales Agenda for Change pay awards.',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
   {
     slug: 'nhs-band-calculator',
@@ -900,7 +900,7 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
         description: 'Official Scottish STAC pay bands and 36-hour working week scales.',
       },
     ],
-    lastUpdated: '2026-04-10',
+    lastUpdated: '2026-12-02',
   },
   {
     slug: 'nhs-pay-rise-calculator',
@@ -1074,6 +1074,6 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
         description: 'Official 2026/27 Income Tax bands, Personal Allowance, and Class 1 NI rates.',
       },
     ],
-    lastUpdated: '2026-12-01',
+    lastUpdated: '2026-12-02',
   },
 ];

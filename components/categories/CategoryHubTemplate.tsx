@@ -93,7 +93,7 @@ export function CategoryHubTemplate({ category }: { category: CategoryDefinition
           {category.intro}
         </p>
         <p className="mt-2 text-xs text-slate-500">
-          {calculators.length} calculators · Updated for 2026/2027 tax year · UK NHS jurisdictions
+          {calculators.length} calculators · Updated for 2026/2027 tax year · UK NHS jurisdictions · Last verified {categoryLastMod ?? '2026-12-02'}
         </p>
       </header>
 

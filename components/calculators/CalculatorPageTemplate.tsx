@@ -12,14 +12,7 @@ import { ExpandableIntro } from '@/components/shared/ExpandableIntro';
 import { DynamicIcon } from '@/components/shared/IconMap';
 import { ResponsiveDataTable } from '@/components/shared/ResponsiveDataTable';
 import { JsonLd } from '@/components/seo/JsonLd';
-import {
-  buildBreadcrumbNode,
-  buildFaqNode,
-  buildStandaloneSchema,
-  buildWebApplicationNode,
-  buildWebPageNode,
-  canonicalUrl,
-} from '@/lib/seo/config';
+import { buildCalculatorPageSchemaGraph } from '@/lib/seo/config';
 import type { CalculatorDefinition } from '@/types/calculator';
 import { CalculatorWidgetDispatcher } from './CalculatorWidgetDispatcher';
 
@@ -36,51 +29,11 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
     { label: calc.shortTitle, href: `/${calc.slug}/` },
   ];
 
-  const path = `/${calc.slug}/`;
-  const pageUrl = canonicalUrl(path);
-
-  const ogImage = {
-    url: `/images/og/${calc.slug}.webp`,
-    alt: `${calc.title} (2026/2027) — NHS Staff Calculator`,
-    width: 1200,
-    height: 630,
-  };
-
-  const webPageSchema = buildStandaloneSchema(
-    buildWebPageNode({
-      path,
-      title: calc.metaTitle,
-      description: calc.metaDescription,
-      pageType: 'WebPage',
-      dateModified: calc.lastUpdated,
-      breadcrumbId: `${pageUrl}#breadcrumb`,
-      mainEntityId: `${pageUrl}#webapp`,
-      primaryImage: ogImage,
-      relatedLinks: relatedCalcs.map((rel) => canonicalUrl(`/${rel.slug}/`)),
-    })
-  );
-  const breadcrumbSchema = buildStandaloneSchema(buildBreadcrumbNode(breadcrumbs, path));
-  const webAppSchema = buildStandaloneSchema(
-    buildWebApplicationNode({
-      path,
-      name: calc.title,
-      description: calc.metaDescription,
-      dateModified: calc.lastUpdated,
-      applicationCategory:
-        calc.slug === 'nhs-annual-leave-calculator' ? 'UtilitiesApplication' : 'FinanceApplication',
-      ...(category ? { applicationSubCategory: category.title } : {}),
-      imageUrl: ogImage.url,
-    })
-  );
-  const faqSchema =
-    calc.faqs.length > 0 ? buildStandaloneSchema(buildFaqNode(calc.faqs, path)) : null;
+  const pageSchemaGraph = buildCalculatorPageSchemaGraph(calc, category);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
-      <JsonLd data={webPageSchema} />
-      <JsonLd data={breadcrumbSchema} />
-      <JsonLd data={webAppSchema} />
-      {faqSchema && <JsonLd data={faqSchema} />}
+      <JsonLd data={pageSchemaGraph} />
 
       <Breadcrumbs items={breadcrumbs} />
 
@@ -131,7 +84,7 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
       {/* Educational content sections */}
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="min-w-0 space-y-10 lg:col-span-8">
-          <section className="space-y-3">
+          <section id="how-to-use" className="space-y-3">
             <h2 className="font-display text-xl font-bold tracking-tight text-[#2F3432] sm:text-2xl">
               {calc.howToUseHeading ?? 'How to Use This Calculator'}
             </h2>
