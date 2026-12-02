@@ -16,6 +16,12 @@ export const metadata = buildPageMetadata({
   description:
     'Learn about NHSStaffCalculator.co.uk—an independent informational calculator platform built to help UK NHS staff understand pay, pensions, shifts, and leave.',
   path: '/about/',
+  image: {
+    url: '/images/og/about.webp',
+    alt: 'About NHS Staff Calculator — Independent UK NHS Payroll Tools',
+    width: 1200,
+    height: 630,
+  },
 });
 
 export default function AboutPage() {

@@ -7,38 +7,31 @@ export const EMPLOYMENT_CALCULATORS: CalculatorDefinition[] = [
     shortTitle: 'NHS Annual Leave Calculator',
     category: 'nhs-employment-calculators',
     iconName: 'CalendarCheck',
-    metaTitle: 'NHS Annual Leave Calculator | NHS Staff Calculator',
+    metaTitle: 'NHS Annual Leave Calculator 2026/27 | England & Scotland',
     metaDescription:
-      'Calculate 2026/27 NHS Agenda for Change annual leave in days and hours, covering 5-year and 10-year service jumps and part-time pro-rata rules.',
+      'Free NHS annual leave calculator for 2026/2027. Work out Agenda for Change days, hours, part-time pro-rata, and NHS Scotland 36-hour entitlements.',
     shortDescription:
-      'Calculate Section 13 NHS annual leave in days and hours by length of service, contracted hours, and UK nation (37.5h vs 36h).',
+      'Calculate Section 13 NHS annual leave in days, hours, and shifts by service length, contracted hours, and UK nation (37.5h vs 36h Scotland).',
     intro:
-      'Work out your exact NHS Agenda for Change annual leave entitlement in both days and hours—including 5-year and 10-year service uplifts, part-time pro-rata scaling, and mid-year starters.',
+      'Use our free NHS annual leave calculator for 2026/2027 to work out your exact Agenda for Change holiday entitlement in days, hours, and 11.5h/12h shifts across England, Wales, Northern Ireland (37.5h week) and NHS Scotland (36.0h week).',
     isPopular: true,
     isFeatured: true,
+    calculatorSectionHeading: 'Calculate Your NHS Annual Leave in Days & Hours',
+    calculatorSectionDescription:
+      'Enter your UK nation, reckonable service years, contracted weekly hours, and months in the leave year using this annual leave calculator NHS staff use to verify Section 13 annual leave and bank holiday pots.',
+    howToUseHeading: 'How to Use the NHS Annual Leave Calculator',
     howToUse: [
-      'Select your UK nation (England, Wales, and NI use a 37.5-hour / 7.5h-day model; Scotland uses a 36.0-hour / 7.2h-day model).',
-      'Enter your total years of continuous reckonable NHS service to match the 0–4, 5–9, or 10+ year leave band.',
-      'Enter your contracted weekly hours and months worked in the current leave year (1 April to 31 March) to calculate pro-rata annual leave and bank holiday hours.',
+      'Select your UK nation: England, Wales, and Northern Ireland use a 37.5-hour full-time week (7.5 hours/day), whereas NHS Scotland uses a 36.0-hour week (7.2 hours/day).',
+      'Enter your total years of continuous or reckonable NHS service to match the Agenda for Change Section 13 leave tier (0–4 years, 5–9 years, or 10+ years) and choose 8, 9, or 10 public holidays if your Trust or Health Board varies.',
+      'Enter your contracted weekly hours and months worked in the current leave year (1 April to 31 March) to view your pro-rata annual leave hours, bank holiday hours, and 11.5h/12h clinical shift equivalents.',
     ],
-    howItWorks: [
-      'Maps your reckonable NHS service to Agenda for Change Section 13 tiers: 27 days + 8 bank holidays under 5 years, 29 days + 8 bank holidays after 5 years, and 33 days + 8 bank holidays after 10 years.',
-      'Converts full-time days into annual hours using 7.5 hours per day in England, Wales, and Northern Ireland (or 7.2 hours per day in Scotland’s 36-hour week), then multiplies by your Whole Time Equivalent (WTE) ratio and months worked ÷ 12.',
+    referenceTableHeading: 'NHS Annual Leave Entitlement Table (2026/2027)',
+    referenceTableIntro: [
+      'Under Agenda for Change Section 13, all NHS pay bands (Band 2 through Band 9) follow the same service-based annual leave structure across England, Scotland, Wales, and Northern Ireland. Entitlement increases automatically after 5 years and 10 years of reckonable NHS service.',
+      'While the number of full-time days is identical (35, 37, or 41 total days including 8 standard public holidays), total full-time hours differ between England/Wales/NI (7.5 hours per day) and NHS Scotland (7.2 hours per day under the 36-hour working week):',
     ],
-    payrollContext:
-      'Most NHS Trusts manage annual leave in hours rather than days for clinical shift staff so that 11.5-hour or 12-hour long days deduct accurately from the combined annual leave and bank holiday pot.',
-    example: {
-      scenarioTitle: 'Band 5 Nurse with 6 Years NHS Service Working 30 Hours/Week (England)',
-      inputsSummary: ['Service: 6 years (29 + 8 days tier)', 'Hours: 30h / week (0.80 WTE)', 'Leave Year: 12 months'],
-      outputsSummary: [
-        { label: 'Pro-Rata Annual Leave Hours', value: '174.00 hrs (23.2 days)' },
-        { label: 'Pro-Rata Bank Holiday Hours', value: '48.00 hrs (6.4 days)' },
-        { label: 'Total Leave Hours Pot', value: '222.00 hrs / yr' },
-      ],
-      explanation: 'At 0.80 WTE with 6 years service, the combined 37 full-time days (277.5h) pro-rate cleanly to 222.00 hours.',
-    },
     referenceTable: {
-      caption: 'NHS Section 13 Full-Time Annual Leave Entitlements (England 37.5h vs Scotland 36h)',
+      caption: 'NHS Section 13 Full-Time Annual Leave Entitlements (England 37.5h vs NHS Scotland 36h)',
       headers: ['NHS Service Length', 'Base Days + BH', 'Total Days', 'England Hours (7.5h/d)', 'Scotland Hours (7.2h/d)'],
       rows: [
         ['On appointment (< 5 yrs)', '27 + 8 days', '35 days', '262.5 hrs', '252.0 hrs'],
@@ -46,15 +39,110 @@ export const EMPLOYMENT_CALCULATORS: CalculatorDefinition[] = [
         ['After 10 years service', '33 + 8 days', '41 days', '307.5 hrs', '295.2 hrs'],
       ],
     },
+    referenceTableLink: {
+      label: 'Check enhanced bank holiday shift pay rates in the NHS Bank Holiday Pay Calculator',
+      href: '/nhs-bank-holiday-pay-calculator/',
+    },
+    takeHomeSectionHeading: 'How Do I Calculate My NHS Annual Leave?',
+    takeHomeParagraphs: [
+      'If you have ever asked “how do I calculate my NHS annual leave?”, the official Agenda for Change Section 13 method converts your day entitlement into hours first so that full-time, part-time, and long-day shift patterns stay completely fair.',
+      'Follow the four-step formula below—or enter your numbers into the annual leave NHS calculator above—to confirm your exact leave pot for the 1 April to 31 March leave year:',
+      '1. Find your base tier + public holidays: 27 + 8 = 35 days (under 5 years), 29 + 8 = 37 days (5–9 years), or 33 + 8 = 41 days (10+ years). 2. Multiply total days by your nation’s standard day (7.5 hours in England/Wales/NI, or 7.2 hours in NHS Scotland). 3. Multiply by your Whole Time Equivalent (WTE) ratio (Contracted Weekly Hours ÷ 37.5, or ÷ 36.0 in Scotland). 4. If you started mid-year or crossed a 5-year or 10-year milestone, pro-rate by months worked ÷ 12.',
+    ],
+    example: {
+      scenarioTitle: 'Band 5 Nurse with 6 Years NHS Service Working 30 Hours/Week (England)',
+      inputsSummary: [
+        'Nation: England (37.5h week / 7.5h day)',
+        'Service: 6 years (29 + 8 = 37 days tier)',
+        'Hours: 30h / week (0.80 WTE) · 12 months',
+      ],
+      outputsSummary: [
+        { label: 'Pro-Rata Annual Leave Hours', value: '174 hrs (23.2 days)' },
+        { label: 'Pro-Rata Bank Holiday Hours', value: '48 hrs (6.4 days)' },
+        { label: 'Total Leave Hours Pot', value: '222 hrs (29.6 days)' },
+        { label: '11.5h Long-Day Shift Equivalent', value: '19.3 shifts' },
+      ],
+      explanation:
+        'At 0.80 WTE with 6 years of NHS service, the full-time 277.5-hour pot (37 days × 7.5h) scales cleanly by 0.80 to 222 hours—enough for 19 full 11.5-hour long days plus 3.5 hours remaining.',
+    },
+    editorialSections: [
+      {
+        heading: 'NHS Scotland Annual Leave Calculator Guide (36-Hour Week)',
+        paragraphs: [
+          'Using a dedicated NHS Scotland annual leave calculator is essential because NHS Scotland operates a 36.0-hour standard full-time working week rather than the 37.5-hour week used in England, Wales, and Northern Ireland. Under STAC Agenda for Change terms, a standard Scottish working day is 7.2 hours (36.0 ÷ 5), meaning your leave hours pot is calibrated specifically to 36-hour weekly rosters.',
+          'Your day entitlement in Scotland remains 27 days (<5 years), 29 days (5–9 years), and 33 days (10+ years) plus 8 general public holidays (though some Scottish Health Boards allocate 9 or 10 local public holidays—selectable in our annual leave calculator NHS Scotland tool above). For part-time staff in Scotland, WTE is calculated by dividing contracted weekly hours by 36.0 (for example, 28.8 hours ÷ 36.0 = 0.80 WTE).',
+        ],
+        table: {
+          caption: '2026/2027 NHS Scotland Annual Leave Entitlements (36-Hour Week, 7.2h/Day, Incl. 8 PH)',
+          headers: ['NHS Service Tier', 'Full-Time (36.0h / 1.0 WTE)', '0.80 WTE (28.8h/wk)', '0.60 WTE (21.6h/wk)'],
+          rows: [
+            ['On appointment (< 5 yrs)', '252.0 hrs (35.0 days)', '201.6 hrs (28.0 days)', '151.2 hrs (21.0 days)'],
+            ['After 5 years service', '266.4 hrs (37.0 days)', '213.12 hrs (29.6 days)', '159.84 hrs (22.2 days)'],
+            ['After 10 years service', '295.2 hrs (41.0 days)', '236.16 hrs (32.8 days)', '177.12 hrs (24.6 days)'],
+          ],
+        },
+        links: [
+          { label: 'Compare Scottish 36-hour pay scales in the NHS Pay Calculator', href: '/nhs-pay-calculator/' },
+          { label: 'Check Scottish Band 5 & Band 6 salaries in the NHS Band Calculator', href: '/nhs-band-calculator/' },
+        ],
+      },
+      {
+        heading: 'Part-Time NHS Annual Leave & Bank Holiday Pro-Rata Rules',
+        paragraphs: [
+          'Part-time NHS staff receive the exact same proportion of annual leave and bank holidays as full-time colleagues, scaled by their Whole Time Equivalent (WTE). Instead of giving you Mondays off only when a Bank Holiday falls on your working day, NHS Trusts combine your base annual leave hours and your pro-rata share of all 8 Bank Holidays into a single annual leave pot on ESR or HealthRoster.',
+          'Whenever a Bank Holiday falls on a day you would normally be rostered to work—and you take it off—the hours of that planned shift are deducted from your combined pot. If you work the Bank Holiday shift instead, you keep those hours in your leave pot to use another time and receive enhanced Section 2 unsocial hours pay.',
+        ],
+        table: {
+          caption: '2026/2027 England Part-Time NHS Annual Leave Hours (37.5h Base, Incl. 8 Bank Holidays)',
+          headers: ['NHS Service Tier', '37.5h (1.0 WTE)', '30.0h (0.8 WTE)', '22.5h (0.6 WTE)', '18.75h (0.5 WTE)'],
+          rows: [
+            ['On appointment (< 5 yrs)', '262.5 hrs (35d)', '210.0 hrs (28d)', '157.5 hrs (21d)', '131.25 hrs (17.5d)'],
+            ['After 5 years service', '277.5 hrs (37d)', '222.0 hrs (29.6d)', '166.5 hrs (22.2d)', '138.75 hrs (18.5d)'],
+            ['After 10 years service', '307.5 hrs (41d)', '246.0 hrs (32.8d)', '184.5 hrs (24.6d)', '153.75 hrs (20.5d)'],
+          ],
+        },
+        links: [
+          { label: 'Calculate part-time take-home pay in the NHS Pay Calculator', href: '/nhs-pay-calculator/' },
+        ],
+      },
+      {
+        heading: 'Mid-Year Starters, 5 & 10-Year Jumps, and Carry-Over Rules',
+        paragraphs: [
+          'The NHS leave year runs from 1 April to 31 March. If you join mid-year, your annual leave and remaining bank holidays are calculated from your start date to 31 March—use the “Months Worked in Leave Year” input in this annual leave NHS calculator to estimate partial-year accrual quickly.',
+          'Under Agenda for Change Section 13, previous NHS employment counts as aggregate reckonable service towards your 5-year (+2 days) and 10-year (+6 days) thresholds even if you took a break between NHS roles. When you hit 5 or 10 years mid-year, your extra allowance is added pro rata from your anniversary date to 31 March. Annual leave also continues to accrue in full during paid or unpaid maternity leave and sickness absence.',
+        ],
+        links: [
+          { label: 'Estimate maternity pay & leave impact in the NHS Maternity Pay Calculator', href: '/nhs-maternity-pay-calculator/' },
+          { label: 'Check Section 14 sickness pay allowances in the NHS Sick Pay Calculator', href: '/nhs-sick-pay-calculator/' },
+        ],
+      },
+    ],
+    howItWorksHeading: 'How the Calculation Works',
+    howItWorks: [
+      'Maps your reckonable NHS service to Agenda for Change Section 13 tiers: 27 days + 8 bank holidays under 5 years, 29 days + 8 bank holidays after 5 years, and 33 days + 8 bank holidays after 10 years (with an optional 8, 9, or 10 public holiday selector for Northern Ireland and local Health Boards).',
+      'Converts full-time days into annual hours using 7.5 hours per day in England, Wales, and Northern Ireland (or 7.2 hours per day in NHS Scotland’s 36-hour week), multiplies by your WTE ratio and months worked ÷ 12, and divides by 11.5h and 12h to display clinical shift equivalents.',
+    ],
+    payrollContext:
+      'Most NHS Trusts manage annual leave in hours rather than days for clinical shift staff so that 11.5-hour or 12-hour long days deduct accurately from the combined annual leave and bank holiday pot.',
     assumptions: [
-      'Uses the standard 8 General Public Holidays model (England/Wales); local Trusts in Scotland and Northern Ireland may allocate 9–10 public holidays.',
-      'Leave year runs from 1 April to 31 March under standard Agenda for Change rules.',
+      'Defaults to the standard 8 General Public Holidays model (England/Wales/Scotland); Northern Ireland HSC Trusts (10 days) and Scottish Health Boards with 9 days can be selected above.',
+      'Leave year runs from 1 April to 31 March under standard Agenda for Change rules, with WTE capped at 1.0 (full-time hours).',
     ],
     limitations: [
       'Some Trusts round calculated annual leave hours up to the nearest 0.5 hour on ESR or HealthRoster.',
-      'Does not include local buy/sell annual leave schemes or carried-over leave from the previous leave year.',
+      'Does not include local buy/sell annual leave schemes, carried-over leave from the previous leave year, or unsocial hours pay during leave (check local Section 13.9 WTR enhancements).',
     ],
     faqs: [
+      {
+        question: 'How do I calculate my NHS annual leave?',
+        answer:
+          'Take your Section 13 full-time entitlement (35 days under 5 years, 37 days at 5–9 years, or 41 days at 10+ years, including 8 bank holidays), multiply by 7.5 hours per day (or 7.2 hours in NHS Scotland), then multiply by your WTE ratio (contracted weekly hours ÷ 37.5, or ÷ 36.0 in Scotland). Divide the resulting hours pot by your normal shift length if you work 11.5-hour or 12-hour shifts.',
+      },
+      {
+        question: 'How is NHS Scotland annual leave calculated under the 36-hour week?',
+        answer:
+          'In NHS Scotland, full-time staff work a 36.0-hour week (7.2 hours per standard day) while keeping the same 35, 37, and 41 day tiers (27/29/33 base days + 8 public holidays). That gives full-time hours pots of 252.0 hours (<5 years), 266.4 hours (5–9 years), and 295.2 hours (10+ years), with part-time staff scaled against 36.0 hours.',
+      },
       {
         question: 'When does my extra NHS annual leave kick in at 5 or 10 years?',
         answer:
@@ -69,6 +157,11 @@ export const EMPLOYMENT_CALCULATORS: CalculatorDefinition[] = [
         question: 'Does previous NHS service count towards my 5-year or 10-year leave jump?',
         answer:
           'Yes. Under Section 13, aggregate reckonable service across NHS employers normally counts towards the 5-year and 10-year annual leave thresholds even if there was a break in service—unlike continuous service rules for redundancy or maternity pay.',
+      },
+      {
+        question: 'Do I accrue NHS annual leave while on maternity leave or sick leave?',
+        answer:
+          'Yes. Under NHS Terms and Conditions, contractual annual leave and bank holidays continue to accrue in full during both paid and unpaid maternity, adoption, or shared parental leave, as well as during sickness absence.',
       },
     ],
     relatedCalculators: [

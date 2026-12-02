@@ -902,4 +902,178 @@ export const PAY_CALCULATORS: CalculatorDefinition[] = [
     ],
     lastUpdated: '2026-04-10',
   },
+  {
+    slug: 'nhs-pay-rise-calculator',
+    title: 'NHS Pay Rise Calculator (2026/2027)',
+    shortTitle: 'NHS Pay Rise Calculator',
+    category: 'nhs-pay-calculators',
+    iconName: 'TrendingUp',
+    metaTitle: 'NHS Pay Rise Calculator 2026/2027 | Take-Home & Back Pay',
+    metaDescription:
+      'Use our free NHS Pay Rise Calculator for 2026/2027 to estimate your gross pay rise, monthly net take-home gain after tax and pension, and back pay arrears.',
+    shortDescription:
+      'Calculate your 2026/2027 NHS pay rise in gross and net take-home pay after tax, NI, and NHS Pension tier changes, plus lump-sum back pay arrears.',
+    intro:
+      'Use our free NHS Pay Rise Calculator to estimate 2026/2027 gross increases, net monthly take-home pay after tax and pension, and back pay arrears across all UK nations.',
+    isPopular: true,
+    calculatorSectionHeading: 'Calculate Your NHS Pay Rise & Back Pay',
+    calculatorSectionDescription:
+      'Choose whether to add a pay rise percentage or check the 2026/2027 3.3% Agenda for Change award, then select your UK nation, pay band, contracted hours, and deductions.',
+    howToUseHeading: 'How to Use the NHS Pay Rise Calculator',
+    howToUse: [
+      'Choose your Calculation Mode: select Add Pay Rise (+%) to model a proposed pay award on top of your salary, or 2026/27 Award Check to treat the 2026/2027 AfC pay point as your uplifted salary and see your pre-award baseline.',
+      'Select your UK nation (England, Wales, Scotland, or Northern Ireland), Agenda for Change band and step (or enter a custom salary), pay rise percentage (defaulting to 3.3%), contracted weekly hours, and any London HCAS zone.',
+      'Enter expected Back Pay Months (0–12) plus your tax code, NHS Pension status, and Student Loan plan to compare your gross increase against your actual monthly net take-home gain.',
+    ],
+    referenceTableHeading: '2026/2027 NHS Pay Rise Impact by Band (3.3% England Award)',
+    referenceTableIntro: [
+      'Effective from 1 April 2026, the England Agenda for Change pay award uplifted basic salaries by 3.3%. However, the actual extra cash reaching your bank account each month depends on Income Tax (20% or 40%), Class 1 National Insurance (8% or 2%), NHS Pension contribution tiers, and any Student Loan deductions.',
+      'The table below shows the illustrative gross annual gain and indicative monthly net gain from a 3.3% uplift across full-time England Bands 2–9 (37.5h/week, Outside London, 1257L tax code, active NHS Pension):',
+    ],
+    referenceTable: {
+      caption: 'Illustrative 2026/2027 3.3% England NHS Pay Rise Impact (Full-Time, Outside London)',
+      headers: ['Pay Band (Step)', 'Pre-Award Pay', '2026/27 Pay (+3.3%)', 'Annual Gross Gain', 'Est. Net Gain / Mo'],
+      rows: [
+        ['Band 2 (Single)', '£24,464.67', '£25,272', '+£807.33', '+£44.94'],
+        ['Band 3 (Entry)', '£24,937.08', '£25,760', '+£822.92', '+£45.81'],
+        ['Band 4 (Entry)', '£27,485.00', '£28,392', '+£907.00', '+£50.49'],
+        ['Band 5 (Entry)', '£31,048.40', '£32,073', '+£1,024.60', '+£55.81'],
+        ['Band 5 (Top)', '£37,795.74', '£39,043', '+£1,247.26', '+£66.69'],
+        ['Band 6 (Entry)', '£38,682.48', '£39,959', '+£1,276.52', '+£68.26'],
+        ['Band 6 (Top)', '£46,579.86', '£48,117', '+£1,537.14', '+£82.19'],
+        ['Band 7 (Entry)', '£47,809.29', '£49,387', '+£1,577.71', '+£84.36'],
+        ['Band 7 (Top)', '£54,709.58', '£56,515', '+£1,805.42', '+£101.18'],
+        ['Band 8a (Entry)', '£55,690.22', '£57,528', '+£1,837.78', '+£87.97'],
+        ['Band 9 (Entry)', '£109,179.09', '£112,782', '+£3,602.91', '+£151.63'],
+      ],
+    },
+    referenceTableLink: {
+      label: 'Compare every Band 2–9 pay point side by side in our NHS Band Calculator',
+      href: '/nhs-band-calculator/',
+    },
+    takeHomeSectionHeading: 'Why Your Net NHS Pay Rise Is Smaller Than the Headline Percentage',
+    takeHomeParagraphs: [
+      'When an NHS pay rise of 3.3% or 5% is announced, that headline percentage applies to gross basic salary before statutory deductions. On every extra pound of basic pay, full-time staff in England, Wales, and Northern Ireland typically pay NHS Pension contributions (5.2%–12.5% depending on tier), Income Tax (20% Basic Rate or 40% Higher Rate after Net Pay pension relief), Class 1 National Insurance (8% between £12,570 and £50,270, or 2% above), plus 9% Student Loan and 6% Postgraduate Loan if earning above plan thresholds.',
+      'In practice, a basic-rate Band 5 or Band 6 employee with no Student Loan usually keeps around 65% of each extra gross pound (meaning a +£88.20/month gross rise leaves roughly +£57.65/month net), while higher-rate taxpayers or staff with Student Loans keep proportionally less.',
+    ],
+    example: {
+      scenarioTitle: 'Band 5 Entry (£32,073) with a 3.3% Pay Rise & 3 Months Back Pay (England)',
+      inputsSummary: [
+        'Pre-rise salary: £32,073 (Band 5 Entry, 37.5h/wk, Outside London)',
+        'Pay rise: +3.3% | NHS Pension: 8.3% | Tax code: 1257L | Back pay: 3 months',
+      ],
+      outputsSummary: [
+        { label: 'New Annual Basic Salary', value: '£33,131.41' },
+        { label: 'Annual Gross Pay Rise', value: '+£1,058.41 (+£88.20/mo)' },
+        { label: 'Net Take-Home Gain', value: '+£57.65 / mo (+£691.78/yr)' },
+        { label: '3 Months Back Pay (Gross / Net)', value: '£264.60 / £172.95' },
+      ],
+      explanation:
+        'From the £88.20 monthly gross increase, £7.32 goes to NHS Pension (8.3%), £16.18 goes to Basic Rate Income Tax (20% after Net Pay pension relief), and £7.06 goes to National Insurance (8%), leaving £57.65 extra take-home pay each month.',
+    },
+    editorialSections: [
+      {
+        heading: 'Watch Out for the NHS Pension Tier Jump After a Pay Rise',
+        paragraphs: [
+          'Unlike UK Income Tax—which only taxes income above each threshold at the higher rate—NHS Pension Scheme member contribution tiers apply a single percentage across your entire pensionable pay. Crossing a tier threshold by even £1 increases your pension contribution rate on all pensionable earnings, not just the slice above the boundary.',
+          'For example, in England for 2026/2027, crossing £35,155 shifts contributions from 8.3% to 9.8% (+1.5% across your whole salary), and crossing £52,778 shifts from 9.8% to 10.7%. Our NHS Pay Rise Calculator automatically detects tier changes and warns you whenever a pay rise triggers a higher pension band.',
+        ],
+        links: [
+          { label: 'Check exact 2026/27 pension brackets in the NHS Pension Contribution Calculator', href: '/nhs-pension-contribution-calculator/' },
+        ],
+      },
+      {
+        heading: 'How NHS Back Pay Arrears Work in 2026/2027',
+        paragraphs: [
+          'NHS annual pay awards take effect from 1 April each year, but when implementation happens later in the year, staff receive a lump-sum back pay payment covering the months already worked since 1 April. Gross back pay equals your monthly pay increase multiplied by the number of arrears months (plus any pro-rata uplift on overtime, unsocial hours, and HCAS worked during that period).',
+          'Because a lump-sum back payment is taxed and assessed for National Insurance in the single pay period it hits your payslip, temporary PAYE tax or NI spikes can occur in that month—though HMRC cumulative PAYE tax codes (such as 1257L) normally smooth out Income Tax over the remainder of the tax year. Class 1 National Insurance is calculated per pay period rather than cumulatively.',
+        ],
+        links: [
+          { label: 'Calculate full payslip deductions & arrears in our NHS Pay Calculator', href: '/nhs-pay-calculator/' },
+        ],
+      },
+      {
+        heading: 'Part-Time Staff & Scotland / Wales / Northern Ireland Pay Rises',
+        paragraphs: [
+          'If you work part-time, percentage pay awards scale pro rata with your contracted weekly hours. Entering 22.5 or 30 hours in the Contracted Weekly Hours field automatically scales both your pre-rise and post-rise basic salary, HCAS allowance, and net take-home gain.',
+          'NHS pay awards and tax bands are devolved across the UK. Selecting Scotland switches to Scottish STAC pay points, the 36.0-hour standard working week, SPPA pension brackets, and the six Scottish Income Tax bands (19%–48%), while England, Wales, and Northern Ireland use UK HMRC tax bands.',
+        ],
+        links: [
+          { label: 'Convert gross salary periods in our NHS Salary Calculator', href: '/nhs-salary-calculator/' },
+          { label: 'Check UK vs Scottish tax bands in the NHS Tax Calculator', href: '/nhs-tax-calculator/' },
+        ],
+      },
+    ],
+    howItWorksHeading: 'How the NHS Pay Rise Calculator Works',
+    howItWorks: [
+      'This NHS pay rise calculator runs two complete 2026/2027 payroll calculations side by side—one on your pre-rise salary and one on your post-rise salary—applying UK nation rules (37.5h rUK or 36.0h Scotland), pro-rata hours, London HCAS min/max caps, Net Pay NHS Pension contributions, Income Tax, Class 1 National Insurance, and Student Loan repayments.',
+      'Subtracting the two payroll totals reveals both your headline gross increase and the real monthly net take-home pay difference, then multiplies the monthly difference by your selected Back Pay Months to estimate arrears.',
+    ],
+    payrollContext:
+      'In Add Pay Rise mode, percentage uplifts scale full-time equivalent basic pay directly; in 2026/27 Award Check mode, pre-award basic pay is derived by dividing the 2026/2027 pay point by (1 + uplift % ÷ 100). Note that unsocial shift back pay depends on actual hours worked during the arrears window and is excluded from the basic back-pay estimate.',
+    assumptions: [
+      'Uses 2026/2027 UK and Scottish Income Tax bands, 8%/2% Class 1 National Insurance thresholds, NHSBSA/SPPA pension tiers, and Student Loan thresholds.',
+      'Back-pay arrears assume equal monthly basic pay across the selected arrears window and exclude variable shift enhancements or overtime arrears.',
+    ],
+    limitations: [
+      'A large lump-sum back pay payment in a single month can cause a one-off National Insurance threshold effect because Class 1 NI is assessed per pay period rather than cumulatively.',
+      'If a pay award coincides with an annual increment step (pay progression), combine both changes in Custom Salary or compare steps in the NHS Band Calculator.',
+    ],
+    faqHeading: 'NHS Pay Rise Calculator FAQs',
+    faqs: [
+      {
+        question: 'How do I use the NHS Pay Rise Calculator?',
+        answer:
+          'Select your UK nation, choose your Agenda for Change pay band and step (or enter a custom salary), set your pay rise percentage (e.g. 3.3%), enter your contracted weekly hours and back pay months, and the calculator instantly shows your gross increase, net monthly take-home gain, and estimated back pay.',
+      },
+      {
+        question: 'What was the NHS pay rise for 2026/2027?',
+        answer:
+          'In England, the accepted 2026/2027 Agenda for Change pay award uplifted basic pay points by 3.3% effective from 1 April 2026—taking Band 5 Entry to £32,073 and Band 6 Entry to £39,959. Devolved awards in Scotland, Wales, and Northern Ireland follow separate national circulars.',
+      },
+      {
+        question: 'How much of an NHS pay rise do I actually keep after tax and pension?',
+        answer:
+          'Most basic-rate NHS staff (20% Income Tax, 8% NI, 8.3%–9.8% NHS Pension, no Student Loan) keep roughly 63% to 66% of a gross pay rise. Higher-rate taxpayers (40% tax) or staff repaying Student Loans (9%) keep a smaller share—and crossing a higher NHS Pension tier reduces net gains further.',
+      },
+      {
+        question: 'Is NHS back pay taxed?',
+        answer:
+          'Yes. NHS back pay arrears are subject to Income Tax, Class 1 National Insurance, NHS Pension contributions, and Student Loan deductions in the month they are paid. Cumulative PAYE tax codes adjust over the tax year, whereas Class 1 NI is assessed on that single pay period.',
+      },
+      {
+        question: 'Does a pay rise apply to part-time NHS staff and London HCAS?',
+        answer:
+          'Yes. Part-time staff receive the same percentage pay rise scaled pro rata to their contracted weekly hours. In England, London High Cost Area Supplements (20% Inner, 15% Outer, 5% Fringe) also move proportionally within official minimum and maximum caps.',
+      },
+    ],
+    relatedCalculators: [
+      'nhs-pay-calculator',
+      'nhs-salary-calculator',
+      'nhs-band-calculator',
+      'nhs-pension-contribution-calculator',
+    ],
+    relatedGuides: ['nhs-pay-bands-explained', 'nhs-pension-contributions-explained'],
+    officialSources: [
+      {
+        title: 'NHS Employers – Pay Scales for 2026/27',
+        publisher: 'NHS Employers',
+        url: 'https://www.nhsemployers.org/articles/pay-scales-202627',
+        description: 'Official 2026/27 England Agenda for Change pay scales effective 1 April 2026.',
+      },
+      {
+        title: 'NHSBSA – Member Contribution Tiers',
+        publisher: 'NHS Business Services Authority',
+        url: 'https://www.nhsbsa.nhs.uk/member-hub/cost-being-scheme',
+        description: 'Official NHS Pension Scheme member contribution tiers and thresholds.',
+      },
+      {
+        title: 'GOV.UK – Income Tax & National Insurance Rates',
+        publisher: 'HM Revenue & Customs',
+        url: 'https://www.gov.uk/income-tax-rates',
+        description: 'Official 2026/27 Income Tax bands, Personal Allowance, and Class 1 NI rates.',
+      },
+    ],
+    lastUpdated: '2026-12-01',
+  },
 ];

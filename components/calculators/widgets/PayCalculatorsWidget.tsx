@@ -6,6 +6,7 @@ import {
   getStandardWeeklyHours,
 } from '@/lib/tax-years/2026-2027/salaryData';
 import { calculateFullNhsPay2026_2027 } from '@/lib/calculations/fullPay';
+import { calculateNhsPayRise2026_2027, type PayRiseMode } from '@/lib/calculations/payRise';
 import { calculateBasicHourlyRate } from '@/lib/calculations/shiftsAndOvertime';
 import { formatGBP, formatPercent, roundMoney } from '@/lib/formatting/currency';
 import { validatePositiveNumber } from '@/lib/validation/inputs';
@@ -47,8 +48,9 @@ export function PayCalculatorsWidget({ slug }: { slug: string }) {
   const [targetBandId, setTargetBandId] = useState<AfcBandId>('band-6');
   const [targetStepIndex, setTargetStepIndex] = useState<number>(0);
   const [includeBackPay, setIncludeBackPay] = useState<boolean>(false);
-  const [backPayMonthsStr, setBackPayMonthsStr] = useState<string>('4');
+  const [backPayMonthsStr, setBackPayMonthsStr] = useState<string>('3');
   const [backPayUpliftStr, setBackPayUpliftStr] = useState<string>('3.3');
+  const [payRiseMode, setPayRiseMode] = useState<PayRiseMode>('add-rise');
 
   const scales = getAfcScalesForJurisdiction(jurisdiction);
   const activeBand = scales.find((b) => b.bandId === bandId) ?? scales[3];
@@ -61,11 +63,12 @@ export function PayCalculatorsWidget({ slug }: { slug: string }) {
   const unsocialVal = validatePositiveNumber(unsocialMonthlyStr, 'Monthly unsocial pay', 0, 10000);
   const sacrificeVal = validatePositiveNumber(sacrificeMonthlyStr, 'Monthly salary sacrifice', 0, 5000);
   const riseVal = validatePositiveNumber(payRisePctStr, 'Pay rise %', 0, 100);
-  const backPayMonthsVal = validatePositiveNumber(backPayMonthsStr, 'Back pay months', 1, 12);
+  const backPayMonthsVal = validatePositiveNumber(backPayMonthsStr, 'Back pay months', 0, 12);
   const backPayUpliftVal = validatePositiveNumber(backPayUpliftStr, 'Back pay uplift %', 0.1, 50);
 
   const fullTimeBasicSalary = useCustomSalary ? salaryVal.value : bandSalary;
-  const contractedHours = slug === 'nhs-pay-calculator' ? hoursVal.value : standardHours;
+  const contractedHours =
+    slug === 'nhs-pay-calculator' || slug === 'nhs-pay-rise-calculator' ? hoursVal.value : standardHours;
 
   const handleJurisdictionChange = (next: UkJurisdiction) => {
     setJurisdiction(next);
@@ -94,8 +97,9 @@ export function PayCalculatorsWidget({ slug }: { slug: string }) {
     setTargetBandId('band-6');
     setTargetStepIndex(0);
     setIncludeBackPay(false);
-    setBackPayMonthsStr('4');
+    setBackPayMonthsStr('3');
     setBackPayUpliftStr('3.3');
+    setPayRiseMode('add-rise');
   };
 
   const payResult = calculateFullNhsPay2026_2027({
@@ -108,8 +112,316 @@ export function PayCalculatorsWidget({ slug }: { slug: string }) {
     pensionOptIn,
     studentLoanPlan,
     hasPostgraduateLoan: hasPostgrad,
-    taxCode: slug === 'nhs-pay-calculator' ? taxCode : '1257L',
+    taxCode: slug === 'nhs-pay-calculator' || slug === 'nhs-pay-rise-calculator' ? taxCode : '1257L',
   });
+
+  // Specialized view: NHS Pay Rise Calculator
+  if (slug === 'nhs-pay-rise-calculator') {
+    const payRiseResult = calculateNhsPayRise2026_2027({
+      fullTimeBasicSalary,
+      payRisePercent: riseVal.value,
+      mode: payRiseMode,
+      jurisdiction,
+      contractedWeeklyHours: hoursVal.value,
+      hcasZone,
+      pensionOptIn,
+      studentLoanPlan,
+      hasPostgraduateLoan: hasPostgrad,
+      taxCode,
+      backPayMonths: backPayMonthsVal.value,
+    });
+
+    const isReverse = payRiseMode === 'reverse-existing';
+
+    return (
+      <CalculatorCardLayout
+        title="NHS Pay Rise & Back Pay Calculator (2026/2027)"
+        onReset={handleReset}
+        results={
+          <>
+            <KpiGrid
+              items={[
+                {
+                  label: `Annual Gross Pay Rise (${riseVal.value}%)`,
+                  value: `+${formatGBP(payRiseResult.grossAnnualGain)}`,
+                  sublabel: `+${formatGBP(payRiseResult.grossMonthlyGain)}/mo · New gross ${formatGBP(payRiseResult.after.totalGrossPay)}`,
+                  highlight: true,
+                },
+                {
+                  label: 'Estimated Monthly Net Gain',
+                  value: `${payRiseResult.netMonthlyGain >= 0 ? '+' : ''}${formatGBP(payRiseResult.netMonthlyGain)} / mo`,
+                  sublabel:
+                    payRiseResult.backPayMonths > 0
+                      ? `Est. ${payRiseResult.backPayMonths}m net back pay: ${formatGBP(payRiseResult.netBackPay)}`
+                      : `New monthly net: ${formatGBP(payRiseResult.after.netPayMonthly)}`,
+                },
+              ]}
+            />
+
+            <BreakdownTable
+              title="Before vs After Pay Rise Comparison"
+              rows={[
+                {
+                  label: isReverse ? 'Pre-Award Basic Salary (FTE)' : 'Current Basic Salary (FTE)',
+                  value: formatGBP(payRiseResult.preRiseFtSalary),
+                },
+                {
+                  label: isReverse ? '2026/27 Basic Salary (FTE)' : 'New Basic Salary (FTE)',
+                  value: formatGBP(payRiseResult.postRiseFtSalary),
+                },
+                {
+                  label: `Pro-Rata Basic (${hoursVal.value}h/wk)`,
+                  value: `${formatGBP(payRiseResult.before.proRataSalary)} → ${formatGBP(payRiseResult.after.proRataSalary)}`,
+                },
+                ...(payRiseResult.after.hcasAllowance > 0
+                  ? [
+                      {
+                        label: 'London HCAS Allowance',
+                        value: `${formatGBP(payRiseResult.before.hcasAllowance)} → ${formatGBP(payRiseResult.after.hcasAllowance)}`,
+                      },
+                    ]
+                  : []),
+                {
+                  label: `Basic Hourly Rate (${standardHours}h)`,
+                  value: `${formatGBP(payRiseResult.preRiseHourly)}/hr → ${formatGBP(payRiseResult.postRiseHourly)}/hr`,
+                },
+                {
+                  label: 'Total Annual Gross Pay',
+                  value: `${formatGBP(payRiseResult.before.totalGrossPay)} → ${formatGBP(payRiseResult.after.totalGrossPay)}`,
+                  tone: 'total',
+                },
+              ]}
+            />
+
+            <BreakdownTable
+              title="Monthly Take-Home Impact & Back Pay Arrears"
+              rows={[
+                {
+                  label: 'Extra Gross Pay / Month',
+                  value: `+${formatGBP(payRiseResult.grossMonthlyGain)}`,
+                  tone: 'positive',
+                },
+                {
+                  label: `Extra NHS Pension / Month (${formatPercent(payRiseResult.after.pensionRate)})`,
+                  value:
+                    payRiseResult.pensionMonthlyDiff >= 0
+                      ? `-${formatGBP(payRiseResult.pensionMonthlyDiff)}`
+                      : `+${formatGBP(Math.abs(payRiseResult.pensionMonthlyDiff))}`,
+                  tone: 'deduction',
+                },
+                {
+                  label: 'Extra Income Tax / Month',
+                  value: `-${formatGBP(Math.max(0, payRiseResult.taxMonthlyDiff))}`,
+                  tone: 'deduction',
+                },
+                {
+                  label: 'Extra National Insurance / Month',
+                  value: `-${formatGBP(Math.max(0, payRiseResult.niMonthlyDiff))}`,
+                  tone: 'deduction',
+                },
+                ...(payRiseResult.studentLoanMonthlyDiff !== 0
+                  ? [
+                      {
+                        label: 'Extra Student Loan / Month',
+                        value: `-${formatGBP(Math.max(0, payRiseResult.studentLoanMonthlyDiff))}`,
+                        tone: 'deduction' as const,
+                      },
+                    ]
+                  : []),
+                {
+                  label: 'Net Take-Home Pay Rise / Month',
+                  value: `${payRiseResult.netMonthlyGain >= 0 ? '+' : ''}${formatGBP(payRiseResult.netMonthlyGain)}`,
+                  tone: 'positive',
+                },
+                {
+                  label: 'Net Take-Home Pay Rise / Year',
+                  value: `${payRiseResult.netAnnualGain >= 0 ? '+' : ''}${formatGBP(payRiseResult.netAnnualGain)}`,
+                },
+                ...(payRiseResult.backPayMonths > 0
+                  ? [
+                      {
+                        label: `Gross Back Pay Arrears (${payRiseResult.backPayMonths} mo)`,
+                        value: formatGBP(payRiseResult.grossBackPay),
+                      },
+                      {
+                        label: `Estimated Net Back Pay (${payRiseResult.backPayMonths} mo)`,
+                        value: formatGBP(payRiseResult.netBackPay),
+                        tone: 'total' as const,
+                      },
+                    ]
+                  : []),
+              ]}
+            />
+
+            <WarningList warnings={payRiseResult.warnings} />
+          </>
+        }
+      >
+        <div>
+          <span id="pay-rise-mode-label" className="block text-xs font-semibold text-[#2F3432]">
+            Calculation Mode
+          </span>
+          <div
+            role="group"
+            aria-labelledby="pay-rise-mode-label"
+            className="mt-1.5 grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1"
+          >
+            <button
+              type="button"
+              onClick={() => setPayRiseMode('add-rise')}
+              className={`min-h-[38px] rounded-md px-2 py-1 text-xs font-semibold transition-colors ${
+                payRiseMode === 'add-rise'
+                  ? 'bg-white text-[#149777] shadow-xs'
+                  : 'text-slate-600 hover:text-[#2F3432]'
+              }`}
+            >
+              Add Pay Rise (+%)
+            </button>
+            <button
+              type="button"
+              onClick={() => setPayRiseMode('reverse-existing')}
+              className={`min-h-[38px] rounded-md px-2 py-1 text-xs font-semibold transition-colors ${
+                payRiseMode === 'reverse-existing'
+                  ? 'bg-white text-[#149777] shadow-xs'
+                  : 'text-slate-600 hover:text-[#2F3432]'
+              }`}
+            >
+              2026/27 Award Check
+            </button>
+          </div>
+          <p className="mt-1 text-xs text-slate-500">
+            {payRiseMode === 'add-rise'
+              ? 'Adds the pay rise % on top of the salary or band below.'
+              : 'Treats the 2026/27 AfC salary below as post-award to show pre-award pay & back pay.'}
+          </p>
+        </div>
+
+        <JurisdictionSelect value={jurisdiction} onChange={handleJurisdictionChange} />
+
+        <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 text-sm text-slate-700">
+          <input
+            type="checkbox"
+            checked={useCustomSalary}
+            onChange={(e) => setUseCustomSalary(e.target.checked)}
+            className="h-4 w-4 shrink-0 rounded border-slate-300 text-[#149777]"
+          />
+          <span>Enter custom annual salary (Doctors, VSM, or custom pay)</span>
+        </label>
+
+        {useCustomSalary ? (
+          <NumberField
+            id="pay-rise-custom-salary"
+            label="Full-Time Equivalent Annual Salary"
+            prefix="£"
+            value={customSalaryStr}
+            onChange={setCustomSalaryStr}
+            error={salaryVal.error}
+          />
+        ) : (
+          <BandAndStepSelect
+            jurisdiction={jurisdiction}
+            bandId={bandId}
+            stepIndex={safeStepIdx}
+            onBandChange={(b) => {
+              setBandId(b);
+              setStepIndex(0);
+            }}
+            onStepChange={setStepIndex}
+          />
+        )}
+
+        <NumberField
+          id="pay-rise-pct-input"
+          label="Pay Rise Percentage (%)"
+          suffix="%"
+          value={payRisePctStr}
+          onChange={setPayRisePctStr}
+          min={0}
+          max={100}
+          error={riseVal.error}
+        />
+
+        <div className="flex flex-wrap gap-2">
+          {[
+            { label: '3.3% (2026/27)', value: '3.3' },
+            { label: '4.0%', value: '4' },
+            { label: '5.0%', value: '5' },
+            { label: '5.5%', value: '5.5' },
+          ].map((preset) => (
+            <button
+              key={preset.value}
+              type="button"
+              onClick={() => setPayRisePctStr(preset.value)}
+              className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                payRisePctStr === preset.value
+                  ? 'border-[#149777] bg-emerald-50 text-[#149777]'
+                  : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+              }`}
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+
+        <NumberField
+          id="pay-rise-hours-input"
+          label="Contracted Weekly Hours"
+          suffix={`/ ${standardHours}h`}
+          value={weeklyHoursStr}
+          onChange={setWeeklyHoursStr}
+          min={1}
+          max={60}
+          error={hoursVal.error}
+        />
+
+        <HcasSelect value={hcasZone} onChange={setHcasZone} />
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <NumberField
+            id="pay-rise-backpay-months"
+            label="Back Pay Months"
+            suffix="mo"
+            value={backPayMonthsStr}
+            onChange={setBackPayMonthsStr}
+            min={0}
+            max={12}
+            step="1"
+            error={backPayMonthsVal.error}
+          />
+          <div>
+            <label htmlFor="pay-rise-tax-code" className="block text-xs font-semibold text-[#2F3432]">
+              HMRC Tax Code
+            </label>
+            <input
+              id="pay-rise-tax-code"
+              type="text"
+              value={taxCode}
+              onChange={(e) => setTaxCode(e.target.value)}
+              placeholder="1257L"
+              className="mt-1.5 h-11 w-full min-w-0 max-w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-base uppercase text-[#2F3432] focus:border-[#149777] focus:outline-none sm:text-sm"
+            />
+          </div>
+        </div>
+
+        <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 text-sm text-slate-700">
+          <input
+            type="checkbox"
+            checked={pensionOptIn}
+            onChange={(e) => setPensionOptIn(e.target.checked)}
+            className="h-4 w-4 shrink-0 rounded border-slate-300 text-[#149777]"
+          />
+          <span>Enrolled in NHS Pension Scheme</span>
+        </label>
+
+        <StudentLoanSelect
+          plan={studentLoanPlan}
+          onPlanChange={setStudentLoanPlan}
+          hasPostgrad={hasPostgrad}
+          onPostgradChange={setHasPostgrad}
+        />
+      </CalculatorCardLayout>
+    );
+  }
 
   // Specialized view: Band Comparison Calculator
   if (slug === 'nhs-band-calculator') {

@@ -15,6 +15,12 @@ export const metadata = buildPageMetadata({
   description:
     'Important independence and accuracy disclaimer for NHSStaffCalculator.co.uk calculators and UK payroll guides.',
   path: '/disclaimer/',
+  image: {
+    url: '/images/og/disclaimer.webp',
+    alt: 'Disclaimer — NHS Staff Calculator Independence & Accuracy Notice',
+    width: 1200,
+    height: 630,
+  },
 });
 
 export default function DisclaimerPage() {

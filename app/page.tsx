@@ -25,24 +25,34 @@ import { AdSlot } from '@/components/shared/AdSlot';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildFaqNode,
+  buildItemListNode,
   buildJsonLdGraph,
   buildPageMetadata,
   buildWebPageNode,
+  canonicalUrl,
+  DEFAULT_OG_IMAGE,
   SCHEMA_IDS,
 } from '@/lib/seo/config';
+import { resolveLatestW3cDate } from '@/lib/seo/routes';
 
 export const metadata = buildPageMetadata({
   title: 'Free NHS Pay & Salary Calculators (2026/2027) | NHS Staff Calculator',
   description:
     'Calculate your NHS take-home pay, pension contributions, overtime, shift enhancements, annual leave, and tax for 2026/2027 across England, Scotland, Wales, and NI.',
   path: '/',
+  image: {
+    url: '/images/og/home.webp',
+    alt: 'Free NHS Pay & Salary Calculators (2026/2027) — NHS Staff Calculator',
+    width: 1200,
+    height: 630,
+  },
 });
 
 const HOMEPAGE_FAQS = [
   {
     question: 'Are all calculators on NHSStaffCalculator.co.uk free to use?',
     answer:
-      'Yes. All 17 NHS salary, pension, shift, employment, and tax calculators are completely free to use with no registration or personal financial data collection.',
+      `Yes. All ${ALL_CALCULATORS.length} NHS salary, pension, shift, employment, and tax calculators are completely free to use with no registration or personal financial data collection.`,
   },
   {
     question: 'Which tax year and NHS pay scales are used?',
@@ -161,6 +171,11 @@ export default function HomePage() {
     })),
   ];
 
+  const homepageLastMod = resolveLatestW3cDate([
+    ...ALL_CALCULATORS.map((calc) => calc.lastUpdated),
+    ...BLOG_ARTICLES.map((article) => article.lastUpdated),
+  ]);
+
   return (
     <div className="bg-white pb-12">
       <JsonLd
@@ -171,7 +186,19 @@ export default function HomePage() {
             description:
               'Calculate your NHS take-home pay, pension contributions, overtime, shift enhancements, annual leave, and tax for 2026/2027 across England, Scotland, Wales, and NI.',
             pageType: 'WebPage',
+            dateModified: homepageLastMod,
             aboutId: SCHEMA_IDS.organization,
+            mainEntityId: `${canonicalUrl('/')}#itemlist`,
+            primaryImage: DEFAULT_OG_IMAGE,
+          }),
+          buildItemListNode({
+            path: '/',
+            name: 'Free UK NHS Pay, Pension, Shift, Leave & Tax Calculators (2026/2027)',
+            items: ALL_CALCULATORS.map((calc) => ({
+              name: calc.shortTitle,
+              path: `/${calc.slug}/`,
+              description: calc.shortDescription,
+            })),
           }),
           buildFaqNode(HOMEPAGE_FAQS, '/')
         )}
@@ -367,7 +394,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4-Column Soft-Gray Quick Links (links to all 17 calculators cleanly with pipe separators) */}
+        {/* 4-Column Soft-Gray Quick Links (links to all calculators cleanly with pipe separators) */}
         <section aria-labelledby="quick-links-heading" className="mt-10">
           <h2 id="quick-links-heading" className="font-display text-base font-bold text-[#2F3432] sm:text-lg">
             Quick links

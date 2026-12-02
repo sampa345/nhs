@@ -16,6 +16,7 @@ import {
   calculateSickPay,
 } from '../../lib/calculations/employment';
 import { calculateFullNhsPay2026_2027 } from '../../lib/calculations/fullPay';
+import { calculateNhsPayRise2026_2027 } from '../../lib/calculations/payRise';
 
 // 1. Income Tax (England vs Scotland)
 {
@@ -119,6 +120,21 @@ import { calculateFullNhsPay2026_2027 } from '../../lib/calculations/fullPay';
   assert.equal(leave.fullTimeBaseDays, 29);
   assert.equal(leave.fullTimeBankHolidays, 8);
   assert.equal(leave.proRataTotalHours, 277.5);
+  assert.equal(leave.standardDailyHours, 7.5);
+
+  const leavePartTime = calculateAnnualLeaveEntitlement(6, 30, 'england');
+  assert.equal(leavePartTime.proRataTotalHours, 222);
+  assert.equal(leavePartTime.longDayShifts115, 19.3);
+
+  const leaveScotland = calculateAnnualLeaveEntitlement(6, 28.8, 'scotland');
+  assert.equal(leaveScotland.standardWeeklyHours, 36);
+  assert.equal(leaveScotland.standardDailyHours, 7.2);
+  assert.equal(leaveScotland.fteRatio, 0.8);
+  assert.equal(leaveScotland.proRataTotalHours, 213.12);
+
+  const leaveNi10Bh = calculateAnnualLeaveEntitlement(10, 37.5, 'northern-ireland', 12, 10);
+  assert.equal(leaveNi10Bh.fullTimeTotalDays, 43);
+  assert.equal(leaveNi10Bh.proRataTotalHours, 322.5);
 
   const sick = calculateSickPay(36000, 'year-5-plus', 4);
   assert.equal(sick.fullPayMonths, 6);
@@ -152,6 +168,44 @@ import { calculateFullNhsPay2026_2027 } from '../../lib/calculations/fullPay';
   assert.equal(full.hcasAllowance, 6414.6);
   assert.equal(full.totalGrossPay, 38487.6);
   assert.ok(full.netPayAnnual > 0 && full.netPayAnnual < full.totalGrossPay);
+}
+
+// 8. NHS Pay Rise & Back Pay
+{
+  const rise = calculateNhsPayRise2026_2027({
+    fullTimeBasicSalary: 32073,
+    payRisePercent: 3.3,
+    mode: 'add-rise',
+    jurisdiction: 'england',
+    backPayMonths: 3,
+  });
+  assert.equal(rise.postRiseFtSalary, 33131.41);
+  assert.equal(rise.grossAnnualGain, 1058.41);
+  assert.equal(rise.netMonthlyGain, 57.65);
+  assert.equal(rise.grossBackPay, 264.6);
+  assert.equal(rise.netBackPay, 172.95);
+  assert.equal(rise.pensionTierChanged, false);
+
+  const reverseAward = calculateNhsPayRise2026_2027({
+    fullTimeBasicSalary: 32073,
+    payRisePercent: 3.3,
+    mode: 'reverse-existing',
+    jurisdiction: 'england',
+    backPayMonths: 4,
+  });
+  assert.equal(reverseAward.preRiseFtSalary, 31048.4);
+  assert.equal(reverseAward.grossAnnualGain, 1024.6);
+  assert.equal(reverseAward.netMonthlyGain, 55.81);
+
+  const tierJump = calculateNhsPayRise2026_2027({
+    fullTimeBasicSalary: 34592,
+    payRisePercent: 3.3,
+    mode: 'add-rise',
+    jurisdiction: 'england',
+  });
+  // 34592 -> 35733.54 crosses 35155 pension threshold (8.3% -> 9.8%)
+  assert.equal(tierJump.pensionTierChanged, true);
+  assert.ok(tierJump.warnings.length > 0);
 }
 
 console.log('All 2026/2027 NHS payroll and UK tax calculation tests passed.');

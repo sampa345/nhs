@@ -19,10 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     path: `/blog/${article.slug}/`,
     type: 'article',
     image: {
-      url: article.featuredImage.src,
-      alt: article.featuredImage.alt,
-      width: article.featuredImage.width,
-      height: article.featuredImage.height,
+      url: `/images/og/blog-${article.slug}.webp`,
+      alt: `${article.title} — 2026/2027 UK NHS Guide`,
+      width: 1200,
+      height: 630,
     },
   });
 }

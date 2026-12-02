@@ -15,6 +15,12 @@ export const metadata = buildPageMetadata({
   description:
     'Read the Privacy Policy for NHSStaffCalculator.co.uk, explaining client-side calculation privacy, cookies, and Google AdSense data practices.',
   path: '/privacy-policy/',
+  image: {
+    url: '/images/og/privacy-policy.webp',
+    alt: 'Privacy Policy — NHS Staff Calculator Local Browser Privacy',
+    width: 1200,
+    height: 630,
+  },
 });
 
 export default function PrivacyPolicyPage() {

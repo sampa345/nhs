@@ -12,6 +12,7 @@ const EXPECTED_CALCULATOR_SLUGS = [
   'nhs-pay-calculator',
   'nhs-salary-calculator',
   'nhs-band-calculator',
+  'nhs-pay-rise-calculator',
   'nhs-pension-calculator',
   'nhs-pension-contribution-calculator',
   'nhs-overtime-calculator',
@@ -28,7 +29,7 @@ const EXPECTED_CALCULATOR_SLUGS = [
   'nhs-student-loan-calculator',
 ];
 
-assert.equal(ALL_CALCULATORS.length, 17, 'Expected 17 calculators');
+assert.equal(ALL_CALCULATORS.length, 18, 'Expected 18 calculators');
 for (const slug of EXPECTED_CALCULATOR_SLUGS) {
   assert.ok(ALL_CALCULATORS.some((c) => c.slug === slug), `Missing calculator data: ${slug}`);
   assert.ok(
@@ -95,6 +96,7 @@ import {
   buildWebPageNode,
   buildWebsiteNode,
   canonicalUrl,
+  DEFAULT_OG_IMAGE,
   SCHEMA_IDS,
   SITE_CONFIG,
 } from '../lib/seo/config';
@@ -135,11 +137,35 @@ function assertValidGraph(label: string, graph: { '@context': string; '@graph': 
   }
 }
 
-// 1. Root Organization + WebSite
+// 1. Root Organization + WebSite & Homepage Graph
 const rootGraph = buildJsonLdGraph(buildOrganizationNode(), buildWebsiteNode());
 assertValidGraph('RootLayout', rootGraph, ['Organization', 'WebSite']);
 assert.equal(rootGraph['@graph'][0]['@id'], SCHEMA_IDS.organization);
 assert.equal(rootGraph['@graph'][1]['@id'], SCHEMA_IDS.website);
+assert.equal(
+  (rootGraph['@graph'][0].logo as Record<string, unknown>)['@type'],
+  'ImageObject',
+  'Organization logo must be an ImageObject'
+);
+
+const homeGraph = buildJsonLdGraph(
+  buildWebPageNode({
+    path: '/',
+    title: 'Free NHS Pay & Salary Calculators (2026/2027) | NHS Staff Calculator',
+    description: 'Homepage description',
+    pageType: 'WebPage',
+    aboutId: SCHEMA_IDS.organization,
+    mainEntityId: `${canonicalUrl('/')}#itemlist`,
+    primaryImage: DEFAULT_OG_IMAGE,
+  }),
+  buildItemListNode({
+    path: '/',
+    name: 'Free UK NHS Pay, Pension, Shift, Leave & Tax Calculators (2026/2027)',
+    items: ALL_CALCULATORS.map((c) => ({ name: c.shortTitle, path: `/${c.slug}/`, description: c.shortDescription })),
+  }),
+  buildFaqNode([{ question: 'Q?', answer: 'A.' }], '/')
+);
+assertValidGraph('Homepage', homeGraph, ['WebPage', 'ItemList', 'FAQPage']);
 
 // 2. Category Hubs
 for (const cat of CATEGORIES) {
@@ -177,6 +203,16 @@ for (const cat of CATEGORIES) {
 for (const calc of ALL_CALCULATORS) {
   const p = `/${calc.slug}/`;
   const url = canonicalUrl(p);
+  const webAppNode = buildWebApplicationNode({
+    path: p,
+    name: calc.title,
+    description: calc.metaDescription,
+    dateModified: calc.lastUpdated,
+    applicationCategory:
+      calc.slug === 'nhs-annual-leave-calculator' ? 'UtilitiesApplication' : 'FinanceApplication',
+    applicationSubCategory: calc.category,
+  });
+  assert.deepEqual(webAppNode.mainEntityOfPage, { '@id': `${url}#webpage` });
   const calcGraph = buildJsonLdGraph(
     buildWebPageNode({
       path: p,
@@ -195,12 +231,7 @@ for (const calc of ALL_CALCULATORS) {
       ],
       p
     ),
-    buildWebApplicationNode({
-      path: p,
-      name: calc.title,
-      description: calc.metaDescription,
-      dateModified: calc.lastUpdated,
-    }),
+    webAppNode,
     buildFaqNode(calc.faqs, p)
   );
   assertValidGraph(`Calculator:${calc.slug}`, calcGraph, ['WebPage', 'BreadcrumbList', 'WebApplication', 'FAQPage']);
@@ -310,8 +341,8 @@ assert.equal(SITE_CONFIG.domain, 'https://nhsstaffcalculator.co.uk', 'SITE_CONFI
 const routeEntries = getSitemapRouteEntries();
 const sitemapEntries = sitemap();
 
-assert.equal(routeEntries.length, 34, `Expected 34 canonical routes, got ${routeEntries.length}`);
-assert.equal(sitemapEntries.length, 34, `Expected 34 sitemap URLs, got ${sitemapEntries.length}`);
+assert.equal(routeEntries.length, 35, `Expected 35 canonical routes, got ${routeEntries.length}`);
+assert.equal(sitemapEntries.length, 35, `Expected 35 sitemap URLs, got ${sitemapEntries.length}`);
 
 const seenUrls = new Set<string>();
 for (const entry of sitemapEntries) {
@@ -369,6 +400,37 @@ for (const removedSlug of [
   );
 }
 
+// 7. Unique 1200x630 WebP Open Graph Image Assets & Metadata Verification
+assert.equal(DEFAULT_OG_IMAGE.url, '/images/og/home.webp');
+assert.equal(DEFAULT_OG_IMAGE.width, 1200);
+assert.equal(DEFAULT_OG_IMAGE.height, 630);
+
+const EXPECTED_OG_FILES = new Map<string, string>([
+  ['/', 'home.webp'],
+  ['/blog/', 'blog.webp'],
+  ['/about/', 'about.webp'],
+  ['/contact/', 'contact.webp'],
+  ['/disclaimer/', 'disclaimer.webp'],
+  ['/editorial-policy/', 'editorial-policy.webp'],
+  ['/privacy-policy/', 'privacy-policy.webp'],
+  ['/terms-and-conditions/', 'terms-and-conditions.webp'],
+  ...CATEGORIES.map((cat): [string, string] => [`/${cat.slug}/`, `${cat.slug}.webp`]),
+  ...ALL_CALCULATORS.map((calc): [string, string] => [`/${calc.slug}/`, `${calc.slug}.webp`]),
+  ...BLOG_ARTICLES.map((article): [string, string] => [`/blog/${article.slug}/`, `blog-${article.slug}.webp`]),
+]);
+
+assert.equal(EXPECTED_OG_FILES.size, 35, 'Expected 35 unique OG image mappings');
+const uniqueOgFilenames = new Set(EXPECTED_OG_FILES.values());
+assert.equal(uniqueOgFilenames.size, 35, 'Every canonical route must map to a unique OG image filename');
+
+for (const [routePath, ogFilename] of EXPECTED_OG_FILES.entries()) {
+  assert.ok(validPaths.has(routePath), `OG mapping route missing from canonical routes: ${routePath}`);
+  const diskPath = path.join(process.cwd(), 'public', 'images', 'og', ogFilename);
+  assert.ok(fs.existsSync(diskPath), `Missing generated OG image on disk: ${diskPath}`);
+  const stat = fs.statSync(diskPath);
+  assert.ok(stat.size > 10_000, `OG image appears empty or corrupt (${stat.size} bytes): ${diskPath}`);
+}
+
 console.log(
-  `SEO, Internal Link, Sitemap & JSON-LD Schema Integrity Passed: ${validPaths.size} canonical routes verified.`
+  `SEO, Internal Link, Sitemap, JSON-LD Schema & OG Image Integrity Passed: ${validPaths.size} canonical routes verified.`
 );

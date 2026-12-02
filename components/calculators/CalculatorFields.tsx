@@ -69,7 +69,7 @@ export function JurisdictionSelect({
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value as UkJurisdiction)}
-        className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-[#2F3432] focus:border-[#149777] focus:outline-none sm:text-sm"
+        className="mt-1.5 h-11 w-full min-w-0 max-w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-[#2F3432] focus:border-[#149777] focus:outline-none sm:text-sm"
       >
         <option value="england">England (NHS Employers · 37.5h)</option>
         <option value="wales">Wales (NHS Wales · 37.5h)</option>
@@ -107,7 +107,7 @@ export function BandAndStepSelect({
           id="afc-band-select"
           value={bandId}
           onChange={(e) => onBandChange(e.target.value as AfcBandId)}
-          className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-[#2F3432] focus:border-[#149777] focus:outline-none sm:text-sm"
+          className="mt-1.5 h-11 w-full min-w-0 max-w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-[#2F3432] focus:border-[#149777] focus:outline-none sm:text-sm"
         >
           {scales.map((b) => (
             <option key={b.bandId} value={b.bandId}>
@@ -125,7 +125,7 @@ export function BandAndStepSelect({
           id="afc-step-select"
           value={safeStep}
           onChange={(e) => onStepChange(Number(e.target.value))}
-          className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-[#2F3432] focus:border-[#149777] focus:outline-none sm:text-sm"
+          className="mt-1.5 h-11 w-full min-w-0 max-w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-[#2F3432] focus:border-[#149777] focus:outline-none sm:text-sm"
         >
           {activeBand.points.map((pt, idx) => (
             <option key={pt.stepName} value={idx}>
@@ -154,7 +154,7 @@ export function HcasSelect({
         id="hcas-zone-select"
         value={value}
         onChange={(e) => onChange(e.target.value as HcasZone)}
-        className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-[#2F3432] focus:border-[#149777] focus:outline-none sm:text-sm"
+        className="mt-1.5 h-11 w-full min-w-0 max-w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-[#2F3432] focus:border-[#149777] focus:outline-none sm:text-sm"
       >
         {(Object.keys(HCAS_RULES_2026_2027) as HcasZone[]).map((zone) => (
           <option key={zone} value={zone}>
@@ -187,7 +187,7 @@ export function StudentLoanSelect({
           id="student-loan-select"
           value={plan}
           onChange={(e) => onPlanChange(e.target.value as StudentLoanPlan)}
-          className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-[#2F3432] focus:border-[#149777] focus:outline-none sm:text-sm"
+          className="mt-1.5 h-11 w-full min-w-0 max-w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-[#2F3432] focus:border-[#149777] focus:outline-none sm:text-sm"
         >
           {(Object.keys(STUDENT_LOAN_PLANS_2026_2027) as StudentLoanPlan[]).map((k) => {
             const cfg = STUDENT_LOAN_PLANS_2026_2027[k];
@@ -266,7 +266,7 @@ export function NumberField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           aria-invalid={Boolean(error)}
-          className={`h-full min-w-0 flex-1 bg-transparent font-mono text-base tabular-nums text-[#2F3432] focus:outline-none sm:text-sm ${
+          className={`h-full w-full min-w-0 flex-1 bg-transparent font-mono text-base tabular-nums text-[#2F3432] focus:outline-none sm:text-sm ${
             prefix ? 'pl-1' : 'pl-3'
           } ${suffix ? 'pr-1' : 'pr-3'}`}
         />
@@ -333,13 +333,39 @@ export function BreakdownTable({
   rows: { label: string; value: string; tone?: 'default' | 'deduction' | 'positive' | 'total' }[];
 }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <div className="w-full max-w-full overflow-hidden rounded-xl border border-slate-200 bg-white">
       <div className="border-b border-slate-200 bg-slate-50 px-3.5 py-3 sm:px-4">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600">
           {title}
         </h3>
       </div>
-      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={title}>
+
+      {/* Mobile stacked rows prevent wide values from pushing past viewport */}
+      <dl className="divide-y divide-slate-100 sm:hidden">
+        {rows.map((row) => (
+          <div
+            key={row.label}
+            className={`flex flex-col gap-0.5 px-3.5 py-2.5 text-xs ${
+              row.tone === 'total' ? 'bg-[#F3F4F6] font-semibold text-[#2F3432]' : ''
+            }`}
+          >
+            <dt className="break-words text-slate-700">{row.label}</dt>
+            <dd
+              className={`break-words font-mono tabular-nums ${
+                row.tone === 'deduction'
+                  ? 'text-slate-700'
+                  : row.tone === 'positive'
+                    ? 'font-semibold text-[#149777]'
+                    : 'font-semibold text-[#2F3432]'
+              }`}
+            >
+              {row.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="hidden overflow-x-auto sm:block" tabIndex={0} role="region" aria-label={title}>
         <table className="w-full text-left text-xs sm:text-sm">
           <caption className="sr-only">{title}</caption>
           <tbody className="divide-y divide-slate-100">
@@ -348,9 +374,9 @@ export function BreakdownTable({
                 key={row.label}
                 className={row.tone === 'total' ? 'bg-[#F3F4F6] font-semibold text-[#2F3432]' : ''}
               >
-                <td className="px-3.5 py-2.5 text-slate-700 sm:px-4 sm:py-3">{row.label}</td>
+                <td className="px-4 py-3 text-slate-700">{row.label}</td>
                 <td
-                  className={`px-3.5 py-2.5 text-right font-mono tabular-nums sm:px-4 sm:py-3 sm:whitespace-nowrap ${
+                  className={`px-4 py-3 text-right font-mono tabular-nums whitespace-nowrap ${
                     row.tone === 'deduction'
                       ? 'text-slate-700'
                       : row.tone === 'positive'

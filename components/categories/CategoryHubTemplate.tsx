@@ -19,6 +19,7 @@ import {
   canonicalUrl,
   SCHEMA_IDS,
 } from '@/lib/seo/config';
+import { resolveLatestW3cDate } from '@/lib/seo/routes';
 import type { CategoryDefinition } from '@/types/calculator';
 
 export function CategoryHubTemplate({ category }: { category: CategoryDefinition }) {
@@ -37,6 +38,10 @@ export function CategoryHubTemplate({ category }: { category: CategoryDefinition
 
   const path = `/${category.slug}/`;
   const pageUrl = canonicalUrl(path);
+  const categoryLastMod = resolveLatestW3cDate([
+    ...calculators.map((calc) => calc.lastUpdated),
+    ...relatedGuides.map((guide) => guide.lastUpdated),
+  ]);
 
   const schemaGraph = buildJsonLdGraph(
     buildWebPageNode({
@@ -44,6 +49,7 @@ export function CategoryHubTemplate({ category }: { category: CategoryDefinition
       title: category.metaTitle,
       description: category.metaDescription,
       pageType: 'CollectionPage',
+      ...(categoryLastMod ? { dateModified: categoryLastMod } : {}),
       breadcrumbId: `${pageUrl}#breadcrumb`,
       mainEntityId: `${pageUrl}#itemlist`,
       aboutId: SCHEMA_IDS.organization,
@@ -58,7 +64,7 @@ export function CategoryHubTemplate({ category }: { category: CategoryDefinition
         description: calc.shortDescription,
       })),
     }),
-    buildFaqNode(category.faqs, path)
+    ...(category.faqs.length > 0 ? [buildFaqNode(category.faqs, path)] : [])
   );
 
   return (

@@ -9,6 +9,7 @@ export type CalculatorSlug =
   | 'nhs-pay-calculator'
   | 'nhs-salary-calculator'
   | 'nhs-band-calculator'
+  | 'nhs-pay-rise-calculator'
   | 'nhs-pension-calculator'
   | 'nhs-pension-contribution-calculator'
   | 'nhs-overtime-calculator'

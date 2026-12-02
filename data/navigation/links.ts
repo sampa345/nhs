@@ -23,6 +23,7 @@ export const FOOTER_COLUMNS = [
       { label: 'NHS Pay Calculator', href: '/nhs-pay-calculator/' },
       { label: 'NHS Band Calculator', href: '/nhs-band-calculator/' },
       { label: 'NHS Salary Calculator', href: '/nhs-salary-calculator/' },
+      { label: 'NHS Pay Rise Calculator', href: '/nhs-pay-rise-calculator/' },
       { label: 'NHS Tax Calculator', href: '/nhs-tax-calculator/' },
       { label: 'National Insurance', href: '/nhs-national-insurance-calculator/' },
       { label: 'Salary Sacrifice', href: '/nhs-salary-sacrifice-calculator/' },

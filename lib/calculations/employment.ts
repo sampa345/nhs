@@ -9,6 +9,8 @@ import type { UkJurisdiction } from '@/types/payroll';
 
 export interface AnnualLeaveResult {
   tierLabel: string;
+  standardWeeklyHours: number;
+  standardDailyHours: number;
   fullTimeBaseDays: number;
   fullTimeBankHolidays: number;
   fullTimeTotalDays: number;
@@ -19,41 +21,57 @@ export interface AnnualLeaveResult {
   proRataAnnualLeaveHours: number;
   proRataBankHolidayHours: number;
   proRataTotalHours: number;
+  accruedAnnualLeaveHours: number;
+  accruedBankHolidayHours: number;
   accruedHoursForMonthsWorked: number;
+  accruedTotalDays: number;
+  longDayShifts115: number;
+  twelveHourShifts: number;
 }
 
 export function calculateAnnualLeaveEntitlement(
   yearsContinuousService: number,
   contractedWeeklyHours: number,
   jurisdiction: UkJurisdiction,
-  monthsInLeaveYear = 12
+  monthsInLeaveYear = 12,
+  bankHolidayDaysOverride?: number
 ): AnnualLeaveResult {
   const fullTimeHours = getStandardWeeklyHours(jurisdiction);
-  const dailyHours = fullTimeHours / 5; // 7.5h (37.5/5) or 7.2h (36/5)
+  const dailyHours = roundMoney(fullTimeHours / 5); // 7.5h (37.5/5) or 7.2h (36/5)
   const years = Math.max(0, yearsContinuousService);
 
   const tier =
     AFC_ANNUAL_LEAVE_TIERS.find((t) => years >= t.minYears && years <= t.maxYears) ??
     AFC_ANNUAL_LEAVE_TIERS[AFC_ANNUAL_LEAVE_TIERS.length - 1];
 
+  const bankHolidays =
+    bankHolidayDaysOverride !== undefined
+      ? Math.max(0, Math.min(15, Math.round(bankHolidayDaysOverride)))
+      : tier.bankHolidays;
+
   const fteRatio = Math.min(1, Math.max(0.05, contractedWeeklyHours / fullTimeHours));
-  const fullTimeTotalDays = tier.baseDays + tier.bankHolidays;
+  const fullTimeTotalDays = tier.baseDays + bankHolidays;
 
   const proRataAnnualLeaveHours = roundMoney(tier.baseDays * dailyHours * fteRatio);
-  const proRataBankHolidayHours = roundMoney(tier.bankHolidays * dailyHours * fteRatio);
+  const proRataBankHolidayHours = roundMoney(bankHolidays * dailyHours * fteRatio);
   const proRataTotalHours = roundMoney(proRataAnnualLeaveHours + proRataBankHolidayHours);
 
   const proRataAnnualLeaveDays = roundMoney(tier.baseDays * fteRatio);
-  const proRataBankHolidayDays = roundMoney(tier.bankHolidays * fteRatio);
+  const proRataBankHolidayDays = roundMoney(bankHolidays * fteRatio);
   const proRataTotalDays = roundMoney(proRataAnnualLeaveDays + proRataBankHolidayDays);
 
   const fractionOfYear = Math.min(12, Math.max(1, monthsInLeaveYear)) / 12;
+  const accruedAnnualLeaveHours = roundMoney(proRataAnnualLeaveHours * fractionOfYear);
+  const accruedBankHolidayHours = roundMoney(proRataBankHolidayHours * fractionOfYear);
   const accruedHoursForMonthsWorked = roundMoney(proRataTotalHours * fractionOfYear);
+  const accruedTotalDays = roundMoney(proRataTotalDays * fractionOfYear);
 
   return {
     tierLabel: tier.label,
+    standardWeeklyHours: fullTimeHours,
+    standardDailyHours: dailyHours,
     fullTimeBaseDays: tier.baseDays,
-    fullTimeBankHolidays: tier.bankHolidays,
+    fullTimeBankHolidays: bankHolidays,
     fullTimeTotalDays,
     fteRatio: roundMoney(fteRatio),
     proRataAnnualLeaveDays,
@@ -62,7 +80,12 @@ export function calculateAnnualLeaveEntitlement(
     proRataAnnualLeaveHours,
     proRataBankHolidayHours,
     proRataTotalHours,
+    accruedAnnualLeaveHours,
+    accruedBankHolidayHours,
     accruedHoursForMonthsWorked,
+    accruedTotalDays,
+    longDayShifts115: roundMoney(accruedHoursForMonthsWorked / 11.5),
+    twelveHourShifts: roundMoney(accruedHoursForMonthsWorked / 12),
   };
 }
 

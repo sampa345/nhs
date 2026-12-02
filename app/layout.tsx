@@ -74,7 +74,12 @@ export const metadata: Metadata = {
     title: 'NHS Staff Calculator | Free UK NHS Pay, Pension & Tax Calculators',
     description:
       'Calculate your NHS take-home pay, pension contributions, overtime, shift payments, and employment entitlements for 2026/2027.',
-    images: [`${SITE_CONFIG.domain}${DEFAULT_OG_IMAGE.url}`],
+    images: [
+      {
+        url: `${SITE_CONFIG.domain}${DEFAULT_OG_IMAGE.url}`,
+        alt: DEFAULT_OG_IMAGE.alt,
+      },
+    ],
   },
 };
 

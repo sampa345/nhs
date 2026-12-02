@@ -8,6 +8,7 @@ import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { AdSlot } from '@/components/shared/AdSlot';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { DynamicIcon } from '@/components/shared/IconMap';
+import { ResponsiveDataTable } from '@/components/shared/ResponsiveDataTable';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildBlogPostingNode,
@@ -145,43 +146,11 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
               ))}
 
               {sec.table && (
-                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                  <div className="border-b border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-600 sm:px-4">
-                    {sec.table.caption}
-                  </div>
-                  <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={sec.table.caption}>
-                    <table className="w-full text-left text-xs sm:text-sm">
-                      <caption className="sr-only">{sec.table.caption}</caption>
-                      <thead className="border-b border-slate-200 bg-white text-slate-600">
-                        <tr>
-                          {sec.table.headers.map((h) => (
-                            <th key={h} scope="col" className="px-3.5 py-2.5 font-semibold whitespace-nowrap sm:px-4 sm:py-3">
-                              {h}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100">
-                        {sec.table.rows.map((row) => (
-                          <tr key={row.join('-')}>
-                            {row.map((cell, cIdx) => (
-                              <td
-                                key={`${cell}-${cIdx}`}
-                                className={`px-3.5 py-2.5 whitespace-nowrap sm:px-4 sm:py-3 ${
-                                  cIdx === 0
-                                    ? 'font-semibold text-[#2F3432]'
-                                    : 'font-mono tabular-nums text-slate-700'
-                                }`}
-                              >
-                                {cell}
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
+                <ResponsiveDataTable
+                  caption={sec.table.caption}
+                  headers={sec.table.headers}
+                  rows={sec.table.rows}
+                />
               )}
 
               {idx === 0 && <AdSlot placement="in-article" />}
@@ -196,7 +165,7 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
             <p className="mt-2 text-sm text-slate-600">{article.exampleBox.summary}</p>
             <ul className="mt-4 space-y-2 text-sm text-slate-700">
               {article.exampleBox.steps.map((step) => (
-                <li key={step} className="font-mono text-xs sm:text-sm tabular-nums">
+                <li key={step} className="break-words font-mono text-xs sm:text-sm tabular-nums">
                   • {step}
                 </li>
               ))}

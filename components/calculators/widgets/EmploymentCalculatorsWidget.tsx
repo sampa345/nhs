@@ -26,6 +26,7 @@ export function EmploymentCalculatorsWidget({ slug }: { slug: string }) {
   const [yearsServiceStr, setYearsServiceStr] = useState<string>('6');
   const [weeklyHoursStr, setWeeklyHoursStr] = useState<string>('37.5');
   const [monthsWorkedStr, setMonthsWorkedStr] = useState<string>('12');
+  const [bankHolidayDays, setBankHolidayDays] = useState<number>(8);
   const [annualSalaryStr, setAnnualSalaryStr] = useState<string>('36000');
   const [sickBand, setSickBand] = useState<'year-1' | 'year-2' | 'year-3' | 'year-4-5' | 'year-5-plus'>('year-3');
   const [absenceWeeksStr, setAbsenceWeeksStr] = useState<string>('16');
@@ -54,6 +55,7 @@ export function EmploymentCalculatorsWidget({ slug }: { slug: string }) {
     setYearsServiceStr('6');
     setWeeklyHoursStr('37.5');
     setMonthsWorkedStr('12');
+    setBankHolidayDays(8);
     setAnnualSalaryStr('36000');
     setSickBand('year-3');
     setAbsenceWeeksStr('16');
@@ -70,37 +72,66 @@ export function EmploymentCalculatorsWidget({ slug }: { slug: string }) {
       yearsVal.value,
       hoursVal.value,
       jurisdiction,
-      monthsVal.value
+      monthsVal.value,
+      bankHolidayDays
     );
+
+    const isMidYear = monthsVal.value < 12;
 
     return (
       <CalculatorCardLayout
-        title="NHS Annual Leave Entitlement Calculator"
+        title="NHS Annual Leave Calculator (Days & Hours)"
         onReset={handleReset}
         results={
           <>
             <KpiGrid
               items={[
                 {
-                  label: 'Total Annual Leave + Bank Holiday Hours',
-                  value: `${leave.proRataTotalHours} hrs`,
-                  sublabel: `${leave.proRataTotalDays} standard days (${(leave.fteRatio * 100).toFixed(1)}% WTE)`,
+                  label: isMidYear ? `Accrued Leave (${monthsVal.value} Months)` : 'Total Annual Leave + Bank Holiday Hours',
+                  value: `${isMidYear ? leave.accruedHoursForMonthsWorked : leave.proRataTotalHours} hrs`,
+                  sublabel: `${isMidYear ? leave.accruedTotalDays : leave.proRataTotalDays} standard days (${(leave.fteRatio * 100).toFixed(1)}% WTE)`,
                   highlight: true,
                 },
                 {
-                  label: 'Mid-Year Pro-Rata Accrual',
-                  value: `${leave.accruedHoursForMonthsWorked} hrs`,
-                  sublabel: `For ${monthsVal.value} months in current leave year`,
+                  label: 'Full-Year Pro-Rata Leave Pot',
+                  value: `${leave.proRataTotalHours} hrs`,
+                  sublabel: `≈ ${leave.longDayShifts115} × 11.5h shifts (or ${leave.twelveHourShifts} × 12h shifts)`,
                 },
               ]}
             />
             <BreakdownTable
               title={`Section 13 Entitlement — ${leave.tierLabel}`}
               rows={[
-                { label: 'Full-Time Base Leave + Bank Holidays', value: `${leave.fullTimeBaseDays} + ${leave.fullTimeBankHolidays} days` },
-                { label: 'Pro-Rata Core Annual Leave Hours', value: `${leave.proRataAnnualLeaveHours} hrs (${leave.proRataAnnualLeaveDays} days)` },
-                { label: 'Pro-Rata Bank Holiday Hours', value: `${leave.proRataBankHolidayHours} hrs (${leave.proRataBankHolidayDays} days)` },
-                { label: 'Total Pro-Rata Leave Pot', value: `${leave.proRataTotalHours} hrs`, tone: 'total' },
+                {
+                  label: `Nation Standard Day (${leave.standardWeeklyHours}h/wk ÷ 5)`,
+                  value: `${leave.standardDailyHours} hrs / day`,
+                },
+                {
+                  label: 'Full-Time Base Leave + Public Holidays',
+                  value: `${leave.fullTimeBaseDays} + ${leave.fullTimeBankHolidays} = ${leave.fullTimeTotalDays} days`,
+                },
+                {
+                  label: 'Pro-Rata Core Annual Leave',
+                  value: `${leave.proRataAnnualLeaveHours} hrs (${leave.proRataAnnualLeaveDays} days)`,
+                },
+                {
+                  label: 'Pro-Rata Bank / Public Holidays',
+                  value: `${leave.proRataBankHolidayHours} hrs (${leave.proRataBankHolidayDays} days)`,
+                },
+                ...(isMidYear
+                  ? [
+                      {
+                        label: `Mid-Year Accrual (${monthsVal.value}/12 Months)`,
+                        value: `${leave.accruedHoursForMonthsWorked} hrs (${leave.accruedTotalDays} days)`,
+                        tone: 'positive' as const,
+                      },
+                    ]
+                  : []),
+                {
+                  label: isMidYear ? 'Full-Year Pro-Rata Total' : 'Total Pro-Rata Leave Pot',
+                  value: `${leave.proRataTotalHours} hrs (${leave.proRataTotalDays} days)`,
+                  tone: 'total',
+                },
               ]}
             />
           </>
@@ -109,10 +140,11 @@ export function EmploymentCalculatorsWidget({ slug }: { slug: string }) {
         <JurisdictionSelect value={jurisdiction} onChange={handleJurisdictionChange} />
         <NumberField
           id="leave-service-years"
-          label="Continuous NHS Reckonable Service"
+          label="Continuous / Reckonable NHS Service"
           suffix="years"
           value={yearsServiceStr}
           onChange={setYearsServiceStr}
+          helperText="0–4 yrs = 27 days | 5–9 yrs = 29 days | 10+ yrs = 33 days."
           error={yearsVal.error}
         />
         <NumberField
@@ -123,8 +155,28 @@ export function EmploymentCalculatorsWidget({ slug }: { slug: string }) {
           onChange={setWeeklyHoursStr}
           min={1}
           max={standardHours}
+          helperText={
+            jurisdiction === 'scotland'
+              ? 'NHS Scotland uses a 36.0h full-time week (7.2h/day).'
+              : 'England, Wales & NI use a 37.5h full-time week (7.5h/day).'
+          }
           error={hoursVal.error}
         />
+        <div>
+          <label htmlFor="leave-bank-holidays" className="block text-xs font-semibold text-[#2F3432]">
+            Bank / General Public Holidays in Leave Year
+          </label>
+          <select
+            id="leave-bank-holidays"
+            value={bankHolidayDays}
+            onChange={(e) => setBankHolidayDays(Number(e.target.value))}
+            className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-[#2F3432] focus:border-[#149777] focus:outline-none sm:text-sm"
+          >
+            <option value={8}>8 days (Standard England, Wales &amp; Scotland AfC)</option>
+            <option value={9}>9 days (Selected Scottish Health Boards / extra BH)</option>
+            <option value={10}>10 days (Northern Ireland HSC / Local Board)</option>
+          </select>
+        </div>
         <NumberField
           id="leave-months"
           label="Months Worked in Leave Year (1–12)"
@@ -133,6 +185,7 @@ export function EmploymentCalculatorsWidget({ slug }: { slug: string }) {
           onChange={setMonthsWorkedStr}
           min={1}
           max={12}
+          helperText="Leave year runs 1 April – 31 March."
           error={monthsVal.error}
         />
       </CalculatorCardLayout>

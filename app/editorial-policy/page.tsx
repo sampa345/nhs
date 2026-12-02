@@ -14,6 +14,12 @@ export const metadata = buildPageMetadata({
   description:
     'How NHSStaffCalculator.co.uk verifies 2026/2027 NHS pay scales, UK tax thresholds, NHSBSA/SPPA pension tiers, and educational articles.',
   path: '/editorial-policy/',
+  image: {
+    url: '/images/og/editorial-policy.webp',
+    alt: 'Editorial Policy & Data Verification — NHS Staff Calculator',
+    width: 1200,
+    height: 630,
+  },
 });
 
 export default function EditorialPolicyPage() {

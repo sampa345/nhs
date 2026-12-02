@@ -24,12 +24,21 @@ export function resolveAbsoluteAssetUrl(url: string): string {
 }
 
 export function buildOrganizationNode(): SchemaNode {
+  const logoUrl = resolveAbsoluteAssetUrl('/android-chrome-512x512.png');
   return {
     '@type': 'Organization',
     '@id': SCHEMA_IDS.organization,
     name: SITE_CONFIG.name,
     url: `${SITE_CONFIG.domain}/`,
-    logo: resolveAbsoluteAssetUrl('/android-chrome-512x512.png'),
+    logo: {
+      '@type': 'ImageObject',
+      '@id': `${SITE_CONFIG.domain}/#logo`,
+      url: logoUrl,
+      contentUrl: logoUrl,
+      width: 512,
+      height: 512,
+      caption: SITE_CONFIG.name,
+    },
     description:
       'Independent UK NHS salary, pension, shift enhancement, leave, and tax calculator platform. Not affiliated with or endorsed by the NHS.',
     email: SITE_CONFIG.email,
@@ -67,6 +76,7 @@ export function buildWebPageNode({
   breadcrumbId,
   mainEntityId,
   aboutId,
+  primaryImage,
 }: {
   path: string;
   title: string;
@@ -76,6 +86,12 @@ export function buildWebPageNode({
   breadcrumbId?: string;
   mainEntityId?: string;
   aboutId?: string;
+  primaryImage?: {
+    url: string;
+    alt?: string;
+    width?: number;
+    height?: number;
+  };
 }): SchemaNode {
   const url = canonicalUrl(path);
   return {
@@ -87,9 +103,23 @@ export function buildWebPageNode({
     isPartOf: {
       '@id': SCHEMA_IDS.website,
     },
+    publisher: {
+      '@id': SCHEMA_IDS.organization,
+    },
     ...(aboutId ? { about: { '@id': aboutId } } : {}),
     ...(mainEntityId ? { mainEntity: { '@id': mainEntityId } } : {}),
     ...(breadcrumbId ? { breadcrumb: { '@id': breadcrumbId } } : {}),
+    ...(primaryImage
+      ? {
+          primaryImageOfPage: {
+            '@type': 'ImageObject',
+            url: resolveAbsoluteAssetUrl(primaryImage.url),
+            ...(primaryImage.width ? { width: primaryImage.width } : {}),
+            ...(primaryImage.height ? { height: primaryImage.height } : {}),
+            ...(primaryImage.alt ? { caption: primaryImage.alt } : {}),
+          },
+        }
+      : {}),
     ...(dateModified ? { dateModified } : {}),
     inLanguage: 'en-GB',
   };
@@ -139,11 +169,15 @@ export function buildWebApplicationNode({
   name,
   description,
   dateModified,
+  applicationCategory = 'FinanceApplication',
+  applicationSubCategory,
 }: {
   path: string;
   name: string;
   description: string;
   dateModified?: string;
+  applicationCategory?: 'FinanceApplication' | 'UtilitiesApplication';
+  applicationSubCategory?: string;
 }): SchemaNode {
   const url = canonicalUrl(path);
   return {
@@ -152,7 +186,14 @@ export function buildWebApplicationNode({
     name,
     url,
     description,
-    applicationCategory: 'FinanceApplication',
+    mainEntityOfPage: {
+      '@id': `${url}#webpage`,
+    },
+    isPartOf: {
+      '@id': SCHEMA_IDS.website,
+    },
+    applicationCategory,
+    ...(applicationSubCategory ? { applicationSubCategory } : {}),
     operatingSystem: 'All',
     browserRequirements: 'Requires JavaScript',
     isAccessibleForFree: true,
@@ -160,6 +201,13 @@ export function buildWebApplicationNode({
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'GBP',
+      availability: 'https://schema.org/OnlineOnly',
+    },
+    creator: {
+      '@id': SCHEMA_IDS.organization,
+    },
+    publisher: {
+      '@id': SCHEMA_IDS.organization,
     },
     provider: {
       '@id': SCHEMA_IDS.organization,
@@ -262,6 +310,7 @@ export function buildBlogPostingNode({
   return {
     '@type': 'BlogPosting',
     '@id': `${url}#blogposting`,
+    url,
     mainEntityOfPage: {
       '@id': `${url}#webpage`,
     },
@@ -301,6 +350,10 @@ export function buildFaqNode(faqs: FaqItem[], path: string): SchemaNode {
   return {
     '@type': 'FAQPage',
     '@id': `${url}#faq`,
+    isPartOf: {
+      '@id': `${url}#webpage`,
+    },
+    inLanguage: 'en-GB',
     mainEntity: faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question,

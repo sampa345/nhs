@@ -15,6 +15,12 @@ export const metadata = buildPageMetadata({
   description:
     'Terms and Conditions governing use of the free UK NHS salary, pension, and employment calculators on NHSStaffCalculator.co.uk.',
   path: '/terms-and-conditions/',
+  image: {
+    url: '/images/og/terms-and-conditions.webp',
+    alt: 'Terms and Conditions — NHS Staff Calculator',
+    width: 1200,
+    height: 630,
+  },
 });
 
 export default function TermsPage() {

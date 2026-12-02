@@ -5,10 +5,10 @@ import { canonicalUrl, normalizeTrailingSlash, SITE_CONFIG } from './constants';
 export { canonicalUrl, normalizeTrailingSlash, SITE_CONFIG };
 
 export const DEFAULT_OG_IMAGE = {
-  url: '/images/guides/nhs-pay-bands-explained-2026-2027.jpg',
-  alt: 'NHS Staff Calculator — 2026/2027 UK NHS Pay, Pension, Shift & Tax Calculators',
-  width: 1376,
-  height: 768,
+  url: '/images/og/home.webp',
+  alt: 'Free NHS Pay & Salary Calculators (2026/2027) — NHS Staff Calculator',
+  width: 1200,
+  height: 630,
 } as const;
 
 export function buildPageMetadata({
@@ -68,7 +68,12 @@ export function buildPageMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: [resolvedImageUrl],
+      images: [
+        {
+          url: resolvedImageUrl,
+          alt: selectedImage.alt,
+        },
+      ],
     },
     robots: {
       index: true,

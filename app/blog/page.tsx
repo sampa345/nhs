@@ -15,6 +15,7 @@ import {
   buildWebPageNode,
   canonicalUrl,
 } from '@/lib/seo/config';
+import { resolveLatestW3cDate } from '@/lib/seo/routes';
 
 export const metadata = buildPageMetadata({
   title: 'NHS Pay, Pension & Shift Guides (2026/2027) | NHS Staff Calculator',
@@ -22,10 +23,10 @@ export const metadata = buildPageMetadata({
     'In-depth UK NHS pay guides explaining 2026/2027 Agenda for Change bands, NHSBSA & SPPA pension tiers, unsocial hours enhancements, and overtime rates.',
   path: '/blog/',
   image: {
-    url: '/images/guides/nhs-pay-bands-explained-2026-2027.jpg',
-    alt: 'UK NHS pay, pension, and shift guides overview image',
-    width: 1376,
-    height: 768,
+    url: '/images/og/blog.webp',
+    alt: 'NHS Pay, Pension & Shift Guides (2026/2027) — NHS Staff Calculator',
+    width: 1200,
+    height: 630,
   },
 });
 
@@ -37,6 +38,7 @@ export default function BlogHubPage() {
 
   const path = '/blog/';
   const pageUrl = canonicalUrl(path);
+  const blogIndexLastMod = resolveLatestW3cDate(BLOG_ARTICLES.map((article) => article.lastUpdated));
 
   const schemaGraph = buildJsonLdGraph(
     buildWebPageNode({
@@ -45,8 +47,15 @@ export default function BlogHubPage() {
       description:
         'In-depth UK NHS pay guides explaining 2026/2027 Agenda for Change bands, NHSBSA & SPPA pension tiers, unsocial hours enhancements, and overtime rates.',
       pageType: 'CollectionPage',
+      ...(blogIndexLastMod ? { dateModified: blogIndexLastMod } : {}),
       breadcrumbId: `${pageUrl}#breadcrumb`,
       mainEntityId: `${pageUrl}#blog`,
+      primaryImage: {
+        url: '/images/guides/nhs-pay-bands-explained-2026-2027.jpg',
+        alt: 'UK NHS pay, pension, and shift guides overview image',
+        width: 1376,
+        height: 768,
+      },
     }),
     buildBlogNode({
       path,

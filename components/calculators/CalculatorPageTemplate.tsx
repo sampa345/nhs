@@ -10,6 +10,7 @@ import { AdSlot } from '@/components/shared/AdSlot';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { ExpandableIntro } from '@/components/shared/ExpandableIntro';
 import { DynamicIcon } from '@/components/shared/IconMap';
+import { ResponsiveDataTable } from '@/components/shared/ResponsiveDataTable';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildBreadcrumbNode,
@@ -54,8 +55,11 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
       name: calc.title,
       description: calc.metaDescription,
       dateModified: calc.lastUpdated,
+      applicationCategory:
+        calc.slug === 'nhs-annual-leave-calculator' ? 'UtilitiesApplication' : 'FinanceApplication',
+      ...(category ? { applicationSubCategory: category.title } : {}),
     }),
-    buildFaqNode(calc.faqs, path)
+    ...(calc.faqs.length > 0 ? [buildFaqNode(calc.faqs, path)] : [])
   );
 
   return (
@@ -137,48 +141,16 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
                   {p}
                 </p>
               ))}
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                <div className="border-b border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-600 sm:px-4">
-                  {calc.referenceTable.caption}
-                </div>
-                <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={calc.referenceTable.caption}>
-                  <table className="w-full text-left text-xs sm:text-sm">
-                    <caption className="sr-only">{calc.referenceTable.caption}</caption>
-                    <thead className="border-b border-slate-200 bg-white text-slate-600">
-                      <tr>
-                        {calc.referenceTable.headers.map((h) => (
-                          <th key={h} scope="col" className="px-3.5 py-2.5 font-semibold whitespace-nowrap sm:px-4 sm:py-3">
-                            {h}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {calc.referenceTable.rows.map((row) => (
-                        <tr key={row.join('-')}>
-                          {row.map((cell, cIdx) => (
-                            <td
-                              key={`${cell}-${cIdx}`}
-                              className={`px-3.5 py-2.5 whitespace-nowrap sm:px-4 sm:py-3 ${
-                                cIdx === 0
-                                  ? 'font-semibold text-[#2F3432]'
-                                  : 'font-mono tabular-nums text-slate-700'
-                              }`}
-                            >
-                              {cell}
-                            </td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+              <ResponsiveDataTable
+                caption={calc.referenceTable.caption}
+                headers={calc.referenceTable.headers}
+                rows={calc.referenceTable.rows}
+              />
               {calc.referenceTableLink && (
                 <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
                   <Link href={calc.referenceTableLink.href} className="inline-flex items-center gap-1.5 font-semibold text-[#0074BA] hover:underline">
                     <span>{calc.referenceTableLink.label}</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </Link>
                 </p>
               )}
@@ -280,65 +252,11 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
                 </p>
               ))}
               {calc.payRiseSection.table && (
-                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                  <div className="border-b border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-600 sm:px-4">
-                    {calc.payRiseSection.table.caption}
-                  </div>
-                  <div className="divide-y divide-slate-100 sm:hidden">
-                    {calc.payRiseSection.table.rows.map((row) => (
-                      <div key={row.join('-')} className="space-y-2 p-3.5">
-                        <p className="text-sm font-semibold text-[#2F3432]">{row[0]}</p>
-                        <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
-                          {calc.payRiseSection!.table!.headers.slice(1).map((header, hIdx) => (
-                            <div key={header} className="flex flex-col">
-                              <dt className="text-slate-500">{header}</dt>
-                              <dd className="font-mono font-semibold tabular-nums text-[#2F3432]">
-                                {row[hIdx + 1] ?? '—'}
-                              </dd>
-                            </div>
-                          ))}
-                        </dl>
-                      </div>
-                    ))}
-                  </div>
-                  <div
-                    className="hidden overflow-x-auto sm:block"
-                    tabIndex={0}
-                    role="region"
-                    aria-label={calc.payRiseSection.table.caption}
-                  >
-                    <table className="w-full text-left text-xs sm:text-sm">
-                      <caption className="sr-only">{calc.payRiseSection.table.caption}</caption>
-                      <thead className="border-b border-slate-200 bg-white text-slate-600">
-                        <tr>
-                          {calc.payRiseSection.table.headers.map((h) => (
-                            <th key={h} scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">
-                              {h}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100">
-                        {calc.payRiseSection.table.rows.map((row) => (
-                          <tr key={row.join('-')}>
-                            {row.map((cell, cIdx) => (
-                              <td
-                                key={`${cell}-${cIdx}`}
-                                className={`px-4 py-3 whitespace-nowrap ${
-                                  cIdx === 0
-                                    ? 'font-semibold text-[#2F3432]'
-                                    : 'font-mono tabular-nums text-slate-700'
-                                }`}
-                              >
-                                {cell}
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
+                <ResponsiveDataTable
+                  caption={calc.payRiseSection.table.caption}
+                  headers={calc.payRiseSection.table.headers}
+                  rows={calc.payRiseSection.table.rows}
+                />
               )}
               {calc.payRiseSection.subsections && calc.payRiseSection.subsections.length > 0 && (
                 <div className="space-y-5 pt-1">
@@ -384,67 +302,11 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
                 </p>
               ))}
               {section.table && (
-                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                  <div className="border-b border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-600 sm:px-4">
-                    {section.table.caption}
-                  </div>
-                  {/* Mobile-friendly stacked card summary */}
-                  <div className="divide-y divide-slate-100 sm:hidden">
-                    {section.table.rows.map((row) => (
-                      <div key={row.join('-')} className="space-y-2 p-3.5">
-                        <p className="text-sm font-semibold text-[#2F3432]">{row[0]}</p>
-                        <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
-                          {section.table!.headers.slice(1).map((header, hIdx) => (
-                            <div key={header} className="flex flex-col">
-                              <dt className="text-slate-500">{header}</dt>
-                              <dd className="font-mono font-semibold tabular-nums text-[#2F3432]">
-                                {row[hIdx + 1] ?? '—'}
-                              </dd>
-                            </div>
-                          ))}
-                        </dl>
-                      </div>
-                    ))}
-                  </div>
-                  {/* Tablet & desktop tabular view */}
-                  <div
-                    className="hidden overflow-x-auto sm:block"
-                    tabIndex={0}
-                    role="region"
-                    aria-label={section.table.caption}
-                  >
-                    <table className="w-full text-left text-xs sm:text-sm">
-                      <caption className="sr-only">{section.table.caption}</caption>
-                      <thead className="border-b border-slate-200 bg-white text-slate-600">
-                        <tr>
-                          {section.table.headers.map((h) => (
-                            <th key={h} scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">
-                              {h}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100">
-                        {section.table.rows.map((row) => (
-                          <tr key={row.join('-')}>
-                            {row.map((cell, cIdx) => (
-                              <td
-                                key={`${cell}-${cIdx}`}
-                                className={`px-4 py-3 whitespace-nowrap ${
-                                  cIdx === 0
-                                    ? 'font-semibold text-[#2F3432]'
-                                    : 'font-mono tabular-nums text-slate-700'
-                                }`}
-                              >
-                                {cell}
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
+                <ResponsiveDataTable
+                  caption={section.table.caption}
+                  headers={section.table.headers}
+                  rows={section.table.rows}
+                />
               )}
               {section.subsections && section.subsections.length > 0 && (
                 <div className="space-y-5 pt-1">
@@ -494,43 +356,11 @@ export function CalculatorPageTemplate({ calc }: { calc: CalculatorDefinition })
               {calc.payrollContext}
             </p>
             {!calc.referenceTableHeading && calc.referenceTable && (
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                <div className="border-b border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-600 sm:px-4">
-                  {calc.referenceTable.caption}
-                </div>
-                <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={calc.referenceTable.caption}>
-                  <table className="w-full text-left text-xs sm:text-sm">
-                    <caption className="sr-only">{calc.referenceTable.caption}</caption>
-                    <thead className="border-b border-slate-200 bg-white text-slate-600">
-                      <tr>
-                        {calc.referenceTable.headers.map((h) => (
-                          <th key={h} scope="col" className="px-3.5 py-2.5 font-semibold whitespace-nowrap sm:px-4 sm:py-3">
-                            {h}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {calc.referenceTable.rows.map((row) => (
-                        <tr key={row.join('-')}>
-                          {row.map((cell, cIdx) => (
-                            <td
-                              key={`${cell}-${cIdx}`}
-                              className={`px-3.5 py-2.5 whitespace-nowrap sm:px-4 sm:py-3 ${
-                                cIdx === 0
-                                  ? 'font-semibold text-[#2F3432]'
-                                  : 'font-mono tabular-nums text-slate-700'
-                              }`}
-                            >
-                              {cell}
-                            </td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+              <ResponsiveDataTable
+                caption={calc.referenceTable.caption}
+                headers={calc.referenceTable.headers}
+                rows={calc.referenceTable.rows}
+              />
             )}
           </section>
 

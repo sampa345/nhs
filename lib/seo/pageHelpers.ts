@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getCalculatorBySlug } from '@/data/calculators';
 import { getCategoryBySlug } from '@/data/categories';
-import { getBlogArticleBySlug } from '@/data/articles';
 import { buildPageMetadata } from '@/lib/seo/config';
 import type { CalculatorSlug, CategorySlug } from '@/types/calculator';
 
@@ -12,6 +11,12 @@ export function createCategoryMetadata(slug: CategorySlug) {
     title: cat.metaTitle,
     description: cat.metaDescription,
     path: `/${cat.slug}/`,
+    image: {
+      url: `/images/og/${cat.slug}.webp`,
+      alt: `${cat.title} — Free 2026/2027 UK NHS Calculator Hub`,
+      width: 1200,
+      height: 630,
+    },
   });
 }
 
@@ -24,22 +29,17 @@ export function requireCategory(slug: CategorySlug) {
 export function createCalculatorMetadata(slug: CalculatorSlug) {
   const calc = getCalculatorBySlug(slug);
   if (!calc) return {};
-  const primaryGuide = calc.relatedGuides[0] ? getBlogArticleBySlug(calc.relatedGuides[0]) : undefined;
   return buildPageMetadata({
     title: calc.metaTitle,
     description: calc.metaDescription,
     path: `/${calc.slug}/`,
     absoluteTitle: true,
-    ...(primaryGuide
-      ? {
-          image: {
-            url: primaryGuide.featuredImage.src,
-            alt: calc.metaTitle,
-            width: primaryGuide.featuredImage.width,
-            height: primaryGuide.featuredImage.height,
-          },
-        }
-      : {}),
+    image: {
+      url: `/images/og/${calc.slug}.webp`,
+      alt: `${calc.title} (2026/2027) — NHS Staff Calculator`,
+      width: 1200,
+      height: 630,
+    },
   });
 }
 

@@ -17,6 +17,12 @@ export const metadata = buildPageMetadata({
   description:
     'Contact NHSStaffCalculator.co.uk with feedback on our 2026/2027 NHS calculators, dataset corrections, or accessibility suggestions.',
   path: '/contact/',
+  image: {
+    url: '/images/og/contact.webp',
+    alt: 'Contact NHS Staff Calculator — Feedback & Dataset Corrections',
+    width: 1200,
+    height: 630,
+  },
 });
 
 export default function ContactPage() {
