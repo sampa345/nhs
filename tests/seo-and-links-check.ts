@@ -179,7 +179,7 @@ const rootGraph = buildJsonLdGraph(buildOrganizationNode(), buildWebsiteNode());
 assertValidGraph('RootLayout', rootGraph, ['Organization', 'WebSite']);
 assert.equal(rootGraph['@graph'][0]['@id'], SCHEMA_IDS.organization);
 assert.equal(rootGraph['@graph'][1]['@id'], SCHEMA_IDS.website);
-assert.equal(rootGraph['@graph'][1].alternateName, 'NHSStaffCalculator.co.uk');
+assert.equal(rootGraph['@graph'][1].alternateName, 'NHSStaffCalculators.co.uk');
 assert.equal(
   (rootGraph['@graph'][0].logo as Record<string, unknown>)['@type'],
   'ImageObject',
@@ -485,7 +485,7 @@ for (const page of [
 }
 
 // 6. Centralized Route Registry & XML Sitemap Validation
-assert.equal(SITE_CONFIG.domain, 'https://nhsstaffcalculator.co.uk', 'SITE_CONFIG.domain must be lowercase');
+assert.equal(SITE_CONFIG.domain, 'https://nhsstaffcalculators.co.uk', 'SITE_CONFIG.domain must be lowercase');
 const routeEntries = getSitemapRouteEntries();
 const sitemapEntries = sitemap();
 
@@ -499,7 +499,7 @@ for (const entry of sitemapEntries) {
 
   const parsed = new URL(entry.url);
   assert.equal(parsed.protocol, 'https:', `Sitemap URL must use HTTPS: ${entry.url}`);
-  assert.equal(parsed.hostname, 'nhsstaffcalculator.co.uk', `Sitemap URL must use lowercase domain: ${entry.url}`);
+  assert.equal(parsed.hostname, 'nhsstaffcalculators.co.uk', `Sitemap URL must use lowercase domain: ${entry.url}`);
   assert.ok(parsed.pathname.endsWith('/'), `Sitemap URL must preserve trailing slash: ${entry.url}`);
   assert.ok(validPaths.has(parsed.pathname), `Sitemap URL path missing from centralized registry: ${parsed.pathname}`);
 

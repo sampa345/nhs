@@ -17,7 +17,7 @@ import { formatDisplayDate } from '@/lib/utils';
 export const metadata = buildPageMetadata({
   title: 'Contact Us | NHS Staff Calculator',
   description:
-    'Contact NHSStaffCalculator.co.uk with feedback on our 2026/2027 NHS calculators, dataset corrections, or accessibility suggestions.',
+    'Contact NHSStaffCalculators.co.uk with feedback on our 2026/2027 NHS calculators, dataset corrections, or accessibility suggestions.',
   path: '/contact/',
   absoluteTitle: true,
   image: {
@@ -41,7 +41,7 @@ export default function ContactPage() {
       path,
       title: 'Contact Us | NHS Staff Calculator',
       description:
-        'Contact NHSStaffCalculator.co.uk with feedback on our 2026/2027 NHS calculators, dataset corrections, or accessibility suggestions.',
+        'Contact NHSStaffCalculators.co.uk with feedback on our 2026/2027 NHS calculators, dataset corrections, or accessibility suggestions.',
       pageType: 'ContactPage',
       dateModified: GOVERNANCE_CONTENT_DATES[path],
       breadcrumbId: `${pageUrl}#breadcrumb`,

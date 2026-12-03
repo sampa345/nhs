@@ -47,7 +47,7 @@ export function SiteFooter() {
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-slate-300 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <p>
-              © {new Date().getFullYear()} NHSStaffCalculator.co.uk. Independent UK payroll &amp; employment reference tool.
+              © {new Date().getFullYear()} NHSStaffCalculators.co.uk. Independent UK payroll &amp; employment reference tool.
             </p>
             <Link
               href="/cookie-policy/"

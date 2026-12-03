@@ -14,7 +14,7 @@ import { formatDisplayDate } from '@/lib/utils';
 export const metadata = buildPageMetadata({
   title: 'Terms and Conditions | NHS Staff Calculator',
   description:
-    'Terms and Conditions governing use of the free UK NHS salary, pension, and employment calculators on NHSStaffCalculator.co.uk.',
+    'Terms and Conditions governing use of the free UK NHS salary, pension, and employment calculators on NHSStaffCalculators.co.uk.',
   path: '/terms-and-conditions/',
   absoluteTitle: true,
   image: {
@@ -38,7 +38,7 @@ export default function TermsPage() {
       path,
       title: 'Terms and Conditions | NHS Staff Calculator',
       description:
-        'Terms and Conditions governing use of the free UK NHS salary, pension, and employment calculators on NHSStaffCalculator.co.uk.',
+        'Terms and Conditions governing use of the free UK NHS salary, pension, and employment calculators on NHSStaffCalculators.co.uk.',
       pageType: 'WebPage',
       dateModified: GOVERNANCE_CONTENT_DATES[path],
       breadcrumbId: `${pageUrl}#breadcrumb`,
@@ -87,7 +87,7 @@ export default function TermsPage() {
         <section>
           <h2 className="font-display text-lg font-bold text-[#2F3432]">4. Limitation of Liability</h2>
           <p className="mt-2">
-            While we take reasonable care to keep 2026/2027 datasets accurate and up to date, NHSStaffCalculator.co.uk accepts no liability for financial decisions or losses arising from reliance on estimated calculator outputs.
+            While we take reasonable care to keep 2026/2027 datasets accurate and up to date, NHSStaffCalculators.co.uk accepts no liability for financial decisions or losses arising from reliance on estimated calculator outputs.
           </p>
         </section>
       </div>

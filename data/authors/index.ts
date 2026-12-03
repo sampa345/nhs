@@ -38,7 +38,7 @@ export const EDITORIAL_TEAM_AUTHOR: AuthorProfile = {
     'Editorial independence: NHS Staff Calculator is not affiliated with the NHS, and advertising never influences calculation methodology or editorial explanations.',
   ],
   independentReviewNote:
-    'Editorial content on NHSStaffCalculator.co.uk is produced for general informational guidance only. It is separate from independent professional review and does not constitute regulated financial, pension, tax, or legal advice. Always verify personal entitlement decisions with your Trust payroll or pensions office, HMRC, or an FCA-regulated adviser.',
+    'Editorial content on NHSStaffCalculators.co.uk is produced for general informational guidance only. It is separate from independent professional review and does not constitute regulated financial, pension, tax, or legal advice. Always verify personal entitlement decisions with your Trust payroll or pensions office, HMRC, or an FCA-regulated adviser.',
   officialSourcesNote:
     'Every guide written by the NHS Staff Calculator Editorial Team cites authoritative UK public-sector and statutory reference publications rather than unverified estimates.',
   officialSources: [

@@ -16,7 +16,7 @@ import { formatDisplayDate } from '@/lib/utils';
 export const metadata = buildPageMetadata({
   title: 'Cookie Policy | NHS Staff Calculator',
   description:
-    'Learn how NHSStaffCalculator.co.uk uses essential storage, Google Analytics 4, Google AdSense, Consent Mode v2, and how to manage or withdraw consent.',
+    'Learn how NHSStaffCalculators.co.uk uses essential storage, Google Analytics 4, Google AdSense, Consent Mode v2, and how to manage or withdraw consent.',
   path: '/cookie-policy/',
   absoluteTitle: true,
 });
@@ -34,7 +34,7 @@ export default function CookiePolicyPage() {
       path,
       title: 'Cookie Policy | NHS Staff Calculator',
       description:
-        'Learn how NHSStaffCalculator.co.uk uses essential storage, Google Analytics 4, Google AdSense, Consent Mode v2, and how to manage or withdraw consent.',
+        'Learn how NHSStaffCalculators.co.uk uses essential storage, Google Analytics 4, Google AdSense, Consent Mode v2, and how to manage or withdraw consent.',
       pageType: 'WebPage',
       dateModified: GOVERNANCE_CONTENT_DATES[path],
       breadcrumbId: `${pageUrl}#breadcrumb`,
@@ -60,7 +60,7 @@ export default function CookiePolicyPage() {
             1. What Cookies &amp; Similar Technologies Are
           </h2>
           <p className="mt-2">
-            Cookies are small text files placed on your device when you visit a website. Websites also use similar browser technologies—such as local storage—to remember essential settings, security states, or your privacy preferences. All NHS pay, pension, shift, and tax calculations on NHSStaffCalculator.co.uk run locally inside your browser without transmitting your salary figures to our servers.
+            Cookies are small text files placed on your device when you visit a website. Websites also use similar browser technologies—such as local storage—to remember essential settings, security states, or your privacy preferences. All NHS pay, pension, shift, and tax calculations on NHSStaffCalculators.co.uk run locally inside your browser without transmitting your salary figures to our servers.
           </p>
         </section>
 
@@ -118,7 +118,7 @@ export default function CookiePolicyPage() {
             4. How Consent &amp; Google Consent Mode v2 Work
           </h2>
           <p className="mt-2">
-            Before any optional tags load, NHSStaffCalculator.co.uk sets Google Consent Mode v2 signals (including <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">analytics_storage</code>, <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">ad_storage</code>, <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">ad_user_data</code>, <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">ad_personalization</code>, <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">functionality_storage</code>, and <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">personalization_storage</code>) to denied by default for visitors in the UK, EEA, Switzerland, and elsewhere. Your explicit choice updates those signals accordingly. When Google AdSense is active, consent for advertising traffic in the UK, EEA, and Switzerland is managed through a Google-certified, IAB TCF-compatible Consent Management Platform (such as Google Privacy &amp; Messaging).
+            Before any optional tags load, NHSStaffCalculators.co.uk sets Google Consent Mode v2 signals (including <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">analytics_storage</code>, <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">ad_storage</code>, <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">ad_user_data</code>, <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">ad_personalization</code>, <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">functionality_storage</code>, and <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs">personalization_storage</code>) to denied by default for visitors in the UK, EEA, Switzerland, and elsewhere. Your explicit choice updates those signals accordingly. When Google AdSense is active, consent for advertising traffic in the UK, EEA, and Switzerland is managed through a Google-certified, IAB TCF-compatible Consent Management Platform (such as Google Privacy &amp; Messaging).
           </p>
         </section>
 

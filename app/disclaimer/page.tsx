@@ -14,7 +14,7 @@ import { formatDisplayDate } from '@/lib/utils';
 export const metadata = buildPageMetadata({
   title: 'Disclaimer | NHS Staff Calculator',
   description:
-    'Important independence and accuracy disclaimer for NHSStaffCalculator.co.uk calculators and UK payroll guides.',
+    'Important independence and accuracy disclaimer for NHSStaffCalculators.co.uk calculators and UK payroll guides.',
   path: '/disclaimer/',
   absoluteTitle: true,
   image: {
@@ -38,7 +38,7 @@ export default function DisclaimerPage() {
       path,
       title: 'Disclaimer | NHS Staff Calculator',
       description:
-        'Important independence and accuracy disclaimer for NHSStaffCalculator.co.uk calculators and UK payroll guides.',
+        'Important independence and accuracy disclaimer for NHSStaffCalculators.co.uk calculators and UK payroll guides.',
       pageType: 'WebPage',
       dateModified: GOVERNANCE_CONTENT_DATES[path],
       breadcrumbId: `${pageUrl}#breadcrumb`,
@@ -70,7 +70,7 @@ export default function DisclaimerPage() {
         <section>
           <h2 className="font-display text-lg font-bold text-[#2F3432]">No Official NHS Affiliation</h2>
           <p className="mt-2">
-            NHS Staff Calculator (NHSStaffCalculator.co.uk) is an independent informational tool. We are not operated by, affiliated with, endorsed by, or approved by the National Health Service (NHS), NHS England, the Department of Health and Social Care, NHS Employers, NHSBSA, SPPA, or HSC Northern Ireland.
+            NHS Staff Calculator (NHSStaffCalculators.co.uk) is an independent informational tool. We are not operated by, affiliated with, endorsed by, or approved by the National Health Service (NHS), NHS England, the Department of Health and Social Care, NHS Employers, NHSBSA, SPPA, or HSC Northern Ireland.
           </p>
         </section>
 

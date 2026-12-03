@@ -13,7 +13,7 @@ import { formatDisplayDate } from '@/lib/utils';
 export const metadata = buildPageMetadata({
   title: 'Editorial Policy & Data Verification | NHS Staff Calculator',
   description:
-    'How NHSStaffCalculator.co.uk verifies 2026/2027 NHS pay scales, UK tax thresholds, NHSBSA/SPPA pension tiers, and educational articles.',
+    'How NHSStaffCalculators.co.uk verifies 2026/2027 NHS pay scales, UK tax thresholds, NHSBSA/SPPA pension tiers, and educational articles.',
   path: '/editorial-policy/',
   absoluteTitle: true,
   image: {
@@ -37,7 +37,7 @@ export default function EditorialPolicyPage() {
       path,
       title: 'Editorial Policy & Data Verification | NHS Staff Calculator',
       description:
-        'How NHSStaffCalculator.co.uk verifies 2026/2027 NHS pay scales, UK tax thresholds, NHSBSA/SPPA pension tiers, and educational articles.',
+        'How NHSStaffCalculators.co.uk verifies 2026/2027 NHS pay scales, UK tax thresholds, NHSBSA/SPPA pension tiers, and educational articles.',
       pageType: 'WebPage',
       dateModified: GOVERNANCE_CONTENT_DATES[path],
       breadcrumbId: `${pageUrl}#breadcrumb`,
@@ -65,7 +65,7 @@ export default function EditorialPolicyPage() {
         <section>
           <h2 className="font-display text-lg font-bold text-[#2F3432]">1. Authoritative Primary Sources Only</h2>
           <p className="mt-2">
-            Every pay band, enhancement multiplier, pension bracket, and tax threshold on NHSStaffCalculator.co.uk is sourced from official UK publications—specifically NHS Employers (Agenda for Change Handbook &amp; Pay Circulars), NHS Business Services Authority (NHSBSA), Scottish Public Pensions Agency (SPPA), GOV.UK, and HMRC. We never fabricate pay points or guess unconfirmed thresholds.
+            Every pay band, enhancement multiplier, pension bracket, and tax threshold on NHSStaffCalculators.co.uk is sourced from official UK publications—specifically NHS Employers (Agenda for Change Handbook &amp; Pay Circulars), NHS Business Services Authority (NHSBSA), Scottish Public Pensions Agency (SPPA), GOV.UK, and HMRC. We never fabricate pay points or guess unconfirmed thresholds.
           </p>
         </section>
 

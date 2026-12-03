@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   name: 'NHS Staff Calculator',
-  domain: 'https://nhsstaffcalculator.co.uk',
-  email: 'hello@nhsstaffcalculator.co.uk',
+  domain: 'https://nhsstaffcalculators.co.uk',
+  email: 'hello@nhsstaffcalculators.co.uk',
   taxYearLabel: '2026/2027',
   lastVerifiedDate: '2026-12-02',
   disclaimerText:

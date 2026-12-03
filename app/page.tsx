@@ -51,7 +51,7 @@ export const metadata = buildPageMetadata({
 
 const HOMEPAGE_FAQS = [
   {
-    question: 'Are all calculators on NHSStaffCalculator.co.uk free to use?',
+    question: 'Are all calculators on NHSStaffCalculators.co.uk free to use?',
     answer:
       `Yes. All ${ALL_CALCULATORS.length} NHS salary, pension, shift, employment, and tax calculators are completely free to use with no registration or personal financial data collection.`,
   },

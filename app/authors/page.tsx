@@ -19,7 +19,7 @@ import { formatDisplayDate } from '@/lib/utils';
 export const metadata = buildPageMetadata({
   title: 'Authors | NHS Staff Calculator',
   description:
-    'Meet the editorial contributors behind NHSStaffCalculator.co.uk who prepare UK NHS pay, pension, shift, leave, and tax guides for 2026/2027.',
+    'Meet the editorial contributors behind NHSStaffCalculators.co.uk who prepare UK NHS pay, pension, shift, leave, and tax guides for 2026/2027.',
   path: '/authors/',
   absoluteTitle: true,
 });
@@ -39,7 +39,7 @@ export default function AuthorsDirectoryPage() {
       path,
       title: 'Authors | NHS Staff Calculator',
       description:
-        'Meet the editorial contributors behind NHSStaffCalculator.co.uk who prepare UK NHS pay, pension, shift, leave, and tax guides for 2026/2027.',
+        'Meet the editorial contributors behind NHSStaffCalculators.co.uk who prepare UK NHS pay, pension, shift, leave, and tax guides for 2026/2027.',
       pageType: 'CollectionPage',
       ...(lastVerified ? { dateModified: lastVerified } : {}),
       breadcrumbId: `${pageUrl}#breadcrumb`,
@@ -67,7 +67,7 @@ export default function AuthorsDirectoryPage() {
           Authors &amp; Editorial Contributors
         </h1>
         <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
-          Learn who researches, writes, and maintains the UK NHS pay, pension, shift, and tax guides on NHSStaffCalculator.co.uk.
+          Learn who researches, writes, and maintains the UK NHS pay, pension, shift, and tax guides on NHSStaffCalculators.co.uk.
         </p>
         {lastVerified && (
           <p className="mt-2 text-xs text-slate-500">

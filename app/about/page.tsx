@@ -16,7 +16,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 export const metadata = buildPageMetadata({
   title: 'About NHS Staff Calculator | Independent UK Payroll Tools',
   description:
-    'Learn about NHSStaffCalculator.co.uk—an independent informational calculator platform built to help UK NHS staff understand pay, pensions, shifts, and leave.',
+    'Learn about NHSStaffCalculators.co.uk—an independent informational calculator platform built to help UK NHS staff understand pay, pensions, shifts, and leave.',
   path: '/about/',
   absoluteTitle: true,
   image: {
@@ -40,7 +40,7 @@ export default function AboutPage() {
       path,
       title: 'About NHS Staff Calculator | Independent UK Payroll Tools',
       description:
-        'Learn about NHSStaffCalculator.co.uk—an independent informational calculator platform built to help UK NHS staff understand pay, pensions, shifts, and leave.',
+        'Learn about NHSStaffCalculators.co.uk—an independent informational calculator platform built to help UK NHS staff understand pay, pensions, shifts, and leave.',
       pageType: 'AboutPage',
       dateModified: GOVERNANCE_CONTENT_DATES[path],
       breadcrumbId: `${pageUrl}#breadcrumb`,
@@ -65,7 +65,7 @@ export default function AboutPage() {
       </h1>
       <p className="mt-2 text-xs text-slate-500">Last verified {formatDisplayDate(GOVERNANCE_CONTENT_DATES[path])}</p>
       <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-        NHSStaffCalculator.co.uk is an independent UK informational platform dedicated to helping NHS staff—including nurses, doctors, healthcare assistants, allied health professionals, administrative staff, and bank workers—estimate their pay, pension contributions, shift enhancements, leave, and tax deductions.
+        NHSStaffCalculators.co.uk is an independent UK informational platform dedicated to helping NHS staff—including nurses, doctors, healthcare assistants, allied health professionals, administrative staff, and bank workers—estimate their pay, pension contributions, shift enhancements, leave, and tax deductions.
       </p>
 
       <div className="mt-8 space-y-6 text-sm leading-relaxed text-slate-700 sm:text-base">

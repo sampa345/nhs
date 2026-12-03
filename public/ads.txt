@@ -1,4 +1,4 @@
-# Authorized Digital Sellers (ads.txt) for nhsstaffcalculator.co.uk
+# Authorized Digital Sellers (ads.txt) for nhsstaffcalculators.co.uk
 # Advertising is currently disabled and no ad sellers are declared yet.
 # To enable Google AdSense later, uncomment the line below and replace <PUBLISHER_ID> with your verified pub-xxxxxxxxxxxxxxxx ID:
 # google.com, <PUBLISHER_ID>, DIRECT, f08c47fec0942fa0

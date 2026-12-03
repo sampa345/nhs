@@ -16,7 +16,7 @@ import { formatDisplayDate } from '@/lib/utils';
 export const metadata = buildPageMetadata({
   title: 'Privacy Policy | NHS Staff Calculator',
   description:
-    'Read the Privacy Policy for NHSStaffCalculator.co.uk, explaining client-side calculation privacy, cookies, and Google AdSense data practices.',
+    'Read the Privacy Policy for NHSStaffCalculators.co.uk, explaining client-side calculation privacy, cookies, and Google AdSense data practices.',
   path: '/privacy-policy/',
   absoluteTitle: true,
   image: {
@@ -40,7 +40,7 @@ export default function PrivacyPolicyPage() {
       path,
       title: 'Privacy Policy | NHS Staff Calculator',
       description:
-        'Read the Privacy Policy for NHSStaffCalculator.co.uk, explaining client-side calculation privacy, cookies, and Google AdSense data practices.',
+        'Read the Privacy Policy for NHSStaffCalculators.co.uk, explaining client-side calculation privacy, cookies, and Google AdSense data practices.',
       pageType: 'WebPage',
       dateModified: GOVERNANCE_CONTENT_DATES[path],
       breadcrumbId: `${pageUrl}#breadcrumb`,
@@ -68,7 +68,7 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="font-display text-lg font-bold text-[#2F3432]">1. Calculator Data Privacy</h2>
           <p className="mt-2">
-            All salary, pension, tax, shift, and employment entitlement calculations on NHSStaffCalculator.co.uk run locally inside your web browser. We do not collect, transmit, store, or sell the salary figures, tax codes, or personal financial inputs you type into our calculators.
+            All salary, pension, tax, shift, and employment entitlement calculations on NHSStaffCalculators.co.uk run locally inside your web browser. We do not collect, transmit, store, or sell the salary figures, tax codes, or personal financial inputs you type into our calculators.
           </p>
         </section>
 
