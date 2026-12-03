@@ -1,45 +1,43 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
-import { ALL_CALCULATORS } from '@/data/calculators';
-import { BLOG_ARTICLES } from '@/data/articles';
-import { DynamicIcon } from './IconMap';
 
-export function CalculatorSearch({ initialQuery = '' }: { initialQuery?: string }) {
+const LazyDynamicIcon = dynamic(
+  () => import('./IconMap').then((mod) => mod.DynamicIcon),
+  {
+    ssr: false,
+    loading: () => <Search className="h-4 w-4" aria-hidden="true" />,
+  }
+);
+
+export interface SearchableItem {
+  kind: 'Calculator' | 'Guide';
+  title: string;
+  searchText: string;
+  description: string;
+  href: string;
+  iconName: string;
+}
+
+export function CalculatorSearch({
+  initialQuery = '',
+  items = [],
+}: {
+  initialQuery?: string;
+  items?: SearchableItem[];
+}) {
   const [query, setQuery] = useState(initialQuery);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return [];
-    const matchedCalcs = ALL_CALCULATORS.filter(
-      (c) =>
-        c.title.toLowerCase().includes(q) ||
-        c.shortDescription.toLowerCase().includes(q) ||
-        c.slug.replace(/-/g, ' ').includes(q)
-    ).map((c) => ({
-      kind: 'Calculator' as const,
-      title: c.shortTitle,
-      description: c.shortDescription,
-      href: `/${c.slug}/`,
-      iconName: c.iconName,
-    }));
-
-    const matchedGuides = BLOG_ARTICLES.filter(
-      (a) =>
-        a.title.toLowerCase().includes(q) ||
-        a.excerpt.toLowerCase().includes(q)
-    ).map((a) => ({
-      kind: 'Guide' as const,
-      title: a.title,
-      description: a.excerpt,
-      href: `/blog/${a.slug}/`,
-      iconName: 'FileSpreadsheet',
-    }));
-
-    return [...matchedCalcs, ...matchedGuides].slice(0, 8);
-  }, [query]);
+    if (!q || items.length === 0) return [];
+    return items
+      .filter((item) => item.searchText.includes(q))
+      .slice(0, 8);
+  }, [query, items]);
 
   return (
     <div className="relative mx-auto w-full max-w-2xl">
@@ -50,6 +48,8 @@ export function CalculatorSearch({ initialQuery = '' }: { initialQuery?: string 
         <input
           id="nhs-calculator-search"
           type="search"
+          autoComplete="off"
+          suppressHydrationWarning
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => {
@@ -58,7 +58,7 @@ export function CalculatorSearch({ initialQuery = '' }: { initialQuery?: string 
             }
           }}
           placeholder="What NHS calculator are you looking for? (e.g. Band 5, pension, night shift)"
-          className="h-11 w-full rounded-full bg-transparent pl-4 pr-14 text-base text-[#2F3432] placeholder:text-slate-400 focus:outline-none sm:pl-5"
+          className="h-11 w-full rounded-full bg-transparent pl-4 pr-14 text-base text-[#2F3432] placeholder:text-slate-500 focus:outline-none sm:pl-5"
         />
         <span
           aria-hidden="true"
@@ -86,9 +86,9 @@ export function CalculatorSearch({ initialQuery = '' }: { initialQuery?: string 
                 href={item.href}
                 className="flex min-h-[48px] items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-slate-50 sm:gap-4"
               >
-                <div className="flex items-start gap-3 min-w-0">
+                <div className="flex min-w-0 items-start gap-3">
                   <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#149777]/10 text-[#149777]">
-                    <DynamicIcon name={item.iconName} className="h-4 w-4" />
+                    <LazyDynamicIcon name={item.iconName} className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">

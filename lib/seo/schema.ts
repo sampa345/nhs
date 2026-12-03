@@ -539,6 +539,8 @@ export function buildBlogPostingNode({
   author,
   image,
   citations,
+  keywords,
+  wordCount,
 }: {
   path: string;
   title: string;
@@ -554,6 +556,8 @@ export function buildBlogPostingNode({
     caption?: string;
   };
   citations?: SchemaCitation[];
+  keywords?: string[];
+  wordCount?: number;
 }): SchemaNode {
   const url = canonicalUrl(path);
   const resolvedAuthor = author ?? DEFAULT_SCHEMA_AUTHOR;
@@ -573,6 +577,8 @@ export function buildBlogPostingNode({
     articleSection: categoryLabel,
     datePublished: publishedDate,
     dateModified: lastUpdated,
+    ...(keywords && keywords.length > 0 ? { keywords: keywords.join(', ') } : {}),
+    ...(typeof wordCount === 'number' && wordCount > 0 ? { wordCount } : {}),
     ...(image
       ? {
           image: {

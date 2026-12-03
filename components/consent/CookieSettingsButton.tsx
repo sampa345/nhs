@@ -17,7 +17,7 @@ export function CookieSettingsButton({
       onClick={openSettings}
       className={
         className ||
-        'inline-flex min-h-[38px] items-center text-xs text-slate-500 underline-offset-4 transition-colors hover:text-[#149777] hover:underline sm:min-h-[28px]'
+        'inline-flex min-h-[38px] items-center text-xs text-slate-600 underline-offset-4 transition-colors hover:text-[#149777] hover:underline sm:min-h-[28px]'
       }
     >
       {label}

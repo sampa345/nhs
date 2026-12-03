@@ -1,11 +1,23 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import type { CalculatorSlug, CategorySlug } from '@/types/calculator';
-import { PayCalculatorsWidget } from './widgets/PayCalculatorsWidget';
-import { PensionCalculatorsWidget } from './widgets/PensionCalculatorsWidget';
-import { ShiftCalculatorsWidget } from './widgets/ShiftCalculatorsWidget';
-import { EmploymentCalculatorsWidget } from './widgets/EmploymentCalculatorsWidget';
-import { TaxCalculatorsWidget } from './widgets/TaxCalculatorsWidget';
+
+const PayCalculatorsWidget = dynamic(() =>
+  import('./widgets/PayCalculatorsWidget').then((m) => m.PayCalculatorsWidget)
+);
+const PensionCalculatorsWidget = dynamic(() =>
+  import('./widgets/PensionCalculatorsWidget').then((m) => m.PensionCalculatorsWidget)
+);
+const ShiftCalculatorsWidget = dynamic(() =>
+  import('./widgets/ShiftCalculatorsWidget').then((m) => m.ShiftCalculatorsWidget)
+);
+const EmploymentCalculatorsWidget = dynamic(() =>
+  import('./widgets/EmploymentCalculatorsWidget').then((m) => m.EmploymentCalculatorsWidget)
+);
+const TaxCalculatorsWidget = dynamic(() =>
+  import('./widgets/TaxCalculatorsWidget').then((m) => m.TaxCalculatorsWidget)
+);
 
 export function CalculatorWidgetDispatcher({
   slug,

@@ -8,12 +8,14 @@ import { getAuthorForArticle } from '@/data/authors';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { AdSlot } from '@/components/shared/AdSlot';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
+import { FaqAccordion } from '@/components/shared/FaqAccordion';
 import { DynamicIcon } from '@/components/shared/IconMap';
 import { ResponsiveDataTable } from '@/components/shared/ResponsiveDataTable';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildBlogPostingNode,
   buildBreadcrumbNode,
+  buildFaqNode,
   buildJsonLdGraph,
   buildWebPageNode,
   canonicalUrl,
@@ -21,6 +23,35 @@ import {
 import type { BlogArticle } from '@/types/seo';
 import { ReadingProgressBar } from './ReadingProgressBar';
 import { formatDisplayDate } from '@/lib/utils';
+
+function countArticleWords(article: BlogArticle): number {
+  const chunks: string[] = [
+    article.title,
+    article.intro,
+    article.exampleBox.title,
+    article.exampleBox.summary,
+    ...article.exampleBox.steps,
+  ];
+  for (const sec of article.sections) {
+    chunks.push(sec.heading, ...sec.paragraphs);
+    if (sec.subsections) {
+      for (const sub of sec.subsections) {
+        chunks.push(sub.heading, ...sub.paragraphs);
+      }
+    }
+  }
+  if (article.faqs) {
+    for (const faq of article.faqs) {
+      chunks.push(faq.question, faq.answer);
+    }
+  }
+  return chunks
+    .join(' ')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
 
 function renderParagraphWithLinks(text: string) {
   const parts = text.split(/(\[[^\]]+\]\(\/[a-z0-9\-\/]+\))/g);
@@ -68,7 +99,10 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
     url: src.url,
   }));
 
-  const articleSchemaGraph = buildJsonLdGraph(
+  const articleWordCount = countArticleWords(article);
+  const hasFaqs = Boolean(article.faqs && article.faqs.length > 0);
+
+  const schemaNodes = [
     buildWebPageNode({
       path,
       title: article.metaTitle,
@@ -98,6 +132,8 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
         type: author.type,
       },
       citations,
+      keywords: article.keywords,
+      wordCount: articleWordCount,
       image: {
         url: article.featuredImage.src,
         width: article.featuredImage.width,
@@ -105,8 +141,11 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
         caption: article.featuredImage.caption,
       },
     }),
-    buildBreadcrumbNode(breadcrumbs, path)
-  );
+    buildBreadcrumbNode(breadcrumbs, path),
+    ...(hasFaqs && article.faqs ? [buildFaqNode(article.faqs, path)] : []),
+  ];
+
+  const articleSchemaGraph = buildJsonLdGraph(...schemaNodes);
 
   return (
     <>
@@ -187,10 +226,20 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
                     href={`#${sec.id}`}
                     className="inline-flex min-h-[36px] items-center font-medium text-[#0074BA] hover:underline sm:min-h-0"
                   >
-                    0{idx + 1}. {sec.heading}
+                    {String(idx + 1).padStart(2, '0')}. {sec.heading}
                   </a>
                 </li>
               ))}
+              {hasFaqs && (
+                <li>
+                  <a
+                    href="#article-faqs"
+                    className="inline-flex min-h-[36px] items-center font-medium text-[#0074BA] hover:underline sm:min-h-0"
+                  >
+                    {String(article.sections.length + 1).padStart(2, '0')}. Frequently Asked Questions
+                  </a>
+                </li>
+              )}
             </ul>
           </nav>
 
@@ -263,6 +312,14 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
               ))}
             </ul>
           </section>
+
+          {hasFaqs && article.faqs && (
+            <FaqAccordion
+              faqs={article.faqs}
+              heading="Frequently Asked Questions"
+              id="article-faqs"
+            />
+          )}
 
           <DisclaimerBanner />
 

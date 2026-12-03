@@ -1,8 +1,11 @@
 import type {NextConfig} from 'next';
 
+const isProd = process.env.NODE_ENV === 'production';
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   trailingSlash: true,
+  ...(isProd ? {} : { assetPrefix: '/_dev_fresh' }),
   eslint: {
     ignoreDuringBuilds: true,
   },
@@ -22,8 +25,23 @@ const nextConfig: NextConfig = {
   },
   ...(process.env.VERCEL ? {} : { output: 'standalone' as const }),
   transpilePackages: ['motion'],
+  experimental: {
+    inlineCss: true,
+    optimizePackageImports: ['lucide-react'],
+  },
+  async rewrites() {
+    if (isProd) return [];
+    return {
+      beforeFiles: [
+        {
+          source: '/_dev_fresh/_next/:path*',
+          destination: '/_next/:path*',
+        },
+      ],
+    };
+  },
   async headers() {
-    return [
+    const baseHeaders = [
       {
         source: '/:path*',
         headers: [
@@ -36,6 +54,43 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+    ];
+
+    if (!isProd) {
+      return [
+        ...baseHeaders,
+        {
+          source: '/_next/static/:path*',
+          headers: [
+            {
+              key: 'Cache-Control',
+              value: 'no-store, must-revalidate',
+            },
+          ],
+        },
+        {
+          source: '/_dev_fresh/_next/static/:path*',
+          headers: [
+            {
+              key: 'Cache-Control',
+              value: 'no-store, must-revalidate',
+            },
+          ],
+        },
+        {
+          source: '/:path(.*\\.js)',
+          headers: [
+            {
+              key: 'Cache-Control',
+              value: 'no-store, must-revalidate',
+            },
+          ],
+        },
+      ];
+    }
+
+    return [
+      ...baseHeaders,
       {
         source: '/_next/static/:path*',
         headers: [
@@ -60,6 +115,15 @@ const nextConfig: NextConfig = {
           {
             key: 'Cache-Control',
             value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/:file(site\\.webmanifest|favicon\\.ico|favicon\\.jpg|favicon-16x16\\.png|favicon-32x32\\.png|apple-touch-icon\\.png|android-chrome-192x192\\.png|android-chrome-512x512\\.png)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=2592000',
           },
         ],
       },

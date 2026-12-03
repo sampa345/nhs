@@ -1,3 +1,5 @@
+import type { FaqItem } from './calculator';
+
 export interface BreadcrumbItem {
   label: string;
   href: string;
@@ -51,6 +53,8 @@ export interface BlogArticle {
   title: string;
   metaTitle: string;
   metaDescription: string;
+  primaryKeyword?: string;
+  keywords?: string[];
   excerpt: string;
   publishedDate: string;
   lastUpdated: string;
@@ -72,6 +76,7 @@ export interface BlogArticle {
     summary: string;
     steps: string[];
   };
+  faqs?: FaqItem[];
   relatedCalculators: string[];
   relatedCategory: string;
   relatedArticles: string[];

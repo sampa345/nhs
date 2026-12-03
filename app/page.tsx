@@ -16,7 +16,7 @@ import {
   getPopularCalculators,
 } from '@/data/calculators';
 import { BLOG_ARTICLES } from '@/data/articles';
-import { CalculatorSearch } from '@/components/shared/CalculatorSearch';
+import { CalculatorSearch, type SearchableItem } from '@/components/shared/CalculatorSearch';
 import { DynamicIcon } from '@/components/shared/IconMap';
 import { FaqAccordion } from '@/components/shared/FaqAccordion';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
@@ -172,6 +172,25 @@ export default function HomePage() {
     })),
   ];
 
+  const searchItems: SearchableItem[] = [
+    ...ALL_CALCULATORS.map((c) => ({
+      kind: 'Calculator' as const,
+      title: c.shortTitle,
+      searchText: `${c.title} ${c.shortTitle} ${c.shortDescription} ${c.slug.replace(/-/g, ' ')}`.toLowerCase(),
+      description: c.shortDescription,
+      href: `/${c.slug}/`,
+      iconName: c.iconName,
+    })),
+    ...BLOG_ARTICLES.map((a) => ({
+      kind: 'Guide' as const,
+      title: a.title,
+      searchText: `${a.title} ${a.excerpt}`.toLowerCase(),
+      description: a.excerpt,
+      href: `/blog/${a.slug}/`,
+      iconName: 'FileSpreadsheet',
+    })),
+  ];
+
   const homepageLastMod = resolveLatestW3cDate([
     ...ALL_CALCULATORS.map((calc) => calc.lastUpdated),
     ...BLOG_ARTICLES.map((article) => article.lastUpdated),
@@ -219,7 +238,7 @@ export default function HomePage() {
           </p>
 
           <div className="mt-6">
-            <CalculatorSearch />
+            <CalculatorSearch items={searchItems} />
           </div>
         </div>
       </section>
@@ -294,7 +313,7 @@ export default function HomePage() {
                   href={`/${calc.slug}/`}
                   className="group relative flex flex-col justify-between overflow-hidden rounded border border-amber-300 bg-white p-4 pt-6 transition-shadow hover:shadow-md"
                 >
-                  <span className="absolute left-0 top-0 rounded-br bg-[#F59E0B] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                  <span className="absolute left-0 top-0 rounded-br bg-[#F59E0B] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#2F3432]">
                     FEATURED
                   </span>
 

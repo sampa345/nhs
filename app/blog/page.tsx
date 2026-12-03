@@ -106,7 +106,7 @@ export default function BlogHubPage() {
       </header>
 
       <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-        {BLOG_ARTICLES.map((article) => (
+        {BLOG_ARTICLES.map((article, index) => (
           <Link
             key={article.slug}
             href={`/blog/${article.slug}/`}
@@ -119,6 +119,7 @@ export default function BlogHubPage() {
                   alt={article.featuredImage.alt}
                   width={article.featuredImage.width}
                   height={article.featuredImage.height}
+                  priority={index === 0}
                   sizes="(max-width: 768px) 100vw, 560px"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"

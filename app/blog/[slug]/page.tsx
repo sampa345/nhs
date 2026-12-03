@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const article = getBlogArticleBySlug(slug);
   if (!article) return {};
-  return buildPageMetadata({
+  const baseMetadata = buildPageMetadata({
     title: article.metaTitle,
     description: article.metaDescription,
     path: `/blog/${article.slug}/`,
@@ -26,6 +26,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       height: 630,
     },
   });
+
+  return {
+    ...baseMetadata,
+    ...(article.keywords && article.keywords.length > 0 ? { keywords: article.keywords } : {}),
+    openGraph: {
+      ...baseMetadata.openGraph,
+      type: 'article',
+      publishedTime: article.publishedDate,
+      modifiedTime: article.lastUpdated,
+      section: article.categoryLabel,
+    },
+  };
 }
 
 export default async function BlogArticlePage({ params }: { params: Promise<{ slug: string }> }) {

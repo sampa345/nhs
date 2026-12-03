@@ -32,7 +32,7 @@ export function SiteFooter() {
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
               Configured for the {SITE_CONFIG.taxYearLabel} UK tax year across England, Wales, Scotland, and Northern Ireland.
             </p>
-            <p className="mt-3 text-xs text-slate-500">
+            <p className="mt-3 text-xs text-slate-600">
               All calculations run locally in your browser. No personal or payslip data is stored. Last verified {formatDisplayDate(SITE_CONFIG.lastVerifiedDate)}.
             </p>
           </div>
@@ -44,14 +44,14 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-slate-300 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-slate-300 pt-6 text-xs text-slate-600 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <p>
               © {new Date().getFullYear()} NHSStaffCalculators.co.uk. Independent UK payroll &amp; employment reference tool.
             </p>
             <Link
               href="/cookie-policy/"
-              className="inline-flex min-h-[38px] items-center text-xs text-slate-500 underline-offset-4 transition-colors hover:text-[#149777] hover:underline sm:min-h-[28px]"
+              className="inline-flex min-h-[38px] items-center text-xs text-slate-600 underline-offset-4 transition-colors hover:text-[#149777] hover:underline sm:min-h-[28px]"
             >
               Cookie Policy
             </Link>
