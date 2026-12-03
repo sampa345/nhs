@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FOOTER_COLUMNS } from '@/data/navigation/links';
 import { SITE_CONFIG } from '@/lib/seo/config';
+import { CookieSettingsButton } from '@/components/consent/CookieSettingsButton';
 import { formatDisplayDate } from '@/lib/utils';
 
 export function SiteFooter() {
@@ -44,9 +45,18 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-slate-300 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
-          <p>
-            © {new Date().getFullYear()} NHSStaffCalculator.co.uk. Independent UK payroll &amp; employment reference tool.
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <p>
+              © {new Date().getFullYear()} NHSStaffCalculator.co.uk. Independent UK payroll &amp; employment reference tool.
+            </p>
+            <Link
+              href="/cookie-policy/"
+              className="inline-flex min-h-[38px] items-center text-xs text-slate-500 underline-offset-4 transition-colors hover:text-[#149777] hover:underline sm:min-h-[28px]"
+            >
+              Cookie Policy
+            </Link>
+            <CookieSettingsButton />
+          </div>
           <Link
             href="/"
             className="font-display text-base font-bold tracking-tight text-[#2F3432]"

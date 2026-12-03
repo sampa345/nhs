@@ -20,6 +20,32 @@ export interface ArticleSection {
   links?: { label: string; href: string }[];
 }
 
+export interface AuthorProfile {
+  name: string;
+  slug: string;
+  url: string;
+  type: 'Organization' | 'Person';
+  description: string;
+  fullDescription: string[];
+  logo?: {
+    url: string;
+    displayUrl: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+  focusAreas: string[];
+  editorialStandards: string[];
+  independentReviewNote: string;
+  officialSourcesNote: string;
+  officialSources: {
+    title: string;
+    publisher: string;
+    url: string;
+  }[];
+  lastUpdated: string;
+}
+
 export interface BlogArticle {
   slug: string;
   title: string;
@@ -30,6 +56,7 @@ export interface BlogArticle {
   lastUpdated: string;
   readTime: string;
   categoryLabel: string;
+  authorSlug?: string;
   authorNote: string;
   featuredImage: {
     src: string;
@@ -54,3 +81,4 @@ export interface BlogArticle {
     url: string;
   }[];
 }
+

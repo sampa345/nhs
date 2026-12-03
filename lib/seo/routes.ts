@@ -1,11 +1,14 @@
 import { ALL_CALCULATORS, getCalculatorsByCategory } from '@/data/calculators';
 import { CATEGORIES } from '@/data/categories';
 import { BLOG_ARTICLES, getBlogArticleBySlug } from '@/data/articles';
+import { AUTHORS } from '@/data/authors';
 import { canonicalUrl, normalizeTrailingSlash, SITE_CONFIG } from './constants';
 
 export type CanonicalRouteKind =
   | 'home'
   | 'blog-index'
+  | 'author-directory'
+  | 'author-profile'
   | 'governance'
   | 'category'
   | 'calculator'
@@ -40,6 +43,7 @@ export const GOVERNANCE_CONTENT_DATES = {
   '/about/': '2026-12-02',
   '/contact/': '2026-12-02',
   '/privacy-policy/': '2026-12-02',
+  '/cookie-policy/': '2026-12-02',
   '/terms-and-conditions/': '2026-12-02',
   '/disclaimer/': '2026-12-02',
   '/editorial-policy/': '2026-12-02',
@@ -144,6 +148,14 @@ function buildStaticAndGovernanceRoutes(): CanonicalRouteEntry[] {
       priority: 0.3,
     },
     {
+      path: '/cookie-policy/',
+      kind: 'governance',
+      indexable: true,
+      lastModified: GOVERNANCE_CONTENT_DATES['/cookie-policy/'],
+      changeFrequency: 'yearly',
+      priority: 0.4,
+    },
+    {
       path: '/terms-and-conditions/',
       kind: 'governance',
       indexable: true,
@@ -239,6 +251,39 @@ function buildBlogArticleRoutes(): CanonicalRouteEntry[] {
   });
 }
 
+function buildAuthorRoutes(): CanonicalRouteEntry[] {
+  const latestAuthorDate = resolveLatestW3cDate([
+    ...AUTHORS.map((author) => author.lastUpdated),
+    ...BLOG_ARTICLES.map((article) => article.lastUpdated),
+  ]);
+
+  const directoryRoute: CanonicalRouteEntry = {
+    path: '/authors/',
+    url: canonicalUrl('/authors/'),
+    kind: 'author-directory',
+    indexable: true,
+    ...(latestAuthorDate ? { lastModified: latestAuthorDate } : {}),
+    changeFrequency: 'monthly',
+    priority: 0.6,
+  };
+
+  const profileRoutes: CanonicalRouteEntry[] = AUTHORS.map((author) => {
+    const normalizedPath = normalizeTrailingSlash(author.url);
+    const lastModified = isValidW3cDate(author.lastUpdated) ? author.lastUpdated : undefined;
+    return {
+      path: normalizedPath,
+      url: canonicalUrl(normalizedPath),
+      kind: 'author-profile' as const,
+      indexable: true,
+      ...(lastModified ? { lastModified } : {}),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    };
+  });
+
+  return [directoryRoute, ...profileRoutes];
+}
+
 /**
  * Centralized, deduplicated list of all canonical, indexable website routes.
  * Excludes redirects, non-canonical URLs, error pages, and non-indexable paths.
@@ -249,6 +294,7 @@ export function getSitemapRouteEntries(): CanonicalRouteEntry[] {
     ...buildCategoryRoutes(),
     ...buildCalculatorRoutes(),
     ...buildBlogArticleRoutes(),
+    ...buildAuthorRoutes(),
   ];
 
   const deduplicated = new Map<string, CanonicalRouteEntry>();

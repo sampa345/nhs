@@ -1,6 +1,7 @@
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { ContactForm } from '@/components/shared/ContactForm';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
+import { ObfuscatedEmail } from '@/components/shared/ObfuscatedEmail';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildBreadcrumbNode,
@@ -9,7 +10,6 @@ import {
   buildWebPageNode,
   canonicalUrl,
   SCHEMA_IDS,
-  SITE_CONFIG,
 } from '@/lib/seo/config';
 import { GOVERNANCE_CONTENT_DATES } from '@/lib/seo/routes';
 import { formatDisplayDate } from '@/lib/utils';
@@ -67,9 +67,10 @@ export default function ContactPage() {
       <p className="mt-2 text-xs text-slate-500">Last verified {formatDisplayDate(GOVERNANCE_CONTENT_DATES[path])}</p>
       <p className="mt-3 text-base leading-relaxed text-slate-600">
         Spotted a new NHS pay circular update, a regional variation, or an accessibility issue? Let us know using the form below or email{' '}
-        <a href={`mailto:${SITE_CONFIG.email}`} className="break-all font-semibold text-[#0074BA] hover:underline sm:break-normal">
-          {SITE_CONFIG.email}
-        </a>
+        <ObfuscatedEmail
+          className="break-all font-semibold text-[#0074BA] hover:underline sm:break-normal"
+          fallbackLabel="us directly"
+        />
         .
       </p>
 

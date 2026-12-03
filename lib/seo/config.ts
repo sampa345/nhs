@@ -87,6 +87,7 @@ export {
   buildJsonLdGraph,
   buildStandaloneSchema,
   buildOrganizationNode,
+  buildAuthorOrganizationNode,
   buildWebsiteNode,
   buildWebPageNode,
   buildBreadcrumbNode,

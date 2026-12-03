@@ -1,4 +1,4 @@
-import type { BreadcrumbItem } from '@/types/seo';
+import type { AuthorProfile, BreadcrumbItem } from '@/types/seo';
 import type { FaqItem } from '@/types/calculator';
 import { canonicalUrl, SITE_CONFIG } from './constants';
 
@@ -49,11 +49,10 @@ export function buildOrganizationNode(): SchemaNode {
     description:
       'Independent UK NHS salary, pension, shift enhancement, leave, and tax calculator platform. Not affiliated with or endorsed by the NHS.',
     publishingPrinciples: canonicalUrl('/editorial-policy/'),
-    email: SITE_CONFIG.email,
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
-      email: SITE_CONFIG.email,
+      url: canonicalUrl('/contact/'),
       areaServed: 'GB',
       availableLanguage: 'en-GB',
     },
@@ -104,7 +103,7 @@ export function buildWebPageNode({
   path: string;
   title: string;
   description: string;
-  pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage';
+  pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage' | 'ProfilePage';
   dateModified?: string;
   breadcrumbId?: string;
   mainEntityId?: string;
@@ -417,6 +416,48 @@ export function buildDatasetNode({
   };
 }
 
+export interface SchemaAuthorRef {
+  name: string;
+  url: string;
+  type?: 'Organization' | 'Person';
+}
+
+const DEFAULT_SCHEMA_AUTHOR: Required<SchemaAuthorRef> = {
+  name: `${SITE_CONFIG.name} Editorial Team`,
+  url: '/authors/nhs-staff-calculator-editorial-team/',
+  type: 'Organization',
+};
+
+export function buildAuthorOrganizationNode(author: AuthorProfile): SchemaNode {
+  const authorUrl = canonicalUrl(author.url);
+  const logoUrl = author.logo ? resolveAbsoluteAssetUrl(author.logo.url) : undefined;
+  return {
+    '@type': author.type,
+    '@id': `${authorUrl}#organization`,
+    name: author.name,
+    url: authorUrl,
+    description: author.description,
+    ...(author.logo && logoUrl
+      ? {
+          logo: {
+            '@type': 'ImageObject',
+            '@id': `${authorUrl}#logo`,
+            url: logoUrl,
+            contentUrl: logoUrl,
+            width: author.logo.width,
+            height: author.logo.height,
+            caption: author.logo.alt,
+          },
+        }
+      : {}),
+    parentOrganization: {
+      '@id': SCHEMA_IDS.organization,
+    },
+    publishingPrinciples: canonicalUrl('/editorial-policy/'),
+    ...(author.focusAreas.length > 0 ? { knowsAbout: author.focusAreas } : {}),
+  };
+}
+
 export function buildBlogNode({
   path,
   name,
@@ -431,6 +472,7 @@ export function buildBlogNode({
     path: string;
     publishedDate: string;
     lastUpdated: string;
+    author?: SchemaAuthorRef;
     image?: {
       url: string;
       width: number;
@@ -454,6 +496,8 @@ export function buildBlogNode({
     inLanguage: 'en-GB',
     blogPost: posts.map((post) => {
       const postUrl = canonicalUrl(post.path);
+      const author = post.author ?? DEFAULT_SCHEMA_AUTHOR;
+      const authorUrl = canonicalUrl(author.url);
       return {
         '@type': 'BlogPosting',
         '@id': `${postUrl}#blogposting`,
@@ -472,9 +516,10 @@ export function buildBlogNode({
             }
           : {}),
         author: {
-          '@type': 'Organization',
-          name: `${SITE_CONFIG.name} Editorial Team`,
-          url: canonicalUrl('/about/'),
+          '@type': author.type ?? 'Organization',
+          '@id': `${authorUrl}#organization`,
+          name: author.name,
+          url: authorUrl,
         },
         publisher: {
           '@id': SCHEMA_IDS.organization,
@@ -491,6 +536,7 @@ export function buildBlogPostingNode({
   publishedDate,
   lastUpdated,
   categoryLabel,
+  author,
   image,
   citations,
 }: {
@@ -500,6 +546,7 @@ export function buildBlogPostingNode({
   publishedDate: string;
   lastUpdated: string;
   categoryLabel: string;
+  author?: SchemaAuthorRef;
   image?: {
     url: string;
     width: number;
@@ -509,6 +556,8 @@ export function buildBlogPostingNode({
   citations?: SchemaCitation[];
 }): SchemaNode {
   const url = canonicalUrl(path);
+  const resolvedAuthor = author ?? DEFAULT_SCHEMA_AUTHOR;
+  const authorUrl = canonicalUrl(resolvedAuthor.url);
   return {
     '@type': 'BlogPosting',
     '@id': `${url}#blogposting`,
@@ -536,9 +585,10 @@ export function buildBlogPostingNode({
         }
       : {}),
     author: {
-      '@type': 'Organization',
-      name: `${SITE_CONFIG.name} Editorial Team`,
-      url: canonicalUrl('/about/'),
+      '@type': resolvedAuthor.type ?? 'Organization',
+      '@id': `${authorUrl}#organization`,
+      name: resolvedAuthor.name,
+      url: authorUrl,
     },
     reviewedBy: {
       '@type': 'Organization',

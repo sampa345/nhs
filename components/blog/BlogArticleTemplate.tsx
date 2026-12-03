@@ -4,6 +4,7 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 import { getCalculatorBySlug } from '@/data/calculators';
 import { getCategoryBySlug } from '@/data/categories';
 import { getBlogArticleBySlug } from '@/data/articles';
+import { getAuthorForArticle } from '@/data/authors';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { AdSlot } from '@/components/shared/AdSlot';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
@@ -43,6 +44,7 @@ function renderParagraphWithLinks(text: string) {
 }
 
 export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
+  const author = getAuthorForArticle(article);
   const category = getCategoryBySlug(article.relatedCategory);
   const relatedCalcs = article.relatedCalculators
     .map((slug) => getCalculatorBySlug(slug))
@@ -90,6 +92,11 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
       publishedDate: article.publishedDate,
       lastUpdated: article.lastUpdated,
       categoryLabel: article.categoryLabel,
+      author: {
+        name: author.name,
+        url: author.url,
+        type: author.type,
+      },
       citations,
       image: {
         url: article.featuredImage.src,
@@ -113,13 +120,30 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
           <span>{article.categoryLabel}</span>
           <span aria-hidden="true">·</span>
-          <span>Last verified {formatDisplayDate(article.lastUpdated)}</span>
-          <span aria-hidden="true">·</span>
           <span>{article.readTime}</span>
         </div>
         <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#2F3432] sm:text-3xl lg:text-4xl">
           {article.title}
         </h1>
+        <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+          <span>
+            Written by:{' '}
+            <Link
+              href={author.url}
+              className="font-semibold text-[#0074BA] hover:underline"
+            >
+              {author.name}
+            </Link>
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>Published {formatDisplayDate(article.publishedDate)}</span>
+          {article.lastUpdated && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>Last updated {formatDisplayDate(article.lastUpdated)}</span>
+            </>
+          )}
+        </div>
         <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
           {article.intro}
         </p>

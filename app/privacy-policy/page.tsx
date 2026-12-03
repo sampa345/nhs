@@ -1,4 +1,7 @@
+import Link from 'next/link';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
+import { CookieSettingsButton } from '@/components/consent/CookieSettingsButton';
+import { ObfuscatedEmail } from '@/components/shared/ObfuscatedEmail';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildBreadcrumbNode,
@@ -6,7 +9,6 @@ import {
   buildPageMetadata,
   buildWebPageNode,
   canonicalUrl,
-  SITE_CONFIG,
 } from '@/lib/seo/config';
 import { GOVERNANCE_CONTENT_DATES } from '@/lib/seo/routes';
 import { formatDisplayDate } from '@/lib/utils';
@@ -73,21 +75,33 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="font-display text-lg font-bold text-[#2F3432]">2. Information You Voluntarily Provide</h2>
           <p className="mt-2">
-            If you contact us via email ({SITE_CONFIG.email}) or our Contact page, we only use your name, email address, and message to respond to your enquiry. Please avoid submitting sensitive personal records such as National Insurance numbers or ESR payroll statements.
+            If you contact us via email (<ObfuscatedEmail fallbackLabel="our Contact page" />) or our Contact page, we only use your name, email address, and message to respond to your enquiry. Please avoid submitting sensitive personal records such as National Insurance numbers or ESR payroll statements.
           </p>
         </section>
 
         <section>
           <h2 className="font-display text-lg font-bold text-[#2F3432]">3. Cookies, Analytics &amp; Advertising</h2>
           <p className="mt-2">
-            We may use standard essential cookies, privacy-conscious web analytics, and third-party advertising networks such as Google AdSense. Google and its partners may use cookies to serve relevant advertisements based on prior visits where consent has been granted under UK GDPR and PECR rules. You can manage cookie preferences in your browser settings or via Google’s Ad Settings.
+            We use strictly necessary browser storage for essential site security and to remember your consent preferences. Optional technologies—such as Google Analytics 4 (to measure aggregate website usage) and Google AdSense (to support advertising and ad measurement)—are controlled through our cookie consent management system and Google Consent Mode v2.
+          </p>
+          <p className="mt-2">
+            Under UK GDPR and PECR rules, optional analytics, functional, and advertising storage remain disabled by default until valid consent is granted. Where Google AdSense is active for UK, EEA, and Swiss visitors, consent signals follow Google&apos;s certified CMP and IAB Transparency and Consent Framework (TCF) requirements. You can review, change, or withdraw your consent at any time using{' '}
+            <CookieSettingsButton
+              label="Cookie Settings"
+              className="inline font-semibold text-[#0074BA] hover:underline"
+            />
+            , read our{' '}
+            <Link href="/cookie-policy/" className="font-semibold text-[#0074BA] hover:underline">
+              Cookie Policy
+            </Link>
+            , or manage cookies in your browser settings.
           </p>
         </section>
 
         <section>
           <h2 className="font-display text-lg font-bold text-[#2F3432]">4. Your Rights Under UK GDPR</h2>
           <p className="mt-2">
-            Under UK data protection law, you have the right to request access to, correction of, or deletion of any personal contact data you have shared with us. Contact {SITE_CONFIG.email} with any privacy queries.
+            Under UK data protection law, you have the right to request access to, correction of, or deletion of any personal contact data you have shared with us. Contact <ObfuscatedEmail fallbackLabel="us via our Contact page" /> with any privacy queries.
           </p>
         </section>
       </div>

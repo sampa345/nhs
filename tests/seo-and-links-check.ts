@@ -4,6 +4,7 @@ import path from 'node:path';
 import { ALL_CALCULATORS } from '../data/calculators';
 import { CATEGORIES } from '../data/categories';
 import { BLOG_ARTICLES } from '../data/articles';
+import { AUTHORS, EDITORIAL_TEAM_AUTHOR, getArticlesByAuthorSlug, getAuthorForArticle } from '../data/authors';
 import { HEADER_NAV_LINKS, HEADER_PRIMARY_CTA, FOOTER_COLUMNS } from '../data/navigation/links';
 import { AD_CONFIGURATION } from '../components/shared/AdSlot';
 import sitemap from '../app/sitemap';
@@ -110,6 +111,7 @@ import {
   buildItemListNode,
   buildJsonLdGraph,
   buildOrganizationNode,
+  buildAuthorOrganizationNode,
   buildStandaloneSchema,
   buildWebApplicationNode,
   buildWebPageNode,
@@ -379,13 +381,86 @@ for (const article of BLOG_ARTICLES) {
     )
   );
   assertValidGraph(`BlogPost:${article.slug}`, postGraph, ['WebPage', 'BlogPosting', 'BreadcrumbList']);
+  const blogPostingNode = postGraph['@graph'].find((n) => n['@type'] === 'BlogPosting')!;
+  const resolvedAuthor = getAuthorForArticle(article);
+  assert.equal(
+    (blogPostingNode.author as Record<string, unknown>).url,
+    canonicalUrl(resolvedAuthor.url),
+    `BlogPost:${article.slug} author.url must match author profile URL`
+  );
+  assert.equal(
+    (blogPostingNode.author as Record<string, unknown>).name,
+    resolvedAuthor.name,
+    `BlogPost:${article.slug} author.name must match author name`
+  );
 }
+
+// 4b. Author Directory + Author Profile Pages
+const authorDirectoryGraph = buildJsonLdGraph(
+  buildWebPageNode({
+    path: '/authors/',
+    title: 'Authors | NHS Staff Calculator',
+    description: 'Author directory',
+    pageType: 'CollectionPage',
+    breadcrumbId: `${canonicalUrl('/authors/')}#breadcrumb`,
+    mainEntityId: `${canonicalUrl('/authors/')}#itemlist`,
+  }),
+  buildItemListNode({
+    path: '/authors/',
+    name: 'NHS Staff Calculator Authors',
+    items: AUTHORS.map((a) => ({ name: a.name, path: a.url, description: a.description })),
+  }),
+  buildBreadcrumbNode(
+    [
+      { label: 'Home', href: '/' },
+      { label: 'Authors', href: '/authors/' },
+    ],
+    '/authors/'
+  )
+);
+assertValidGraph('AuthorDirectory', authorDirectoryGraph, ['CollectionPage', 'ItemList', 'BreadcrumbList']);
+
+const editorialProfileUrl = canonicalUrl(EDITORIAL_TEAM_AUTHOR.url);
+const editorialProfileGraph = buildJsonLdGraph(
+  buildWebPageNode({
+    path: EDITORIAL_TEAM_AUTHOR.url,
+    title: `${EDITORIAL_TEAM_AUTHOR.name} | Authors`,
+    description: EDITORIAL_TEAM_AUTHOR.description,
+    pageType: 'ProfilePage',
+    dateModified: EDITORIAL_TEAM_AUTHOR.lastUpdated,
+    breadcrumbId: `${editorialProfileUrl}#breadcrumb`,
+    mainEntityId: `${editorialProfileUrl}#organization`,
+  }),
+  buildAuthorOrganizationNode(EDITORIAL_TEAM_AUTHOR),
+  buildBreadcrumbNode(
+    [
+      { label: 'Home', href: '/' },
+      { label: 'Authors', href: '/authors/' },
+      { label: EDITORIAL_TEAM_AUTHOR.name, href: EDITORIAL_TEAM_AUTHOR.url },
+    ],
+    EDITORIAL_TEAM_AUTHOR.url
+  )
+);
+assertValidGraph('AuthorProfile:editorial-team', editorialProfileGraph, [
+  'ProfilePage',
+  'Organization',
+  'BreadcrumbList',
+]);
+const profileOrgNode = editorialProfileGraph['@graph'].find((n) => n['@type'] === 'Organization')!;
+assert.equal(profileOrgNode.name, 'NHS Staff Calculator Editorial Team');
+assert.equal(profileOrgNode.url, canonicalUrl('/authors/nhs-staff-calculator-editorial-team/'));
+assert.equal(
+  getArticlesByAuthorSlug(EDITORIAL_TEAM_AUTHOR.slug).length,
+  BLOG_ARTICLES.length,
+  'All default articles must appear on the Editorial Team profile'
+);
 
 // 5. Important Governance Pages
 for (const page of [
   { path: '/about/', type: 'AboutPage' as const },
   { path: '/contact/', type: 'ContactPage' as const },
   { path: '/privacy-policy/', type: 'WebPage' as const },
+  { path: '/cookie-policy/', type: 'WebPage' as const },
   { path: '/terms-and-conditions/', type: 'WebPage' as const },
   { path: '/disclaimer/', type: 'WebPage' as const },
   { path: '/editorial-policy/', type: 'WebPage' as const },
@@ -414,8 +489,8 @@ assert.equal(SITE_CONFIG.domain, 'https://nhsstaffcalculator.co.uk', 'SITE_CONFI
 const routeEntries = getSitemapRouteEntries();
 const sitemapEntries = sitemap();
 
-assert.equal(routeEntries.length, 37, `Expected 37 canonical routes, got ${routeEntries.length}`);
-assert.equal(sitemapEntries.length, 37, `Expected 37 sitemap URLs, got ${sitemapEntries.length}`);
+assert.equal(routeEntries.length, 40, `Expected 40 canonical routes, got ${routeEntries.length}`);
+assert.equal(sitemapEntries.length, 40, `Expected 40 sitemap URLs, got ${sitemapEntries.length}`);
 
 const seenUrls = new Set<string>();
 for (const entry of sitemapEntries) {

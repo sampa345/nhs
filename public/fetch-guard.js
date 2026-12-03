@@ -25,6 +25,22 @@
           },
         });
       }
+    } else if (desc && !desc.get && !desc.set && desc.writable === false) {
+      var origVal = desc.value;
+      var ownDataDesc = Object.getOwnPropertyDescriptor(target, 'fetch');
+      if (!ownDataDesc || ownDataDesc.configurable) {
+        var overrideVal;
+        Object.defineProperty(target, 'fetch', {
+          configurable: true,
+          enumerable: Boolean(desc.enumerable),
+          get: function () {
+            return overrideVal !== undefined ? overrideVal : origVal;
+          },
+          set: function (fn) {
+            overrideVal = fn;
+          },
+        });
+      }
     }
   } catch (e) {}
 })();

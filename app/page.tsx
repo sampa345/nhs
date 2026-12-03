@@ -38,7 +38,7 @@ import { resolveLatestW3cDate } from '@/lib/seo/routes';
 export const metadata = buildPageMetadata({
   title: 'NHS Pay & Salary Calculators 2026/27 | NHS Staff Calculator',
   description:
-    'Calculate your NHS take-home pay, pension contributions, overtime, shift enhancements, annual leave, and tax for 2026/2027 across England, Scotland, Wales, and NI.',
+    'Calculate NHS take-home pay, pension contributions, overtime, shift enhancements, annual leave, and tax for 2026/2027 across England, Scotland, Wales, and NI.',
   path: '/',
   absoluteTitle: true,
   image: {
@@ -185,7 +185,7 @@ export default function HomePage() {
             path: '/',
             title: 'NHS Pay & Salary Calculators 2026/27 | NHS Staff Calculator',
             description:
-              'Calculate your NHS take-home pay, pension contributions, overtime, shift enhancements, annual leave, and tax for 2026/2027 across England, Scotland, Wales, and NI.',
+              'Calculate NHS take-home pay, pension contributions, overtime, shift enhancements, annual leave, and tax for 2026/2027 across England, Scotland, Wales, and NI.',
             pageType: 'WebPage',
             dateModified: homepageLastMod,
             aboutId: SCHEMA_IDS.organization,

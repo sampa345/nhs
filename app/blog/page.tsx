@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { BLOG_ARTICLES } from '@/data/articles';
+import { getAuthorForArticle } from '@/data/authors';
 import { CATEGORIES } from '@/data/categories';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { AdSlot } from '@/components/shared/AdSlot';
@@ -64,17 +65,25 @@ export default function BlogHubPage() {
       name: 'NHS Staff Calculator Blog',
       description:
         'Clear, factually checked explanations of NHS Agenda for Change pay bands, pension contribution brackets, unsocial hours, and overtime rules for 2026/2027.',
-      posts: BLOG_ARTICLES.map((article) => ({
-        title: article.title,
-        path: `/blog/${article.slug}/`,
-        publishedDate: article.publishedDate,
-        lastUpdated: article.lastUpdated,
-        image: {
-          url: article.featuredImage.src,
-          width: article.featuredImage.width,
-          height: article.featuredImage.height,
-        },
-      })),
+      posts: BLOG_ARTICLES.map((article) => {
+        const author = getAuthorForArticle(article);
+        return {
+          title: article.title,
+          path: `/blog/${article.slug}/`,
+          publishedDate: article.publishedDate,
+          lastUpdated: article.lastUpdated,
+          author: {
+            name: author.name,
+            url: author.url,
+            type: author.type,
+          },
+          image: {
+            url: article.featuredImage.src,
+            width: article.featuredImage.width,
+            height: article.featuredImage.height,
+          },
+        };
+      }),
     }),
     buildBreadcrumbNode(breadcrumbs, path)
   );

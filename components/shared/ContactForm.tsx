@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
+import { ObfuscatedEmail } from './ObfuscatedEmail';
 
 export function ContactForm() {
   const [name, setName] = useState('');
@@ -37,7 +38,8 @@ export function ContactForm() {
           <div>
             <h2 className="font-display text-lg font-bold">Message Prepared</h2>
             <p className="mt-1 text-sm leading-relaxed">
-              Thank you, {name}. Your feedback regarding &ldquo;{topic}&rdquo; has been validated. For urgent payroll or tax queries, please contact your Trust payroll team, NHSBSA, or HMRC directly, or email hello@nhsstaffcalculator.co.uk.
+              Thank you, {name}. Your feedback regarding &ldquo;{topic}&rdquo; has been validated. For urgent payroll or tax queries, please contact your Trust payroll team, NHSBSA, or HMRC directly, or email{' '}
+              <ObfuscatedEmail />.
             </p>
             <button
               type="button"

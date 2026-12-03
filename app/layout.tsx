@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import { DM_Sans, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
+import { CookieConsentProvider } from '@/components/consent/CookieConsentContext';
+import { CookieConsentBanner } from '@/components/consent/CookieConsentBanner';
+import { GoogleTagsManager } from '@/components/consent/GoogleTagsManager';
+import { CONSENT_MODE_DEFAULT_SCRIPT } from '@/lib/consent/config';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
   buildJsonLdGraph,
@@ -84,24 +87,33 @@ export const metadata: Metadata = {
   },
 };
 
+const FETCH_GUARD_INLINE_SCRIPT = `(function(){try{var t=window,d=Object.getOwnPropertyDescriptor(t,'fetch');if(!d){var p=Object.getPrototypeOf(t);while(p&&!d){d=Object.getOwnPropertyDescriptor(p,'fetch');p=Object.getPrototypeOf(p);}}if(d&&d.get&&!d.set){var og=d.get,ov,od=Object.getOwnPropertyDescriptor(t,'fetch');if(!od||od.configurable){Object.defineProperty(t,'fetch',{configurable:true,enumerable:Boolean(d.enumerable),get:function(){return ov!==undefined?ov:og.call(window);},set:function(fn){ov=fn;}});}}else if(d&&!d.get&&!d.set&&d.writable===false){var oVal=d.value,odd=Object.getOwnPropertyDescriptor(t,'fetch');if(!odd||odd.configurable){var ov2;Object.defineProperty(t,'fetch',{configurable:true,enumerable:Boolean(d.enumerable),get:function(){return ov2!==undefined?ov2:oVal;},set:function(fn){ov2=fn;}});}}t.addEventListener('error',function(ev){if(ev&&ev.filename&&ev.filename.indexOf('chrome-extension://')===0&&ev.message&&ev.message.indexOf('Cannot set property fetch')!==-1){ev.preventDefault();ev.stopImmediatePropagation();}},true);}catch(e){}})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en-GB"
       className={`${plusJakarta.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: FETCH_GUARD_INLINE_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_MODE_DEFAULT_SCRIPT }} />
+      </head>
       <body className="min-h-screen flex flex-col bg-white text-[#2F3432]" suppressHydrationWarning>
-        <Script src="/fetch-guard.js" strategy="beforeInteractive" />
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#FFC800] focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-[#2F3432] focus:shadow-lg"
-        >
-          Skip to main content
-        </a>
-        <JsonLd data={buildJsonLdGraph(buildOrganizationNode(), buildWebsiteNode())} />
-        <SiteHeader />
-        <main id="main-content" className="flex-1">{children}</main>
-        <SiteFooter />
+        <CookieConsentProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#FFC800] focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-[#2F3432] focus:shadow-lg"
+          >
+            Skip to main content
+          </a>
+          <JsonLd data={buildJsonLdGraph(buildOrganizationNode(), buildWebsiteNode())} />
+          <SiteHeader />
+          <main id="main-content" className="flex-1">{children}</main>
+          <SiteFooter />
+          <CookieConsentBanner />
+          <GoogleTagsManager />
+        </CookieConsentProvider>
       </body>
     </html>
   );
