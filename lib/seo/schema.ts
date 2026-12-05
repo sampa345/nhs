@@ -385,7 +385,7 @@ export function buildDatasetNode({
     name,
     description,
     url: `${url}#reference-table`,
-    isPartOf: {
+    mainEntityOfPage: {
       '@id': `${url}#webpage`,
     },
     isAccessibleForFree: true,
