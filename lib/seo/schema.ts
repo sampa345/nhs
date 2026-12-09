@@ -126,6 +126,7 @@ export function buildWebPageNode({
     name: title,
     description,
     isPartOf: {
+      '@type': 'WebSite',
       '@id': SCHEMA_IDS.website,
     },
     publisher: {
@@ -257,6 +258,7 @@ export function buildWebApplicationNode({
       '@id': `${url}#webpage`,
     },
     isPartOf: {
+      '@type': 'WebSite',
       '@id': SCHEMA_IDS.website,
     },
     applicationCategory,
@@ -331,6 +333,7 @@ export function buildHowToNode({
     name,
     description,
     isPartOf: {
+      '@type': 'WebPage',
       '@id': `${url}#webpage`,
     },
     ...(imageUrl
@@ -385,9 +388,7 @@ export function buildDatasetNode({
     name,
     description,
     url: `${url}#reference-table`,
-    mainEntityOfPage: {
-      '@id': `${url}#webpage`,
-    },
+    mainEntityOfPage: url,
     isAccessibleForFree: true,
     license: canonicalUrl('/terms-and-conditions/'),
     creator: {
@@ -491,6 +492,7 @@ export function buildBlogNode({
       '@id': SCHEMA_IDS.organization,
     },
     isPartOf: {
+      '@type': 'WebSite',
       '@id': SCHEMA_IDS.website,
     },
     inLanguage: 'en-GB',
@@ -570,6 +572,7 @@ export function buildBlogPostingNode({
       '@id': `${url}#webpage`,
     },
     isPartOf: {
+      '@type': 'Blog',
       '@id': `${canonicalUrl('/blog/')}#blog`,
     },
     headline: title,
@@ -627,6 +630,7 @@ export function buildFaqNode(faqs: FaqItem[], path: string): SchemaNode {
     '@type': 'FAQPage',
     '@id': `${url}#faq`,
     isPartOf: {
+      '@type': 'WebPage',
       '@id': `${url}#webpage`,
     },
     inLanguage: 'en-GB',
