@@ -92,6 +92,10 @@ export default function AuthorsDirectoryPage() {
                       alt={author.logo.alt}
                       width={64}
                       height={64}
+                      quality={75}
+                      loading="lazy"
+                      sizes="64px"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="h-14 w-14 rounded-lg object-contain sm:h-16 sm:w-16"
                     />

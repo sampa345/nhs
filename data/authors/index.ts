@@ -17,7 +17,7 @@ export const EDITORIAL_TEAM_AUTHOR: AuthorProfile = {
   ],
   logo: {
     url: '/android-chrome-512x512.png',
-    displayUrl: '/android-chrome-192x192.png',
+    displayUrl: '/images/brand/logo-192.webp',
     alt: 'NHS Staff Calculator Editorial Team logo',
     width: 512,
     height: 512,

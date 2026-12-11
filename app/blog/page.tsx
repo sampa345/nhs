@@ -1,9 +1,8 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, BookOpen } from 'lucide-react';
 import { BLOG_ARTICLES } from '@/data/articles';
 import { getAuthorForArticle } from '@/data/authors';
 import { CATEGORIES } from '@/data/categories';
+import { PaginatedGuideGrid } from '@/components/blog/PaginatedGuideGrid';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { AdSlot } from '@/components/shared/AdSlot';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
@@ -105,49 +104,27 @@ export default function BlogHubPage() {
         </p>
       </header>
 
-      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-        {BLOG_ARTICLES.map((article, index) => (
-          <Link
-            key={article.slug}
-            href={`/blog/${article.slug}/`}
-            className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:border-[#0074BA]/40 hover:shadow-md"
-          >
-            <div>
-              <div className="relative aspect-video w-full overflow-hidden bg-slate-100">
-                <Image
-                  src={article.featuredImage.src}
-                  alt={article.featuredImage.alt}
-                  width={article.featuredImage.width}
-                  height={article.featuredImage.height}
-                  priority={index === 0}
-                  sizes="(max-width: 768px) 100vw, 560px"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                />
-              </div>
-              <div className="p-6 pb-0">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                  <span>{article.categoryLabel}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Last verified {formatDisplayDate(article.lastUpdated)}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{article.readTime}</span>
-                </div>
-                <h2 className="mt-3 font-display text-xl font-bold text-[#2F3432] group-hover:text-[#0074BA]">
-                  {article.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {article.excerpt}
-                </p>
-              </div>
-            </div>
-            <div className="mt-5 inline-flex items-center gap-1.5 px-6 pb-6 text-sm font-semibold text-[#0074BA]">
-              <BookOpen className="h-4 w-4" aria-hidden="true" />
-              <span>Read full guide</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-            </div>
-          </Link>
-        ))}
+      <div className="mt-2">
+        <PaginatedGuideGrid
+          items={BLOG_ARTICLES.map((article) => ({
+            slug: article.slug,
+            title: article.title,
+            excerpt: article.excerpt,
+            categoryLabel: article.categoryLabel,
+            readTime: article.readTime,
+            publishedDate: article.publishedDate,
+            lastUpdated: article.lastUpdated,
+            featuredImage: {
+              src: article.featuredImage.src,
+              alt: article.featuredImage.alt,
+              width: article.featuredImage.width,
+              height: article.featuredImage.height,
+            },
+          }))}
+          pageSize={4}
+          variant="blog"
+          prioritizeFirst
+        />
       </div>
 
       <AdSlot placement="between-sections" className="mt-10" />

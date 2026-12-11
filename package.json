@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000 -H 0.0.0.0",
+    "prebuild": "node scripts/optimize-images.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "clean": "next clean"
+    "clean": "next clean",
+    "optimize:images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -21,6 +23,7 @@
     "postcss": "^8.5.6",
     "react": "^19.2.1",
     "react-dom": "^19.2.1",
+    "sharp": "^0.35.6",
     "tailwind-merge": "^3.3.1"
   },
   "devDependencies": {

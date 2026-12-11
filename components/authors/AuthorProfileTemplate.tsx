@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, CheckCircle2, ExternalLink, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, ExternalLink, ShieldCheck } from 'lucide-react';
 import { getArticlesByAuthorSlug } from '@/data/authors';
+import { PaginatedGuideGrid } from '@/components/blog/PaginatedGuideGrid';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -54,6 +55,10 @@ export function AuthorProfileTemplate({ author }: { author: AuthorProfile }) {
                 alt={author.logo.alt}
                 width={72}
                 height={72}
+                quality={75}
+                loading="lazy"
+                sizes="72px"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="h-16 w-16 rounded-lg object-contain sm:h-[72px] sm:w-[72px]"
               />
@@ -189,58 +194,25 @@ export function AuthorProfileTemplate({ author }: { author: AuthorProfile }) {
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {articles.map((article) => (
-            <Link
-              key={article.slug}
-              href={`/blog/${article.slug}/`}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:border-[#0074BA]/40 hover:shadow-md"
-            >
-              <div>
-                <div className="relative aspect-video w-full overflow-hidden bg-slate-100">
-                  <Image
-                    src={article.featuredImage.src}
-                    alt={article.featuredImage.alt}
-                    width={article.featuredImage.width}
-                    height={article.featuredImage.height}
-                    sizes="(max-width: 768px) 100vw, 560px"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
-                </div>
-                <div className="p-6 pb-0">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                    <span>{article.categoryLabel}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>Published {formatDisplayDate(article.publishedDate)}</span>
-                    {article.lastUpdated && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span>Updated {formatDisplayDate(article.lastUpdated)}</span>
-                      </>
-                    )}
-                    <span aria-hidden="true">·</span>
-                    <span>{article.readTime}</span>
-                  </div>
-                  <h3 className="mt-3 font-display text-xl font-bold text-[#2F3432] group-hover:text-[#0074BA]">
-                    {article.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {article.excerpt}
-                  </p>
-                </div>
-              </div>
-              <div className="mt-5 inline-flex items-center gap-1.5 px-6 pb-6 text-sm font-semibold text-[#0074BA]">
-                <BookOpen className="h-4 w-4" aria-hidden="true" />
-                <span>Read guide: {article.title}</span>
-                <ArrowRight
-                  className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </div>
-            </Link>
-          ))}
-        </div>
+        <PaginatedGuideGrid
+          items={articles.map((article) => ({
+            slug: article.slug,
+            title: article.title,
+            excerpt: article.excerpt,
+            categoryLabel: article.categoryLabel,
+            readTime: article.readTime,
+            publishedDate: article.publishedDate,
+            lastUpdated: article.lastUpdated,
+            featuredImage: {
+              src: article.featuredImage.src,
+              alt: article.featuredImage.alt,
+              width: article.featuredImage.width,
+              height: article.featuredImage.height,
+            },
+          }))}
+          pageSize={4}
+          variant="author"
+        />
       </section>
     </div>
   );

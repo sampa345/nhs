@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -16,6 +15,7 @@ import {
   getPopularCalculators,
 } from '@/data/calculators';
 import { BLOG_ARTICLES } from '@/data/articles';
+import { PaginatedGuideGrid } from '@/components/blog/PaginatedGuideGrid';
 import { CalculatorSearch, type SearchableItem } from '@/components/shared/CalculatorSearch';
 import { DynamicIcon } from '@/components/shared/IconMap';
 import { FaqAccordion } from '@/components/shared/FaqAccordion';
@@ -231,7 +231,7 @@ export default function HomePage() {
           </div>
 
           <h1 className="mt-4 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
-            Free NHS Pay &amp; Salary Calculators
+            NHS Pay &amp; Salary Calculators
           </h1>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-white/90 sm:text-base">
             Calculate your NHS take-home pay, pension contributions, overtime, shift payments and employment entitlements
@@ -503,36 +503,25 @@ export default function HomePage() {
                 View blog →
               </Link>
             </div>
-            <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-              {BLOG_ARTICLES.map((article) => (
-                <Link
-                  key={article.slug}
-                  href={`/blog/${article.slug}/`}
-                  className="group overflow-hidden rounded-lg border border-slate-200 bg-white transition-colors hover:border-[#149777]"
-                >
-                  <div className="relative aspect-video w-full overflow-hidden bg-slate-100">
-                    <Image
-                      src={article.featuredImage.src}
-                      alt={article.featuredImage.alt}
-                      width={article.featuredImage.width}
-                      height={article.featuredImage.height}
-                      sizes="(max-width: 768px) 100vw, 540px"
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <p className="text-xs text-slate-500">
-                      {article.categoryLabel} · {article.readTime} · Last verified {formatDisplayDate(article.lastUpdated)}
-                    </p>
-                    <p className="mt-1 font-display text-sm font-bold text-[#2F3432] group-hover:text-[#149777]">
-                      {article.title}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">{article.excerpt}</p>
-                  </div>
-                </Link>
-              ))}
-            </div>
+            <PaginatedGuideGrid
+              items={BLOG_ARTICLES.map((article) => ({
+                slug: article.slug,
+                title: article.title,
+                excerpt: article.excerpt,
+                categoryLabel: article.categoryLabel,
+                readTime: article.readTime,
+                publishedDate: article.publishedDate,
+                lastUpdated: article.lastUpdated,
+                featuredImage: {
+                  src: article.featuredImage.src,
+                  alt: article.featuredImage.alt,
+                  width: article.featuredImage.width,
+                  height: article.featuredImage.height,
+                },
+              }))}
+              pageSize={2}
+              variant="compact"
+            />
           </div>
 
           {/* Why Use & Trust Information */}

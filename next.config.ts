@@ -12,8 +12,12 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
-  // Allow access to remote image placeholder.
+  // Serve AVIF first with WebP fallback, long cache TTL, and tuned breakpoints to minimize bandwidth & requests.
   images: {
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 31536000,
+    deviceSizes: [640, 750, 828, 1080, 1200],
+    imageSizes: [64, 80, 96, 128, 192, 256, 384],
     remotePatterns: [
       {
         protocol: 'https',

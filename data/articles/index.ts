@@ -25,10 +25,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     authorNote:
       'Prepared by the NHS Staff Calculator Editorial Team for informational guidance only. This article is not official NHS Employers or payroll advice.',
     featuredImage: {
-      src: '/images/guides/nhs-pay-bands-explained-2026-2027.jpg',
+      src: '/images/guides/nhs-pay-bands-explained-2026-2027.webp',
       alt: 'Green stethoscope, UK pound coins and a spiral notepad showing NHS pay band progression from Band 2 to Band 6 on a hospital counter',
-      width: 1376,
-      height: 768,
+      width: 1200,
+      height: 670,
       caption: '2026/2027 NHS Agenda for Change pay bands cover staff across England, Scotland, Wales, and Northern Ireland.',
     },
     intro:
@@ -191,10 +191,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     authorNote:
       'Prepared by the NHS Staff Calculator Editorial Team for informational guidance only. This article does not constitute regulated financial or pension advice.',
     featuredImage: {
-      src: '/images/guides/nhs-pension-contributions-explained-2026-2027.jpg',
+      src: '/images/guides/nhs-pension-contributions-explained-2026-2027.webp',
       alt: 'Wooden NHS retirement piggy bank with UK coins and notes next to a blue stethoscope and notebook on a sunlit wooden desk',
-      width: 1376,
-      height: 768,
+      width: 1200,
+      height: 670,
       caption: 'NHS Pension Scheme contributions receive automatic Net Pay tax relief at your highest marginal Income Tax rate.',
     },
     intro:
@@ -349,10 +349,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     authorNote:
       'Prepared by the NHS Staff Calculator Editorial Team for informational guidance only. Always verify local Trust rostering interpretations with your payroll department.',
     featuredImage: {
-      src: '/images/guides/nhs-unsocial-hours-pay-explained-2026-2027.jpg',
+      src: '/images/guides/nhs-unsocial-hours-pay-explained-2026-2027.webp',
       alt: 'NHS nurse reviewing a digital staff roster tablet at a hospital ward nurse station during an evening shift',
-      width: 1376,
-      height: 768,
+      width: 1200,
+      height: 670,
       caption: 'Section 2 unsocial hours enhancements boost basic pay for qualifying night, weekend, and bank holiday shifts.',
     },
     intro:
@@ -492,10 +492,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     authorNote:
       'Prepared by the NHS Staff Calculator Editorial Team for informational guidance only. Local Trust bank rates can vary.',
     featuredImage: {
-      src: '/images/guides/nhs-overtime-rates-explained-2026-2027.jpg',
+      src: '/images/guides/nhs-overtime-rates-explained-2026-2027.webp',
       alt: 'Green NHS staff lanyard and ID card beside a wristwatch, digital clock and paper timesheet clipboard on a clinic desk',
-      width: 1376,
-      height: 768,
+      width: 1200,
+      height: 670,
       caption: 'Section 3 overtime applies once weekly hours exceed full-time contractual hours (37.5h in E/W/NI or 36h in Scotland).',
     },
     intro:
@@ -631,10 +631,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     authorNote:
       'Prepared by the NHS Staff Calculator Editorial Team for informational guidance only. Verify exact figures against your ESR payslip and HMRC tax code.',
     featuredImage: {
-      src: '/images/guides/how-to-calculate-nhs-take-home-pay-after-tax-2026-2027.jpg',
+      src: '/images/guides/how-to-calculate-nhs-take-home-pay-after-tax-2026-2027.webp',
       alt: 'Close-up of a desk calculator showing the tax rate key beside a pencil and yellow notepad for checking NHS payslip deductions',
-      width: 1376,
-      height: 768,
+      width: 1200,
+      height: 670,
       caption: 'Understanding PAYE Income Tax bands, Class 1 National Insurance thresholds, and your HMRC tax code is key to checking your NHS net payslip.',
     },
     intro:
@@ -810,10 +810,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     authorNote:
       'Prepared by the NHS Staff Calculator Editorial Team for informational guidance only. This article does not constitute regulated financial or pension advice.',
     featuredImage: {
-      src: '/images/guides/nhs-take-home-pay-after-tax-and-pension-2026-2027.jpg',
+      src: '/images/guides/nhs-take-home-pay-after-tax-and-pension-2026-2027.webp',
       alt: 'Silver laptop keyboard beside a blue stethoscope on a white desk representing UK NHS pay, tax and pension calculations',
-      width: 1376,
-      height: 768,
+      width: 1200,
+      height: 670,
       caption: 'NHS Pension contributions are deducted before PAYE Income Tax under a Net Pay Arrangement, reducing your taxable income before 2026/27 tax bands apply.',
     },
     intro:

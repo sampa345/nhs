@@ -196,8 +196,11 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
             alt={article.featuredImage.alt}
             width={article.featuredImage.width}
             height={article.featuredImage.height}
+            quality={75}
             priority
-            sizes="(max-width: 1024px) 100vw, 1152px"
+            fetchPriority="high"
+            decoding="async"
+            sizes="(max-width: 1024px) calc(100vw - 2rem), 1104px"
             referrerPolicy="no-referrer"
             className="h-full w-full object-cover"
           />
@@ -384,23 +387,28 @@ export function BlogArticleTemplate({ article }: { article: BlogArticle }) {
               More NHS Guides
             </h2>
             <ul className="mt-3 space-y-3">
-              {relatedPosts.map((post) => (
+              {relatedPosts.map((post, idx) => (
                 <li key={post.slug}>
                   <Link
                     href={`/blog/${post.slug}/`}
                     className="group flex items-start gap-3 rounded-lg border border-slate-100 p-2.5 transition-colors hover:border-slate-200 hover:bg-slate-50"
                   >
-                    <div className="relative aspect-video w-20 shrink-0 overflow-hidden rounded bg-slate-100">
-                      <Image
-                        src={post.featuredImage.src}
-                        alt={post.featuredImage.alt}
-                        width={post.featuredImage.width}
-                        height={post.featuredImage.height}
-                        sizes="80px"
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
+                    {idx < 2 && (
+                      <div className="relative aspect-video w-20 shrink-0 overflow-hidden rounded bg-slate-100">
+                        <Image
+                          src={post.featuredImage.src}
+                          alt={post.featuredImage.alt}
+                          width={post.featuredImage.width}
+                          height={post.featuredImage.height}
+                          quality={75}
+                          loading="lazy"
+                          decoding="async"
+                          sizes="80px"
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                    )}
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-[#2F3432] group-hover:text-[#0074BA]">
                         {post.title}
