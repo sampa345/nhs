@@ -46,6 +46,9 @@ export const metadata: Metadata = {
   },
   description:
     'Free UK NHS salary, take-home pay, pension, overtime, shift enhancement, leave, and tax calculators updated for the 2026/2027 tax year.',
+  verification: {
+    google: 'YsEBIDbC1izroT0RSLcvKphjomj_dRRz-qIEXG_uZkA',
+  },
   icons: {
     icon: [
       { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
