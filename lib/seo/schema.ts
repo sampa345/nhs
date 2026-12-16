@@ -63,8 +63,8 @@ export function buildWebsiteNode(): SchemaNode {
   return {
     '@type': 'WebSite',
     '@id': SCHEMA_IDS.website,
-    name: SITE_CONFIG.name,
-    alternateName: 'NHSStaffCalculators.co.uk',
+    name: 'NHS Calculators',
+    alternateName: 'NHS Calculators',
     url: `${SITE_CONFIG.domain}/`,
     description:
       'Free UK NHS pay, take-home salary, pension, shift enhancement, leave, and tax calculators for the 2026/2027 tax year.',
